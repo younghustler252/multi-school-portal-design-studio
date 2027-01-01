@@ -78,14 +78,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   display:grid;
   place-items:center;
   font-size:19px;
-  font-weight:600;
+  font-weight:700;
   box-shadow:0 5px 12px #405eea38
 }
 
 .brand-name {
   font-size:21px;
   letter-spacing:-.7px;
-  font-weight:600;
+  font-weight:700;
   color:#1c2946
 }
 
@@ -140,7 +140,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .group-label {
   padding:0 10px 7px;
   font-size:11px;
-  font-weight:600;
+  font-weight:700;
   letter-spacing:.9px;
   text-transform:uppercase;
   color:#98a4bb
@@ -176,7 +176,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .nav-item.active {
   background:var(--blue-pale);
   color:var(--blue);
-  font-weight:600
+  font-weight:700
 }
 
 .nav-item .count {
@@ -443,7 +443,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   line-height:1.15;
   letter-spacing:-.7px;
   margin:3px 0 5px;
-  font-weight:600;
+  font-weight:700;
   color:#172344
 }
 
@@ -539,7 +539,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .welcome-copy h2 {
   font-size:21px;
   margin:0;
-  font-weight:600;
+  font-weight:700;
   letter-spacing:-.4px;
   color:#192747
 }
@@ -608,7 +608,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .stat-value {
   font-size:29px;
   line-height:1.1;
-  font-weight:600;
+  font-weight:700;
   letter-spacing:-.8px;
   margin:10px 0 5px;
   color:#1c2a4b
@@ -673,7 +673,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 
 .panel-head h3 {
   font-size:17px;
-  font-weight:600;
+  font-weight:700;
   margin:0;
   color:#1e2c4c
 }
@@ -768,7 +768,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .attendance-big strong {
   font-size:35px;
   line-height:1;
-  font-weight:600;
+  font-weight:700;
   color:#1c2a4b
 }
 
@@ -948,7 +948,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .finance-strip h3 {
   font-size:18px;
   margin:0 0 3px;
-  font-weight:600
+  font-weight:700
 }
 
 .finance-strip p {
@@ -965,7 +965,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .finance-numbers strong {
   display:block;
   font-size:22px;
-  font-weight:600
+  font-weight:700
 }
 
 .finance-numbers span {
@@ -993,7 +993,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .workspace-heading h2 {
   font-size:22px;
   margin:0;
-  font-weight:600
+  font-weight:700
 }
 
 .workspace-heading p {
@@ -1026,7 +1026,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
 .finance-card strong {
   display:block;
   font-size:26px;
-  font-weight:600;
+  font-weight:700;
   margin:7px 0 3px
 }
 
