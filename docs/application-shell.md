@@ -120,3 +120,34 @@ This prototype now focuses on the administrator's multi-domain work. It does not
 - [ ] Validate contrast, keyboard focus, screen-reader names and mobile drawer behaviour.
 - [ ] Review administrator overview and finance workspace before designing teacher/parent screens.
 
+
+
+## Code-structure and navigation correction — 2027-01-01
+
+The prototype source has been cleaned up without changing the visual direction.
+
+### File structure
+
+- `prototypes/application-shell-v1/index.html` — semantic page structure and content.
+- `prototypes/application-shell-v1/styles.css` — stylesheet, responsive rules and reduced-motion handling.
+- `prototypes/application-shell-v1/app.js` — workspace configuration, sidebar rendering and interactions.
+
+The HTML now references the external stylesheet and script. Keep future styling and behaviour changes in their respective files; do not re-inline them into the HTML.
+
+### Navigation bug fixed
+
+The previous renderer marked the first navigation item in every group as active. This caused multiple active items in the sidebar at the same time.
+
+The corrected renderer tracks a single `activeNavigationItem` for the current workspace. Only the matching navigation button receives the `active` class and `aria-current="page"`. Switching workspaces resets the active item to the first item in that workspace.
+
+### Incomplete workspace state
+
+Only the School overview and Finance management content panels are currently designed. Selecting another workspace previously hid both panels and left an empty content area. A clearly labelled workspace-preview state now appears instead. This is intentional and avoids presenting another workspace's content under the wrong heading.
+
+### Validation performed
+
+- Confirmed the HTML references both external assets.
+- Confirmed the CSS opening and closing brace counts match.
+- Confirmed the active navigation logic no longer marks the first item in every group.
+- Confirmed the workspace-preview state is wired for workspaces without detailed screens.
+- Full browser execution, responsive rendering and interactive QA are still outstanding; source checks are not a substitute for browser testing.
