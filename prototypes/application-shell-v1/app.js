@@ -30,7 +30,7 @@ const workspaces = {
   ]}
 };
 
-const elements = Object.fromEntries(["sidebar","side-nav","overlay","workspace-toggle","workspace-menu","workspace-options","workspace-label","eyebrow","page-title","page-subtitle","overview-view","finance-view","mobile-menu"].map((id) => [id, document.getElementById(id)]));
+const elements = Object.fromEntries(["sidebar","side-nav","overlay","workspace-toggle","workspace-menu","workspace-options","workspace-label","eyebrow","page-title","page-subtitle","overview-view","finance-view","workspace-placeholder","placeholder-title","placeholder-copy","mobile-menu"].map((id) => [id, document.getElementById(id)]));
 let currentWorkspace = "overview";
 let activeNavigationItem = "Dashboard";
 
@@ -80,6 +80,9 @@ function switchWorkspace(key) {
   elements["page-subtitle"].textContent = workspace.subtitle;
   elements["overview-view"].hidden = key !== "overview";
   elements["finance-view"].hidden = key !== "finance";
+  elements["workspace-placeholder"].hidden = key === "overview" || key === "finance";
+  elements["placeholder-title"].textContent = workspace.title;
+  elements["placeholder-copy"].textContent = "The " + workspace.label.toLowerCase() + " workspace is represented here as a navigation preview. Its detailed screens have not been designed yet.";
   closeWorkspaceMenu();
   renderWorkspaceOptions();
   renderNavigation();
