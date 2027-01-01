@@ -169,9 +169,10 @@ function openNavigationPreview(path) {
     : "SCHOOL PORTAL";
   elements.pageSubtitle.textContent = `Navigation preview for ${item.label.toLowerCase()}.`;
 
+  const isFinanceDashboard = item.path === "/finance/dashboard";
   elements.overviewView.hidden = true;
-  elements.financeView.hidden = true;
-  elements.previewView.hidden = false;
+  elements.financeView.hidden = !isFinanceDashboard;
+  elements.previewView.hidden = isFinanceDashboard;
   elements.previewTitle.textContent = item.label;
   elements.previewPath.textContent = item.path;
 }
