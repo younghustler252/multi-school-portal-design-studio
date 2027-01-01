@@ -29,7 +29,7 @@ const workspaces = {
         ["credit-card", "Payments"],
         ["wallet", "Accounting & reports"],
         ["receipt", "Expenses"],
-        ["badge-naira", "Payroll"]
+        ["banknote", "Payroll"]
       ]],
       ["SCHOOL ADMINISTRATION", [
         ["bell", "Notifications"],
@@ -157,6 +157,7 @@ const workspaces = {
       ["SCHOOL SETUP", [
         ["git-branch", "Branches"],
         ["settings", "School profile & settings"],
+        ["credit-card", "Subscription & billing"],
         ["shield-check", "Roles & permissions"]
       ]],
       ["COMMUNICATION", [
@@ -167,8 +168,7 @@ const workspaces = {
         ["workflow", "Automation rules"]
       ]],
       ["OVERSIGHT", [
-        ["scroll-text", "Audit activity"],
-        ["calendar-days", "School events"]
+        ["scroll-text", "Audit activity"]
       ]]
     ]
   }
