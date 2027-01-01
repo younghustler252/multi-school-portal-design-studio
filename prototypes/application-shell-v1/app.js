@@ -1,33 +1,177 @@
 const workspaces = {
-  overview: { label: "School overview", icon: "layout-dashboard", eyebrow: "ADMINISTRATION", title: "School overview", subtitle: "A clear picture of what is happening across your school today.", groups: [
-    ["MAIN", [["layout-dashboard", "Dashboard"], ["calendar-days", "School calendar"]]],
-    ["PEOPLE & ADMISSIONS", [["users-round", "Students"], ["graduation-cap", "Teachers"], ["user-round-check", "Admissions"]]],
-    ["ACADEMICS", [["book-open", "Classes & subjects"], ["clipboard-check", "Attendance"], ["file-check", "Examinations"], ["file-chart-column", "Report cards"]]],
-    ["MANAGEMENT", [["wallet", "Finance management"], ["chart-no-axes-combined", "Analytics"], ["settings", "School settings"]]]
-  ]},
-  finance: { label: "Finance management", icon: "wallet", eyebrow: "SCHOOL MANAGEMENT / FINANCE", title: "Finance management", subtitle: "Manage fees, invoices, payments and school expenditure.", groups: [
-    ["FINANCE OVERVIEW", [["wallet", "Finance dashboard"], ["receipt-text", "Fee structures"]]],
-    ["BILLING & COLLECTIONS", [["file-text", "Invoices"], ["receipt", "Receipts"], ["hand-coins", "Fee collection"], ["credit-card", "Payment records"], ["arrow-left-right", "Reconciliation"]]],
-    ["ACCOUNTS", [["receipt-cent", "Expenses"], ["list-tree", "Expense categories"], ["book-text", "Ledger"], ["chart-no-axes-combined", "Financial reports"]]],
-    ["FINANCE SETTINGS", [["settings", "Payment settings"]]]
-  ]},
-  academics: { label: "Academic management", icon: "graduation-cap", eyebrow: "SCHOOL MANAGEMENT / ACADEMICS", title: "Academic management", subtitle: "Manage classes, curriculum, examinations and report cards.", groups: [
-    ["ACADEMIC SETUP", [["school", "Classes & sections"], ["book-open", "Subjects"], ["calendar-days", "Timetable"]]],
-    ["TEACHING & LEARNING", [["clipboard-list", "Lesson plans"], ["book-marked", "Assignments"], ["clipboard-check", "Attendance"]]],
-    ["ASSESSMENT", [["file-pen-line", "Examinations"], ["file-chart-column", "Report cards"], ["chart-no-axes-combined", "Academic analytics"]]]
-  ]},
-  people: { label: "People & HR", icon: "users-round", eyebrow: "SCHOOL MANAGEMENT / PEOPLE", title: "People & admissions", subtitle: "Manage students, families, teachers and school staff.", groups: [
-    ["STUDENT MANAGEMENT", [["users-round", "Student directory"], ["user-round-plus", "Admissions"], ["folder-user", "Student records"]]],
-    ["SCHOOL TEAM", [["graduation-cap", "Teachers"], ["users", "Staff directory"], ["calendar-check", "Leave & attendance"]]],
-    ["ACCESS", [["shield-check", "Roles & permissions"]]]
-  ]},
-  operations: { label: "School operations", icon: "calendar-check", eyebrow: "SCHOOL MANAGEMENT / OPERATIONS", title: "School operations", subtitle: "Coordinate the day-to-day running of your school.", groups: [
-    ["DAILY OPERATIONS", [["calendar-days", "School calendar"], ["clipboard-check", "Attendance"], ["megaphone", "Announcements"]]],
-    ["ADMINISTRATION", [["file-text", "Documents"], ["messages-square", "Communication"], ["settings", "School settings"]]]
-  ]},
-  analytics: { label: "Reports & analytics", icon: "chart-no-axes-combined", eyebrow: "SCHOOL MANAGEMENT / INSIGHTS", title: "Reports & analytics", subtitle: "Understand school performance through trusted operational reports.", groups: [
-    ["REPORTING", [["chart-no-axes-combined", "Overview"], ["users-round", "Enrolment reports"], ["wallet", "Financial reports"], ["clipboard-check", "Attendance reports"], ["graduation-cap", "Academic reports"]]]
-  ]}
+  overview: {
+    label: "School overview",
+    description: "Cross-school activity and operational summaries",
+    icon: "layout-dashboard",
+    eyebrow: "SCHOOL MANAGEMENT",
+    title: "School overview",
+    subtitle: "A consolidated view of school activity, people, academics and finance.",
+    groups: [
+      ["OVERVIEW", [
+        ["layout-dashboard", "Dashboard"],
+        ["calendar-days", "Sessions & terms"],
+        ["git-branch", "Branches"]
+      ]],
+      ["PEOPLE", [
+        ["users-round", "Students"],
+        ["user-round-check", "Guardians"],
+        ["graduation-cap", "Staff"]
+      ]],
+      ["ACADEMICS", [
+        ["school", "Classes & subjects"],
+        ["clipboard-list", "Enrolment"],
+        ["clipboard-check", "Attendance"],
+        ["file-pen-line", "Grades"],
+        ["file-chart-column", "Report cards"]
+      ]],
+      ["FINANCE", [
+        ["receipt-text", "Fees & invoices"],
+        ["credit-card", "Payments"],
+        ["wallet", "Accounting & reports"],
+        ["receipt", "Expenses"],
+        ["badge-naira", "Payroll"]
+      ]],
+      ["SCHOOL ADMINISTRATION", [
+        ["bell", "Notifications"],
+        ["workflow", "Automations"],
+        ["scroll-text", "Activity & audit"],
+        ["settings", "School settings"],
+        ["shield-check", "Roles & permissions"]
+      ]]
+    ]
+  },
+  finance: {
+    label: "Finance management",
+    description: "Fees, collections, accounting, spending and payroll",
+    icon: "wallet",
+    eyebrow: "SCHOOL MANAGEMENT / FINANCE",
+    title: "Finance management",
+    subtitle: "Manage receivables, payments, accounting, expenditure and payroll.",
+    groups: [
+      ["FINANCE OVERVIEW", [
+        ["wallet", "Finance dashboard"],
+        ["chart-no-axes-combined", "Finance reports"]
+      ]],
+      ["FEES & RECEIVABLES", [
+        ["list-checks", "Fee types & structures"],
+        ["percent", "Discount rules"],
+        ["file-text", "Invoices"],
+        ["calendar-clock", "Instalment plans"],
+        ["file-minus", "Adjustments"],
+        ["users-round", "Student statements"],
+        ["alert-circle", "Ageing & defaulters"],
+        ["wallet-cards", "Collections"]
+      ]],
+      ["PAYMENTS", [
+        ["credit-card", "Record payments"],
+        ["receipt", "Receipts & allocations"],
+        ["hand-coins", "Student credit"],
+        ["undo-2", "Refunds"],
+        ["landmark", "Gateway settlements"]
+      ]],
+      ["ACCOUNTING", [
+        ["book-open", "Chart of accounts"],
+        ["book-text", "Journals & ledger"],
+        ["calendar-check", "Accounting periods"],
+        ["scale", "Integrity checks"],
+        ["arrow-left-right", "Bank reconciliation"]
+      ]],
+      ["EXPENDITURE & PAYROLL", [
+        ["building-2", "Vendors"],
+        ["receipt-cent", "Expenses & bills"],
+        ["wallet", "Budgets"],
+        ["repeat", "Recurring expenses"],
+        ["users", "Pay components & profiles"],
+        ["calculator", "Payroll runs"],
+        ["file-user", "Payslips & loans"],
+        ["landmark", "Salary transfers"]
+      ]],
+      ["FINANCE SETTINGS", [
+        ["sliders-horizontal", "Finance policies"]
+      ]]
+    ]
+  },
+  academics: {
+    label: "Academic management",
+    description: "School calendar, classes, attendance and results",
+    icon: "graduation-cap",
+    eyebrow: "SCHOOL MANAGEMENT / ACADEMICS",
+    title: "Academic management",
+    subtitle: "Coordinate academic periods, teaching, attendance and student results.",
+    groups: [
+      ["ACADEMIC CALENDAR", [
+        ["calendar-days", "Sessions & terms"]
+      ]],
+      ["SCHOOL STRUCTURE", [
+        ["school", "Classes & sections"],
+        ["book-open", "Subjects"],
+        ["clipboard-list", "Enrolment & promotion"]
+      ]],
+      ["DAILY LEARNING", [
+        ["clipboard-check", "Attendance"],
+        ["users-round", "Teaching assignments"]
+      ]],
+      ["ASSESSMENT & RESULTS", [
+        ["settings-2", "Grading scales"],
+        ["file-pen-line", "Mark sheets"],
+        ["file-chart-column", "Report cards"]
+      ]]
+    ]
+  },
+  people: {
+    label: "People management",
+    description: "Student, guardian and staff records",
+    icon: "users-round",
+    eyebrow: "SCHOOL MANAGEMENT / PEOPLE",
+    title: "People management",
+    subtitle: "Manage student records, family relationships and school staff.",
+    groups: [
+      ["STUDENT RECORDS", [
+        ["users-round", "Student directory"],
+        ["user-round-plus", "Admissions"],
+        ["file-spreadsheet", "CSV import"],
+        ["git-branch", "Branch transfers"],
+        ["graduation-cap", "Graduation lifecycle"]
+      ]],
+      ["FAMILIES", [
+        ["user-round-check", "Guardian directory"],
+        ["link", "Student relationships"],
+        ["mail-plus", "Portal invitations"]
+      ]],
+      ["STAFF", [
+        ["graduation-cap", "Staff directory"],
+        ["git-branch", "Branch assignments"],
+        ["shield-check", "Portal roles"],
+        ["user-round-cog", "Staff lifecycle"]
+      ]]
+    ]
+  },
+  operations: {
+    label: "School administration",
+    description: "Branches, settings, communications and oversight",
+    icon: "settings",
+    eyebrow: "SCHOOL MANAGEMENT / ADMINISTRATION",
+    title: "School administration",
+    subtitle: "Configure the school and oversee communication, automation and activity.",
+    groups: [
+      ["SCHOOL SETUP", [
+        ["git-branch", "Branches"],
+        ["settings", "School profile & settings"],
+        ["shield-check", "Roles & permissions"]
+      ]],
+      ["COMMUNICATION", [
+        ["bell", "Notifications"],
+        ["messages-square", "Message templates"]
+      ]],
+      ["AUTOMATION", [
+        ["workflow", "Automation rules"]
+      ]],
+      ["OVERSIGHT", [
+        ["scroll-text", "Audit activity"],
+        ["calendar-days", "School events"]
+      ]]
+    ]
+  }
 };
 
 const elements = Object.fromEntries(["sidebar","side-nav","overlay","workspace-toggle","workspace-menu","workspace-options","workspace-label","eyebrow","page-title","page-subtitle","overview-view","finance-view","workspace-placeholder","placeholder-title","placeholder-copy","mobile-menu"].map((id) => [id, document.getElementById(id)]));
@@ -64,7 +208,7 @@ function renderNavigation() {
 function renderWorkspaceOptions() {
   elements["workspace-options"].innerHTML = Object.entries(workspaces).map(([key, workspace]) => {
     const selected = key === currentWorkspace;
-    return '<button class="workspace-option' + (selected ? " selected" : "") + '" data-workspace="' + key + '" type="button"' + (selected ? ' aria-current="true"' : "") + '><i data-lucide="' + workspace.icon + '" aria-hidden="true"></i><span><b>' + workspace.label + '</b><small>' + workspace.subtitle.split(".")[0] + '</small></span></button>';
+    return '<button class="workspace-option' + (selected ? " selected" : "") + '" data-workspace="' + key + '" type="button"' + (selected ? ' aria-current="true"' : "") + '><i data-lucide="' + workspace.icon + '" aria-hidden="true"></i><span><b>' + workspace.label + '</b><small>' + workspace.description + '</small></span></button>';
   }).join("");
   elements["workspace-options"].querySelectorAll("[data-workspace]").forEach((button) => button.addEventListener("click", () => switchWorkspace(button.dataset.workspace)));
 }
