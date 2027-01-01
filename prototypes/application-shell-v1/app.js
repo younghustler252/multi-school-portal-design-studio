@@ -170,6 +170,7 @@ function openNavigationPreview(path) {
   elements.pageSubtitle.textContent = `Navigation preview for ${item.label.toLowerCase()}.`;
 
   const isFinanceDashboard = item.path === "/finance/dashboard";
+  workspaceContent.hidden = true;
   elements.overviewView.hidden = true;
   elements.financeView.hidden = !isFinanceDashboard;
   elements.previewView.hidden = isFinanceDashboard;
@@ -217,37 +218,88 @@ document.addEventListener("keydown", (event) => {
 setAccessProfile("schoolWideStaff");
 
 
-/* Profile controls are interactive in this prototype. */
-const profileControls = {
-  sidebarTrigger: document.getElementById("profile-trigger"),
-  topbarTrigger: document.getElementById("top-profile-trigger"),
-  backdrop: document.getElementById("profile-backdrop"),
-  close: document.getElementById("profile-close")
-};
-
-function setProfileOpen(isOpen) {
-  profileControls.backdrop.hidden = !isOpen;
-  profileControls.sidebarTrigger.setAttribute("aria-expanded", String(isOpen));
-  profileControls.topbarTrigger.setAttribute("aria-expanded", String(isOpen));
-
-  if (isOpen) {
-    profileControls.close.focus();
-  } else {
-    profileControls.sidebarTrigger.focus();
-  }
+/* Account dropdown: anchored to the avatar, never a modal. */
+const accountMenu = document.getElementById("profile-dropdown");
+const accountWrap = document.getElementById("profile-dropdown-wrap");
+const accountTriggers = [
+  document.getElementById("profile-trigger"),
+  document.getElementById("top-profile-trigger")
+];
+function toggleAccountMenu(force) {
+  const open = typeof force === "boolean" ? force : accountMenu.hidden;
+  accountMenu.hidden = !open;
+  accountTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(open)));
 }
-
-profileControls.sidebarTrigger.addEventListener("click", () => setProfileOpen(true));
-profileControls.topbarTrigger.addEventListener("click", () => setProfileOpen(true));
-profileControls.close.addEventListener("click", () => setProfileOpen(false));
-
-profileControls.backdrop.addEventListener("click", (event) => {
-  if (event.target === profileControls.backdrop) setProfileOpen(false);
+accountTriggers.forEach((trigger) => trigger.addEventListener("click", (event) => {
+  event.stopPropagation();
+  toggleAccountMenu();
+}));
+accountMenu.addEventListener("click", (event) => {
+  const action = event.target.closest("[data-account-action]");
+  if (!action) return;
+  toggleAccountMenu(false);
+  if (action.dataset.accountAction === "Settings") setWorkspace("settings");
+  else if (action.dataset.accountAction !== "Logout") showWorkspaceMessage(action.dataset.accountAction, "Account area preview");
+});
+document.addEventListener("click", (event) => {
+  if (!accountWrap.contains(event.target) && !accountTriggers.some((trigger) => trigger.contains(event.target))) toggleAccountMenu(false);
 });
 
+/* Workspace switcher: independent from the account dropdown and permission preview. */
+const workspaceMenu = document.getElementById("workspace-menu");
+const workspaceTrigger = document.getElementById("workspace-trigger");
+const workspaceContent = document.getElementById("workspace-content");
+function toggleWorkspaceMenu(force) {
+  const open = typeof force === "boolean" ? force : workspaceMenu.hidden;
+  workspaceMenu.hidden = !open;
+  workspaceTrigger.setAttribute("aria-expanded", String(open));
+}
+workspaceTrigger.addEventListener("click", (event) => {
+  event.stopPropagation();
+  toggleAccountMenu(false);
+  toggleWorkspaceMenu();
+});
+document.addEventListener("click", (event) => {
+  if (!document.getElementById("workspace-dropdown-wrap").contains(event.target)) toggleWorkspaceMenu(false);
+});
+function showWorkspaceMessage(title, description) {
+  elements.overviewView.hidden = true;
+  elements.financeView.hidden = true;
+  elements.previewView.hidden = true;
+  workspaceContent.hidden = false;
+  workspaceContent.innerHTML = `<section class="workspace-placeholder"><div class="workspace-placeholder-icon"><i data-lucide="layers-3"></i></div><p class="eyebrow">SCHOOLOS WORKSPACE</p><h2>${title}</h2><p>${description}</p><div class="workspace-placeholder-note">This workspace is part of the design direction. Detailed screens and data workflows will be designed as separate reviewable prototypes.</div></section>`;
+  elements.pageTitle.textContent = title;
+  elements.pageEyebrow.textContent = "WORKSPACE";
+  elements.pageSubtitle.textContent = description;
+  renderIcons();
+}
+function setWorkspace(key) {
+  toggleWorkspaceMenu(false);
+  workspaceContent.hidden = true;
+  elements.overviewView.hidden = key !== "overview";
+  elements.financeView.hidden = key !== "finance";
+  elements.previewView.hidden = true;
+  const config = {
+    overview: ["School overview", "A clear picture of what is happening across your school today."],
+    finance: ["Finance", "Fees, billing, collections, payment records and financial operations."],
+    people: ["People", "Manage staff, students, guardians and school relationships."],
+    academics: ["Academics", "Coordinate classes, subjects, attendance, grades and report cards."],
+    settings: ["School settings", "Configure school identity, academic structure, campuses and operational preferences."],
+    automations: ["Automations", "Design and monitor school workflows, reminders and recurring operational tasks."],
+    insights: ["Insights", "Understand attendance, academic outcomes and school-wide performance."]
+  };
+  const [title, description] = config[key];
+  elements.pageTitle.textContent = title;
+  elements.pageEyebrow.textContent = "SCHOOL WORKSPACE";
+  elements.pageSubtitle.textContent = description;
+  if (key !== "overview" && key !== "finance") showWorkspaceMessage(title, description);
+  document.querySelectorAll("[data-workspace]").forEach((button) => button.classList.toggle("selected", button.dataset.workspace === key));
+}
+document.querySelectorAll("[data-workspace]").forEach((button) => button.addEventListener("click", () => setWorkspace(button.dataset.workspace)));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !profileControls.backdrop.hidden) {
-    setProfileOpen(false);
+  if (event.key === "Escape") {
+    toggleAccountMenu(false);
+    toggleWorkspaceMenu(false);
   }
 });
 
