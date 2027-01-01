@@ -112,6 +112,42 @@ The actual route paths are:
 - Finance: `/finance/dashboard` (with `/finance/fees` and `/finance/payments` aliases covered by the same access rules)
 - Insights: `/insights/overview`, `/insights/attendance`, `/insights/grades`
 
+### Menu-to-route permission map
+
+The table below follows the current `route-access.ts` rules. “OR” means the rule accepts any listed key. Scope is a minimum unless marked “exactly OWN”. Staff entries also require the STAFF persona.
+
+| Menu entry | Route | Required permission / condition |
+|---|---|---|
+| Home | `/home` | Signed-in school session |
+| Staff | `/school/staff` | `staff.view`, ASSIGNED or broader |
+| Students | `/school/students` | `students.view`, ASSIGNED or broader |
+| Guardians | `/school/guardians` | `guardians.view`, ASSIGNED or broader |
+| Classes | `/school/classes` | `classes.view`, ASSIGNED or broader |
+| Subjects | `/school/subjects` | `classes.view`, ASSIGNED or broader |
+| School Attendance | `/school/attendance` | `attendance.view` OR `attendance.mark`, ASSIGNED or broader |
+| School Grades | `/school/grades` | `grades.view` OR `grades.enter`, ASSIGNED or broader |
+| School Report cards | `/school/report-cards` | `report_cards.view`, ASSIGNED or broader |
+| Fees | `/school/fees` | `fees.invoices.view` OR `fees.setup.view`, ASSIGNED or broader |
+| Payments | `/school/payments` | `payments.view`, ASSIGNED or broader |
+| Notifications | `/school/notifications` | `notifications.view`, ASSIGNED or broader |
+| Announcements | `/school/announcements` | `notifications.send`, ASSIGNED or broader |
+| Settings | `/school/settings` | `school_settings.view` OR `school.view`, ASSIGNED or broader |
+| Teaching Overview | `/teaching/dashboard` | `classes.view`, ALL |
+| My classes | `/teaching/classes` | `classes.view`, ALL |
+| Teaching Attendance | `/teaching/attendance` | `attendance.view` OR `attendance.mark`, ASSIGNED or broader |
+| Teaching Grades | `/teaching/grades` | `grades.view` OR `grades.enter`, ASSIGNED or broader |
+| Teaching Report cards | `/teaching/report-cards` | `report_cards.view`, ASSIGNED or broader |
+| Finance Overview | `/finance/dashboard` | `school.dashboard.view`, ALL |
+| Insights Overview | `/insights/overview` | `school.dashboard.view`, ALL |
+| Insights Attendance | `/insights/attendance` | `attendance.view`, ALL |
+| Insights Grades | `/insights/grades` | `grades.view`, ALL |
+
+Teaching group visibility has an additional group-level condition: at least one of `attendance.view`, `attendance.mark`, `grades.view`, `grades.enter` or `report_cards.view` must be held at exactly ASSIGNED scope. The source then hides the duplicate School menu entries for Attendance, Grades and Report cards when their Teaching counterparts are visible.
+
+Guardian pages require GUARDIAN persona and exactly OWN scope for the permission-backed entries: My children (`students.view`), Fees (`fees.view`), Payments (`payments.pay`) and Report cards (`report_cards.view`). Guardian Notifications is persona-only.
+
+Student pages require STUDENT persona. Dashboard is persona-only; Attendance (`attendance.view`), Grades (`grades.view`), Report cards (`report_cards.view`) and Fees (`fees.view`) require exactly OWN scope.
+
 ### Family and student navigation
 
 Guardian and student menus are separate, persona-scoped experiences:
