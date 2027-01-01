@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#f5f7fb">
     <title>
-      SchoolOS — Admin workspace concept
+      SchoolOS — Permission-aligned navigation concept
     </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +44,16 @@
         <i data-lucide="chevrons-up-down" style="width:16px;color:#8b98b1">
         </i>
       </div>
+      <div class="access-preview-control">
+        <label for="access-preview">PREVIEW ACCESS MODEL</label>
+        <select id="access-preview" aria-label="Preview permission profile">
+          <option value="schoolWideStaff">School-wide staff</option>
+          <option value="assignedStaff">Assigned staff</option>
+          <option value="guardian">Guardian</option>
+          <option value="student">Student</option>
+        </select>
+        <small id="access-preview-note">Illustrates broad staff permissions (ALL scope).</small>
+      </div>
       <nav id="side-nav">
       </nav>
       <div class="sidebar-foot">
@@ -78,33 +88,9 @@
           </label>
         </div>
         <div class="top-right">
-          <div class="workspace-wrap">
-            <button class="workspace-select" id="workspace-toggle" aria-haspopup="true" aria-expanded="false">
-              <span class="ws-icon">
-                <i data-lucide="layout-dashboard">
-                </i>
-              </span>
-              <span id="workspace-label">
-                School overview
-              </span>
-              <i data-lucide="chevron-down">
-              </i>
-            </button>
-            <div class="workspace-menu" id="workspace-menu">
-              <div class="menu-caption">
-                Switch workspace
-              </div>
-              <div id="workspace-options">
-              </div>
-            </div>
-          </div>
           <div class="top-actions">
-            <button class="icon-button" aria-label="Calendar">
-              <i data-lucide="calendar-days">
-              </i>
-            </button>
-            <button class="icon-button" aria-label="Messages">
-              <i data-lucide="messages-square">
+            <button class="icon-button" aria-label="Toggle theme">
+              <i data-lucide="moon">
               </i>
             </button>
             <button class="icon-button" aria-label="Notifications">
@@ -845,14 +831,16 @@
             </article>
           </section>
         </div>
-        <section class="panel workspace-placeholder" id="workspace-placeholder" hidden>
+        <section class="panel navigation-preview" id="navigation-preview" hidden>
+          <div class="panel-head">
+            <div>
+              <h3 id="navigation-preview-title">Navigation preview</h3>
+              <p>This is a route and menu alignment preview, not a completed screen.</p>
+            </div>
+          </div>
           <div class="panel-body">
-            <h3 id="placeholder-title">
-              Workspace preview
-            </h3>
-            <p id="placeholder-copy">
-              This workspace is part of the navigation concept. Its detailed screens will be designed in a later pass.
-            </p>
+            <p>Source route: <code id="navigation-preview-path"></code></p>
+            <p>Detailed page design will follow after the application shell and permission map are approved.</p>
           </div>
         </section>
       </div>
