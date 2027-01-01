@@ -1,244 +1,216 @@
-const workspaces = {
-  overview: {
-    label: "School overview",
-    description: "Cross-school activity and operational summaries",
-    icon: "layout-dashboard",
-    eyebrow: "SCHOOL MANAGEMENT",
-    title: "School overview",
-    subtitle: "A consolidated view of school activity, people, academics and finance.",
-    groups: [
-      ["OVERVIEW", [
-        ["layout-dashboard", "Dashboard"],
-        ["calendar-days", "Sessions & terms"],
-        ["git-branch", "Branches"]
-      ]],
-      ["PEOPLE", [
-        ["users-round", "Students"],
-        ["user-round-check", "Guardians"],
-        ["graduation-cap", "Staff"]
-      ]],
-      ["ACADEMICS", [
-        ["school", "Classes & subjects"],
-        ["clipboard-list", "Enrolment"],
-        ["clipboard-check", "Attendance"],
-        ["file-pen-line", "Grades"],
-        ["file-chart-column", "Report cards"]
-      ]],
-      ["FINANCE", [
-        ["receipt-text", "Fees & invoices"],
-        ["credit-card", "Payments"],
-        ["wallet", "Accounting & reports"],
-        ["receipt", "Expenses"],
-        ["banknote", "Payroll"]
-      ]],
-      ["SCHOOL ADMINISTRATION", [
-        ["bell", "Notifications"],
-        ["workflow", "Automations"],
-        ["scroll-text", "Activity & audit"],
-        ["settings", "School settings"],
-        ["shield-check", "Roles & permissions"]
-      ]]
+/**
+ * SchoolOS navigation preview.
+ *
+ * The menu structure mirrors apps/web/src/lib/route-access.ts and nav-model.ts
+ * from the multi-school-portal refactor/modules branch. Preview profiles are
+ * permission-shape examples, not hard-coded product roles.
+ */
+
+const navigationProfiles = {
+  schoolWideStaff: {
+    label: "School-wide staff access",
+    note: "Illustrates broad staff permissions (ALL scope).",
+    items: [
+      { label: "Home", icon: "house", group: null, path: "/home" },
+      { label: "Staff", icon: "user-cog", group: "School", path: "/school/staff" },
+      { label: "Students", icon: "graduation-cap", group: "School", path: "/school/students" },
+      { label: "Guardians", icon: "users-round", group: "School", path: "/school/guardians" },
+      { label: "Classes", icon: "layers", group: "School", path: "/school/classes" },
+      { label: "Subjects", icon: "book-open", group: "School", path: "/school/subjects" },
+      { label: "Attendance", icon: "clipboard-check", group: "School", path: "/school/attendance" },
+      { label: "Grades", icon: "file-pen-line", group: "School", path: "/school/grades" },
+      { label: "Report cards", icon: "file-chart-column", group: "School", path: "/school/report-cards" },
+      { label: "Fees", icon: "receipt-text", group: "School", path: "/school/fees" },
+      { label: "Payments", icon: "credit-card", group: "School", path: "/school/payments" },
+      { label: "Notifications", icon: "bell", group: "School", path: "/school/notifications" },
+      { label: "Announcements", icon: "megaphone", group: "School", path: "/school/announcements" },
+      { label: "Settings", icon: "settings", group: "School", path: "/school/settings" },
+      { label: "Finance overview", icon: "wallet", group: "Finance", path: "/finance/dashboard" },
+      { label: "Overview", icon: "layout-dashboard", group: "Insights", path: "/insights/overview" },
+      { label: "Attendance", icon: "chart-no-axes-combined", group: "Insights", path: "/insights/attendance" },
+      { label: "Grades", icon: "chart-column", group: "Insights", path: "/insights/grades" }
     ]
   },
-  finance: {
-    label: "Finance management",
-    description: "Fees, collections, accounting, spending and payroll",
-    icon: "wallet",
-    eyebrow: "SCHOOL MANAGEMENT / FINANCE",
-    title: "Finance management",
-    subtitle: "Manage receivables, payments, accounting, expenditure and payroll.",
-    groups: [
-      ["FINANCE OVERVIEW", [
-        ["wallet", "Finance dashboard"],
-        ["chart-no-axes-combined", "Finance reports"]
-      ]],
-      ["FEES & RECEIVABLES", [
-        ["list-checks", "Fee types & structures"],
-        ["percent", "Discount rules"],
-        ["file-text", "Invoices"],
-        ["calendar-clock", "Instalment plans"],
-        ["file-minus", "Adjustments"],
-        ["users-round", "Student statements"],
-        ["alert-circle", "Ageing & defaulters"],
-        ["wallet-cards", "Collections"]
-      ]],
-      ["PAYMENTS", [
-        ["credit-card", "Record payments"],
-        ["receipt", "Receipts & allocations"],
-        ["hand-coins", "Student credit"],
-        ["undo-2", "Refunds"],
-        ["landmark", "Gateway settlements"]
-      ]],
-      ["ACCOUNTING", [
-        ["book-open", "Chart of accounts"],
-        ["book-text", "Journals & ledger"],
-        ["calendar-check", "Accounting periods"],
-        ["scale", "Integrity checks"],
-        ["arrow-left-right", "Bank reconciliation"]
-      ]],
-      ["EXPENDITURE & PAYROLL", [
-        ["building-2", "Vendors"],
-        ["receipt-cent", "Expenses & bills"],
-        ["wallet", "Budgets"],
-        ["repeat", "Recurring expenses"],
-        ["users", "Pay components & profiles"],
-        ["calculator", "Payroll runs"],
-        ["file-user", "Payslips & loans"],
-        ["landmark", "Salary transfers"]
-      ]],
-      ["FINANCE SETTINGS", [
-        ["sliders-horizontal", "Finance policies"]
-      ]]
+
+  assignedStaff: {
+    label: "Assigned staff access",
+    note: "Illustrates teaching permissions at ASSIGNED scope. Actual entries depend on the permission set.",
+    items: [
+      { label: "Home", icon: "house", group: null, path: "/home" },
+      { label: "Staff", icon: "user-cog", group: "School", path: "/school/staff" },
+      { label: "Students", icon: "graduation-cap", group: "School", path: "/school/students" },
+      { label: "Guardians", icon: "users-round", group: "School", path: "/school/guardians" },
+      { label: "Classes", icon: "layers", group: "School", path: "/school/classes" },
+      { label: "Subjects", icon: "book-open", group: "School", path: "/school/subjects" },
+      { label: "Overview", icon: "layout-dashboard", group: "Teaching", path: "/teaching/dashboard" },
+      { label: "My classes", icon: "school", group: "Teaching", path: "/teaching/classes" },
+      { label: "Attendance", icon: "clipboard-check", group: "Teaching", path: "/teaching/attendance" },
+      { label: "Grades", icon: "file-pen-line", group: "Teaching", path: "/teaching/grades" },
+      { label: "Report cards", icon: "file-chart-column", group: "Teaching", path: "/teaching/report-cards" }
     ]
   },
-  academics: {
-    label: "Academic management",
-    description: "School calendar, classes, attendance and results",
-    icon: "graduation-cap",
-    eyebrow: "SCHOOL MANAGEMENT / ACADEMICS",
-    title: "Academic management",
-    subtitle: "Coordinate academic periods, teaching, attendance and student results.",
-    groups: [
-      ["ACADEMIC CALENDAR", [
-        ["calendar-days", "Sessions & terms"]
-      ]],
-      ["SCHOOL STRUCTURE", [
-        ["school", "Classes & sections"],
-        ["book-open", "Subjects"],
-        ["clipboard-list", "Enrolment & promotion"]
-      ]],
-      ["DAILY LEARNING", [
-        ["clipboard-check", "Attendance"],
-        ["users-round", "Teaching assignments"]
-      ]],
-      ["ASSESSMENT & RESULTS", [
-        ["settings-2", "Grading scales"],
-        ["file-pen-line", "Mark sheets"],
-        ["file-chart-column", "Report cards"]
-      ]]
+
+  guardian: {
+    label: "Guardian access",
+    note: "Own linked children and family-visible information.",
+    items: [
+      { label: "My children", icon: "users-round", group: null, path: "/family/children" },
+      { label: "Fees", icon: "receipt-text", group: null, path: "/family/fees" },
+      { label: "Payments", icon: "credit-card", group: null, path: "/family/payments" },
+      { label: "Report cards", icon: "file-chart-column", group: null, path: "/family/report-cards" },
+      { label: "Notifications", icon: "bell", group: null, path: "/family/notifications" }
     ]
   },
-  people: {
-    label: "People management",
-    description: "Student, guardian and staff records",
-    icon: "users-round",
-    eyebrow: "SCHOOL MANAGEMENT / PEOPLE",
-    title: "People management",
-    subtitle: "Manage student records, family relationships and school staff.",
-    groups: [
-      ["STUDENT RECORDS", [
-        ["users-round", "Student directory"],
-        ["user-round-plus", "Admissions"],
-        ["file-spreadsheet", "CSV import"],
-        ["git-branch", "Branch transfers"],
-        ["graduation-cap", "Graduation lifecycle"]
-      ]],
-      ["FAMILIES", [
-        ["user-round-check", "Guardian directory"],
-        ["link", "Student relationships"],
-        ["mail-plus", "Portal invitations"]
-      ]],
-      ["STAFF", [
-        ["graduation-cap", "Staff directory"],
-        ["git-branch", "Branch assignments"],
-        ["shield-check", "Portal roles"],
-        ["user-round-cog", "Staff lifecycle"]
-      ]]
-    ]
-  },
-  operations: {
-    label: "School administration",
-    description: "Branches, settings, communications and oversight",
-    icon: "settings",
-    eyebrow: "SCHOOL MANAGEMENT / ADMINISTRATION",
-    title: "School administration",
-    subtitle: "Configure the school and oversee communication, automation and activity.",
-    groups: [
-      ["SCHOOL SETUP", [
-        ["git-branch", "Branches"],
-        ["settings", "School profile & settings"],
-        ["credit-card", "Subscription & billing"],
-        ["shield-check", "Roles & permissions"]
-      ]],
-      ["COMMUNICATION", [
-        ["bell", "Notifications"],
-        ["messages-square", "Message templates"]
-      ]],
-      ["AUTOMATION", [
-        ["workflow", "Automation rules"]
-      ]],
-      ["OVERSIGHT", [
-        ["scroll-text", "Audit activity"]
-      ]]
+
+  student: {
+    label: "Student access",
+    note: "Own learning information and published results.",
+    items: [
+      { label: "Dashboard", icon: "layout-dashboard", group: null, path: "/learning/dashboard" },
+      { label: "Attendance", icon: "clipboard-check", group: null, path: "/learning/attendance" },
+      { label: "Grades", icon: "file-pen-line", group: null, path: "/learning/grades" },
+      { label: "Report cards", icon: "file-chart-column", group: null, path: "/learning/report-cards" },
+      { label: "Fees", icon: "receipt-text", group: null, path: "/learning/fees" }
     ]
   }
 };
 
-const elements = Object.fromEntries(["sidebar","side-nav","overlay","workspace-toggle","workspace-menu","workspace-options","workspace-label","eyebrow","page-title","page-subtitle","overview-view","finance-view","workspace-placeholder","placeholder-title","placeholder-copy","mobile-menu"].map((id) => [id, document.getElementById(id)]));
-let currentWorkspace = "overview";
-let activeNavigationItem = "Dashboard";
+const elements = {
+  sidebar: document.getElementById("sidebar"),
+  sideNav: document.getElementById("side-nav"),
+  overlay: document.getElementById("overlay"),
+  mobileMenu: document.getElementById("mobile-menu"),
+  profileSelect: document.getElementById("access-preview"),
+  profileNote: document.getElementById("access-preview-note"),
+  pageTitle: document.getElementById("page-title"),
+  pageSubtitle: document.getElementById("page-subtitle"),
+  pageEyebrow: document.getElementById("eyebrow"),
+  overviewView: document.getElementById("overview-view"),
+  financeView: document.getElementById("finance-view"),
+  previewView: document.getElementById("navigation-preview"),
+  previewTitle: document.getElementById("navigation-preview-title"),
+  previewPath: document.getElementById("navigation-preview-path")
+};
 
-function renderIcons() { if (window.lucide) window.lucide.createIcons(); }
-function closeWorkspaceMenu() { elements["workspace-menu"].classList.remove("open"); elements["workspace-toggle"].setAttribute("aria-expanded", "false"); }
-function closeMobileNavigation() { elements.sidebar.classList.remove("open"); elements.overlay.classList.remove("show"); elements["mobile-menu"].setAttribute("aria-expanded", "false"); }
+let currentProfile = "schoolWideStaff";
+let activePath = "/home";
 
-function setActiveNavigation(label) {
-  activeNavigationItem = label;
-  elements["side-nav"].querySelectorAll(".nav-item").forEach((item) => {
-    const active = item.dataset.navigation === label;
-    item.classList.toggle("active", active);
-    if (active) item.setAttribute("aria-current", "page"); else item.removeAttribute("aria-current");
-  });
+function renderIcons() {
+  window.lucide?.createIcons();
+}
+
+function closeMobileNavigation() {
+  elements.sidebar.classList.remove("open");
+  elements.overlay.classList.remove("show");
+  elements.mobileMenu.setAttribute("aria-expanded", "false");
+}
+
+function groupItems(items) {
+  const groups = [];
+  for (const item of items) {
+    const groupName = item.group || "";
+    let group = groups.find((entry) => entry.name === groupName);
+    if (!group) {
+      group = { name: groupName, items: [] };
+      groups.push(group);
+    }
+    group.items.push(item);
+  }
+  return groups;
 }
 
 function renderNavigation() {
-  const workspace = workspaces[currentWorkspace];
-  elements["side-nav"].innerHTML = workspace.groups.map(([heading, items]) => {
-    const links = items.map(([icon, label]) => {
-      const active = label === activeNavigationItem;
-      const count = label === "Admissions" && currentWorkspace === "overview" ? '<span class="count">12</span>' : "";
-      return '<button class="nav-item' + (active ? " active" : "") + '" type="button" data-navigation="' + label + '"' + (active ? ' aria-current="page"' : "") + '><i data-lucide="' + icon + '" aria-hidden="true"></i><span>' + label + '</span>' + count + '</button>';
+  const profile = navigationProfiles[currentProfile];
+  const groups = groupItems(profile.items);
+
+  elements.sideNav.innerHTML = groups.map(({ name, items }) => {
+    const heading = name
+      ? `<div class="group-label">${name}</div>`
+      : "";
+
+    const links = items.map((item) => {
+      const active = item.path === activePath;
+      return `
+        <button
+          class="nav-item${active ? " active" : ""}"
+          type="button"
+          data-path="${item.path}"
+          aria-current="${active ? "page" : "false"}"
+        >
+          <i data-lucide="${item.icon}" aria-hidden="true"></i>
+          <span>${item.label}</span>
+        </button>
+      `;
     }).join("");
-    return '<section class="group"><div class="group-label">' + heading + '</div>' + links + '</section>';
+
+    return `<section class="group">${heading}${links}</section>`;
   }).join("");
-  elements["side-nav"].querySelectorAll(".nav-item").forEach((item) => item.addEventListener("click", () => { setActiveNavigation(item.dataset.navigation); closeMobileNavigation(); }));
+
+  elements.sideNav.querySelectorAll("[data-path]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openNavigationPreview(button.dataset.path);
+      closeMobileNavigation();
+      renderNavigation();
+    });
+  });
+
   renderIcons();
 }
 
-function renderWorkspaceOptions() {
-  elements["workspace-options"].innerHTML = Object.entries(workspaces).map(([key, workspace]) => {
-    const selected = key === currentWorkspace;
-    return '<button class="workspace-option' + (selected ? " selected" : "") + '" data-workspace="' + key + '" type="button"' + (selected ? ' aria-current="true"' : "") + '><i data-lucide="' + workspace.icon + '" aria-hidden="true"></i><span><b>' + workspace.label + '</b><small>' + workspace.description + '</small></span></button>';
-  }).join("");
-  elements["workspace-options"].querySelectorAll("[data-workspace]").forEach((button) => button.addEventListener("click", () => switchWorkspace(button.dataset.workspace)));
+function openNavigationPreview(path) {
+  const profile = navigationProfiles[currentProfile];
+  const item = profile.items.find((entry) => entry.path === path);
+  if (!item) return;
+
+  activePath = path;
+  elements.pageTitle.textContent = item.label;
+  elements.pageEyebrow.textContent = item.group
+    ? `SCHOOL PORTAL / ${item.group.toUpperCase()}`
+    : "SCHOOL PORTAL";
+  elements.pageSubtitle.textContent = `Navigation preview for ${item.label.toLowerCase()}.`;
+
+  elements.overviewView.hidden = true;
+  elements.financeView.hidden = true;
+  elements.previewView.hidden = false;
+  elements.previewTitle.textContent = item.label;
+  elements.previewPath.textContent = item.path;
 }
 
-function switchWorkspace(key) {
-  if (!Object.prototype.hasOwnProperty.call(workspaces, key)) return;
-  currentWorkspace = key;
-  const workspace = workspaces[key];
-  activeNavigationItem = workspace.groups[0][1][0][1];
-  elements["workspace-label"].textContent = workspace.label;
-  elements.eyebrow.textContent = workspace.eyebrow;
-  elements["page-title"].textContent = workspace.title;
-  elements["page-subtitle"].textContent = workspace.subtitle;
-  elements["overview-view"].hidden = key !== "overview";
-  elements["finance-view"].hidden = key !== "finance";
-  elements["workspace-placeholder"].hidden = key === "overview" || key === "finance";
-  elements["placeholder-title"].textContent = workspace.title;
-  elements["placeholder-copy"].textContent = "The " + workspace.label.toLowerCase() + " workspace is represented here as a navigation preview. Its detailed screens have not been designed yet.";
-  closeWorkspaceMenu();
-  renderWorkspaceOptions();
+function setAccessProfile(key) {
+  if (!Object.prototype.hasOwnProperty.call(navigationProfiles, key)) return;
+
+  currentProfile = key;
+  const profile = navigationProfiles[key];
+
+  activePath = profile.items[0].path;
+  elements.profileNote.textContent = profile.note;
+  elements.pageTitle.textContent = key === "schoolWideStaff"
+    ? "School overview"
+    : profile.label;
+  elements.pageEyebrow.textContent = "ACCESS MODEL PREVIEW";
+  elements.pageSubtitle.textContent = profile.note;
+
+  elements.overviewView.hidden = key !== "schoolWideStaff";
+  elements.financeView.hidden = true;
+  elements.previewView.hidden = true;
+
   renderNavigation();
-  renderIcons();
 }
 
-elements["workspace-toggle"].addEventListener("click", () => {
-  const open = elements["workspace-menu"].classList.toggle("open");
-  elements["workspace-toggle"].setAttribute("aria-expanded", String(open));
+elements.profileSelect.addEventListener("change", (event) => {
+  setAccessProfile(event.target.value);
 });
-document.addEventListener("click", (event) => { if (!event.target.closest(".workspace-wrap")) closeWorkspaceMenu(); });
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") { closeWorkspaceMenu(); closeMobileNavigation(); } });
-elements["mobile-menu"].addEventListener("click", () => { elements.sidebar.classList.add("open"); elements.overlay.classList.add("show"); elements["mobile-menu"].setAttribute("aria-expanded", "true"); });
+
+elements.mobileMenu.addEventListener("click", () => {
+  elements.sidebar.classList.add("open");
+  elements.overlay.classList.add("show");
+  elements.mobileMenu.setAttribute("aria-expanded", "true");
+});
+
 elements.overlay.addEventListener("click", closeMobileNavigation);
-switchWorkspace("overview");
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMobileNavigation();
+});
+
+setAccessProfile("schoolWideStaff");
