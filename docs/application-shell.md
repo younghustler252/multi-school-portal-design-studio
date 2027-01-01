@@ -1,188 +1,118 @@
-# SchoolOS application shell — workspace-based admin concept
+# SchoolOS application shell — source-aligned navigation concept
 
-**Status:** Revised concept for product-owner review; not approved  
-**Branch:** `prototype/mobile-first-shell-v1`  
+**Status:** Design prototype aligned to the current web navigation source; visual approval pending  
+**Design branch:** `prototype/mobile-first-shell-v1`  
+**Application source branch:** `refactor/modules`  
+**Application source snapshot:** `2f18251b0bfb23fc89e62ba9a028efff325ffc69`  
 **Updated:** 2027-01-01
 
-## Reference study
+## Source files reviewed
 
-Reference supplied by the product owner:
-https://preskool.dreamstechnologies.com/html/index.html
+The actual Next.js navigation and shell were inspected in:
 
-The supplied screenshot and reference page were reviewed. The useful design characteristics are:
+- `apps/web/src/lib/routes.ts`
+- `apps/web/src/lib/route-access.ts`
+- `apps/web/src/lib/nav-model.ts`
+- `apps/web/src/lib/nav-config.ts`
+- `apps/web/src/components/layout/sidebar.tsx`
+- `apps/web/src/components/layout/topbar.tsx`
+- `apps/web/src/components/layout/dashboard-shell.tsx`
+- `apps/web/src/components/layout/route-access-guard.tsx`
+- `apps/web/src/app/(dashboard)/layout.tsx`
+- `apps/web/src/components/layout/admin-sidebar.tsx`
 
-- A persistent, substantial left navigation with grouped domain modules.
-- A clear school identity / campus switcher near the top of the sidebar.
-- A slim utility header with prominent search, compact icon actions and a recognisable user profile.
-- Strong page titles and contextual breadcrumbs.
-- A school-context welcome panel with a distinct icon block and direct operational actions.
-- Dashboard cards with visible borders, purposeful spacing and a more confident typographic hierarchy.
-- Distinctive highlight panels and richer dashboard widgets instead of a repeated grid of identical generic KPI tiles.
-- A coherent profile dropdown / account area rather than a text-only avatar placeholder.
+## Navigation architecture — confirmed source behaviour
 
-The SchoolOS concept should learn from this craft and information hierarchy without copying the template, branding, exact composition or its full module catalogue.
+The previous workspace-selector concept did not match the current application. The web app uses a **single sidebar generated from permission rules**, not a topbar selector that switches between School, Finance and Academics applications.
 
-## Key product decision: one application, multiple workspaces
+The route registry defines the page paths. The route-access registry defines persona, permission, scope, labels, icons and grouping. The navigation model derives visible menu entries from those same rules. The route guard uses the same rules to decide whether a page may render. The API independently enforces authorization.
 
-A school administrator has several substantial responsibilities. A single flat sidebar containing every function becomes difficult to scan, while separate applications for each department fragment the school context and create unnecessary navigation overhead.
+### School-side menu
 
-The proposed model is **one SchoolOS application with switchable management workspaces**.
+| Group | Menu entries |
+|---|---|
+| Home | Home |
+| School | Staff, Students, Guardians, Classes, Subjects, Attendance, Grades, Report cards, Fees, Payments, Notifications, Announcements, Settings |
+| Teaching | Overview, My classes, Attendance, Grades, Report cards |
+| Finance | Overview |
+| Insights | Overview, Attendance, Grades |
 
-A workspace selector in the topbar switches the administrator's working context. The sidebar then changes to show the navigation for that domain. The user remains in the same school, tenant, account and application shell.
+Important rules:
 
-### Proposed workspaces
+- Teaching appears only when a staff session has at least one teaching permission at exactly ASSIGNED scope.
+- While Teaching is visible, the School versions of Attendance, Grades and Report cards are hidden from the menu in favour of their Teaching destinations. Both route families remain covered by access rules.
+- Finance currently contributes one sidebar entry: its overview.
+- Fees and Payments remain under School because the Finance aliases use the same page destinations; they should not appear twice.
+- Insights are school-wide read-only overviews and require ALL scope.
+- Other School entries are individually filtered by permission and scope.
+- The menu does not infer access from role names.
 
-| Workspace | Purpose | Example navigation |
-|---|---|---|
-| School overview | Cross-school situational awareness and shortcuts | Dashboard, calendar, students, teachers, admissions, academics, finance, analytics |
-| Finance management | Day-to-day school finance | Finance dashboard, fee structures, invoices, receipts, fee collection, payment records, reconciliation, expenses, ledger, financial reports |
-| Academic management | Academic administration | Classes, subjects, timetable, lesson plans, assignments, attendance, examinations, report cards, academic analytics |
-| People & HR | Student and workforce records | Student directory, admissions, student records, teachers, staff, leave and attendance, roles |
-| School operations | Day-to-day administration | Calendar, attendance, announcements, documents, communication, settings |
-| Reports & analytics | Cross-domain reporting | Enrolment, finance, attendance and academic reports |
+### Guardian and student menus
 
-These are proposed navigation groupings, not a request to implement every listed function immediately. The final menu must be reconciled against the approved SchoolOS roadmap and implemented capabilities.
+Guardian and Student are separate personas with own-data experiences:
 
-### Workspace behaviour
+- Guardian: My children, Fees, Payments, Report cards, Notifications.
+- Student: Dashboard, Attendance, Grades, Report cards, Fees.
 
-- The selector displays the current workspace clearly.
-- Selecting a workspace updates the sidebar navigation and page context without a full application switch.
-- The school/campus identity remains visible and independent of workspace selection.
-- The academic-year control remains a global context control where relevant.
-- Search, notifications, messages and account access remain in the global topbar.
-- Workspace selection is a navigation convenience, not a permission boundary. Backend authorization remains authoritative.
-- Users only see workspaces and actions permitted by their role and school configuration.
-- Deep links should resolve to the correct workspace context.
-- Preserve useful page context when switching back and forth where practical; do not unexpectedly discard unsaved work.
+Their navigation is not a reduced School Admin menu.
 
-## Visual direction revision
+### Platform administration
 
-The first prototypes were judged too generic, too small in typography and visually muted. The current concept changes the visual language:
+Platform administration uses a separate realm and shell. The platform sidebar is permission-filtered and currently includes Dashboard, Schools, Users, Plans, Subscriptions, Feedback, Notifications and Settings. It is not a school workspace.
 
-- More confident blue / indigo as the primary interactive accent, with distinct cyan, violet, green and amber data accents.
-- Stronger heading and body hierarchy.
-- Larger sidebar labels, controls, card headings, metadata and KPI values.
-- Nunito Sans as the prototype font candidate, replacing the previous Plus Jakarta Sans candidate for this exploration.
-- Real line icons through Lucide rather than Unicode glyphs / emoji-like substitutes.
-- Portrait photography for administrator identity and avatars rather than initials in coloured circles.
-- Clearly outlined cards, slightly more defined elevation, larger radii on major containers and carefully structured panels.
-- A more expressive welcome panel and stronger operational action buttons.
+## Design implications
 
-Colour and font changes are exploration candidates. They are not yet approved foundations. Verify all text and icon contrast in the rendered design.
+1. Do not use a workspace selector as though it already exists in SchoolOS.
+2. Keep one coherent school-side shell and let permission-derived navigation expose the areas the signed-in user can use.
+3. Treat Finance as a major domain in page design, but do not invent sidebar routes that the current web app does not expose.
+4. Avoid duplicate entries when a feature has multiple route aliases.
+5. Keep Guardian, Student and Platform experiences distinct while sharing the component system.
+6. Permission visibility is a UX concern only; it does not replace API authorization.
+7. Distinguish backend modules from current web pages. Finance contains substantial backend capabilities (ledger, reconciliation, expenses, budgets, payroll, settlements and reports), but the current web sidebar does not expose each as a dedicated page. Their frontend availability needs to be confirmed before adding them to the prototype as destinations.
 
-## Current prototype contents
+## Prototype review tooling
 
-File: `prototypes/application-shell-v1/index.html`
+The prototype has a **Preview access model** selector with four illustrative permission-shape presets:
 
-- School overview workspace with enrolment, attendance, staff, finance snapshot, capacity, trend and activity panels.
-- Finance management workspace with finance KPIs, recent invoices and finance shortcuts.
-- Topbar workspace selector with School overview, Finance management, Academic management, People & HR, School operations and Reports & analytics options.
-- Sidebar changes by selected workspace.
-- Search field, global calendar/messages/notifications controls and account portrait.
-- School/campus selector visual.
-- Responsive sidebar drawer for narrower screens.
-- Responsive dashboard grids and reduced-motion support.
+- School-wide staff access
+- Assigned staff access
+- Guardian access
+- Student access
 
-The workspace selector and sidebar navigation are prototype interactions. Other visible controls are mostly visual examples, not fully wired product functionality.
+This selector exists only to help reviewers inspect the different menu shapes. It is not a product requirement, is not an authentication mechanism, and does not reproduce every possible custom permission combination. Actual menus are derived from the user's API-provided permissions and scope.
 
-## Persona / role model
+The current prototype mirrors the high-level source menu groupings and route paths. Clicking a menu item without a designed destination opens a route placeholder. The overview dashboard remains illustrative and contains synthetic school data.
 
-This prototype now focuses on the administrator's multi-domain work. It does not remove the need for separate teacher and parent experiences. Those should be designed as role-specific product surfaces with the same shared component system, but should not be squeezed into the administrator's navigation model.
+## Shell details retained for visual exploration
 
-## Scope guardrails
+- Substantial grouped sidebar and visible school identity.
+- Utility header with search, theme control, notifications and account identity.
+- Responsive sidebar drawer for narrow screens.
+- Nunito Sans font candidate, more readable type sizes and reduced overall font weight.
+- Lucide icons and stock portrait placeholders.
+- More defined borders and panel hierarchy.
 
-- Keep the concept within SchoolOS roadmap scope.
-- Do not import Preskool-only modules such as transport, hostel, cafeteria, library, biometric access or AI features without product-roadmap approval.
-- Do not imply that illustrative finance data is real.
-- Do not treat workspace visibility as authorization.
-- Do not transfer the prototype directly into the production application before explicit design approval.
+These are design explorations, not statements about the current production UI implementation. The existing source topbar contains search, theme, notification and account controls; the prototype now removes the unsupported workspace selector and calendar/messages actions.
 
-## Prototype data and limitations
+## Known differences and limitations
 
-- School, staff, student, invoice and finance records are synthetic examples.
-- The administrator portrait is a stock-photo placeholder, not a real SchoolOS user.
-- External Google Fonts, Lucide and image assets require network access.
-- The prototype has no authentication, tenant resolution, API calls, persistence, real permission checks or real finance calculations.
-- Search, quick actions, notifications, profile and many panel links are visual placeholders.
-- Browser-based visual QA at all target breakpoints remains outstanding.
+- The access-preview selector is prototype-only.
+- The school name, campus, avatar and all dashboard figures are synthetic.
+- Search, theme, notifications and account controls are visual examples, not connected to the real application.
+- Detailed screens for most routes have not yet been designed.
+- The prototype's permission presets are representative examples, not a full reimplementation of `visibleNav()`, `satisfies()` or `canOpenRoute()`.
+- No live authentication, API calls, tenant resolution or server-side authorization are present.
+- Full browser-based visual and interaction QA remains outstanding.
 
-## Review checklist
+## Next review checkpoint
 
-- [ ] Is workspace switching clearer than a flat all-modules sidebar?
-- [ ] Does the current workspace remain obvious at all times?
-- [ ] Are global controls clearly separated from workspace-specific navigation?
-- [ ] Does switching workspaces preserve school/campus context?
-- [ ] Are workspace contents consistent with the SchoolOS roadmap?
-- [ ] Is the typography now comfortably readable at desktop and mobile sizes?
-- [ ] Are the blue/indigo palette and data accents more distinctive without becoming noisy?
-- [ ] Do the iconography, portrait imagery, borders, radii and card treatments feel cohesive?
-- [ ] Review 360px, 390px, 768px, 1024px, 1280px and 1440px layouts.
-- [ ] Validate contrast, keyboard focus, screen-reader names and mobile drawer behaviour.
-- [ ] Review administrator overview and finance workspace before designing teacher/parent screens.
+Before expanding the dashboard, review:
 
+- [ ] Does the source-aligned sidebar hierarchy make sense for a school-wide staff user?
+- [ ] Is the distinction between School, Teaching, Finance and Insights understandable?
+- [ ] Are guardian and student menus appropriately separate?
+- [ ] Should Finance remain one visible navigation entry until additional finance pages exist in the web app?
+- [ ] Is the access-preview selector useful for review, or should it be removed after navigation approval?
+- [ ] Does the current visual language remain readable at 360px, 390px, 768px, 1024px, 1280px and 1440px?
+- [ ] Validate keyboard focus, screen-reader labels, contrast and mobile drawer behaviour.
 
-
-## Code-structure and navigation correction — 2027-01-01
-
-The prototype source has been cleaned up without changing the visual direction.
-
-### File structure
-
-- `prototypes/application-shell-v1/index.html` — semantic page structure and content.
-- `prototypes/application-shell-v1/styles.css` — stylesheet, responsive rules and reduced-motion handling.
-- `prototypes/application-shell-v1/app.js` — workspace configuration, sidebar rendering and interactions.
-
-The HTML now references the external stylesheet and script. Keep future styling and behaviour changes in their respective files; do not re-inline them into the HTML.
-
-### Navigation bug fixed
-
-The previous renderer marked the first navigation item in every group as active. This caused multiple active items in the sidebar at the same time.
-
-The corrected renderer tracks a single `activeNavigationItem` for the current workspace. Only the matching navigation button receives the `active` class and `aria-current="page"`. Switching workspaces resets the active item to the first item in that workspace.
-
-### Incomplete workspace state
-
-Only the School overview and Finance management content panels are currently designed. Selecting another workspace previously hid both panels and left an empty content area. A clearly labelled workspace-preview state now appears instead. This is intentional and avoids presenting another workspace's content under the wrong heading.
-
-### Validation performed
-
-- Confirmed the HTML references both external assets.
-- Confirmed the CSS opening and closing brace counts match.
-- Confirmed the active navigation logic no longer marks the first item in every group.
-- Confirmed the workspace-preview state is wired for workspaces without detailed screens.
-- Full browser execution, responsive rendering and interactive QA are still outstanding; source checks are not a substitute for browser testing.
-
-
-## SchoolOS source-branch alignment — 2027-01-01
-
-The prototype navigation was reconciled against `younghustler252/multi-school-portal` branch `refactor/modules`, snapshot commit `03d4d439293a0e33daca6a9240442cb57eab7fab`.
-
-See [SchoolOS feature inventory](schoolos-feature-inventory.md) for the module-by-module inventory, role implications, exclusions and verification caveats.
-
-### Navigation corrections
-
-Removed generic or unsupported destinations from the previous menu, including standalone academic analytics, timetable, lesson plans and assignments. Replaced broad placeholder labels with source-backed module concepts.
-
-The current prototype navigation now represents:
-- School overview: school dashboard, sessions/terms, branches, students, guardians, staff, classes/subjects, enrolment, attendance, grades, report cards, finance modules, notifications, automation, audit, settings and roles.
-- Finance management: fee types/structures, discounts, invoices, instalments, adjustments, statements/reports, payments, receipts/allocations, credit/refunds, gateway settlements, ledger, periods, bank reconciliation, vendors, expenses, budgets, recurring expenses, payroll, salary transfers and finance policies.
-- Academic management: sessions/terms, classes/subjects, enrolment/promotion, attendance, teaching assignments, grading and report cards.
-- People management: student records/admissions/import/transfers/graduation, guardian relationships/invitations, staff, branch assignments and portal roles.
-- School administration: branches, school settings, roles/permissions, notifications, message templates, automation and audit.
-
-### Product architecture and permissions
-
-SchoolOS is a modular monolith with a separate Next.js web app and Express API. Its tenant model is PostgreSQL schema-per-school. The frontend must not treat role labels or navigation visibility as authorization. The actual permission model uses school/platform realms, scopes and separate plan entitlements.
-
-Default-role distinctions matter:
-- Principal has oversight and approval/sign-off capabilities, but default access to change school configuration, message templates and automation was revoked.
-- Bursar has finance capabilities and narrow student lookup, not full student-record or enrolment-list access by default.
-- Teacher, student and guardian experiences must remain permission-, assignment- and relationship-scoped.
-
-### Workspace selector status
-
-The topbar workspace selector remains a **design exploration**, not a confirmed existing SchoolOS product feature. The branch documentation describes permission-driven web navigation; the actual web navigation model still needs direct source inspection before this selector can be accepted. Do not represent the workspace selector as an already implemented application feature.
-
-### Feature maturity warning
-
-A backend module and route mount do not establish that a matching web page exists or that the workflow is production-ready. Many module guides explicitly list pending runtime, migration, HTTP, provider, concurrency or integration verification. Prototype destinations are therefore a product-scope map, not a release-readiness statement.
