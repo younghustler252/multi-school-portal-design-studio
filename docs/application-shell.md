@@ -23,7 +23,7 @@ The actual Next.js navigation and shell were inspected in:
 
 ## Navigation architecture — confirmed source behaviour
 
-The previous workspace-selector concept did not match the current application. The web app uses a **single sidebar generated from permission rules**, not a topbar selector that switches between School, Finance and Academics applications.
+The current web app uses a permission-derived sidebar, but this design exploration is not required to reproduce that UI. The prototype now explores a **topbar workspace switcher** for major school domains, with contextual navigation to be refined separately. The backend and route review informs capability and access boundaries; it does not dictate the visual architecture.
 
 The route registry defines the page paths. The route-access registry defines persona, permission, scope, labels, icons and grouping. The navigation model derives visible menu entries from those same rules. The route guard uses the same rules to decide whether a page may render. The API independently enforces authorization.
 
@@ -62,15 +62,15 @@ Platform administration uses a separate realm and shell. The platform sidebar is
 
 ## Design implications
 
-1. Do not use a workspace selector as though it already exists in SchoolOS.
-2. Keep one coherent school-side shell and let permission-derived navigation expose the areas the signed-in user can use.
-3. Treat Finance as a major domain in page design, but do not invent sidebar routes that the current web app does not expose.
+1. Treat the workspace selector as a proposed new UX pattern, not an existing application feature.
+2. Keep one coherent design system while allowing each workspace to have its own contextual navigation.
+3. Treat Finance as a first-class workspace; distinguish designed frontend destinations from backend capabilities that still need dedicated screens.
 4. Avoid duplicate entries when a feature has multiple route aliases.
 5. Keep Guardian, Student and Platform experiences distinct while sharing the component system.
 6. Permission visibility is a UX concern only; it does not replace API authorization.
 7. Distinguish backend modules from current web pages. Finance contains substantial backend capabilities (ledger, reconciliation, expenses, budgets, payroll, settlements and reports), but the current web sidebar does not expose each as a dedicated page. Their frontend availability needs to be confirmed before adding them to the prototype as destinations.
 
-## Prototype review tooling
+## Workspace and account interactions\n\n- The four-square topbar control opens a workspace switcher with Overview, Finance, People, Academics, School Settings, Automations and Insights.\n- Finance opens the existing illustrative finance dashboard. Other workspaces currently open clearly labelled design placeholders, not claims of completed screens.\n- The profile control opens an anchored account dropdown with My Profile, Settings, Activity, Billing, Privacy & Security, Help Center and Logout. Actions without implemented destinations remain preview-only; Logout is not connected to authentication.\n- Workspace selection is separate from the permission-preview selector.\n\n## Prototype review tooling
 
 The prototype has a **Preview access model** selector with four illustrative permission-shape presets:
 
@@ -81,14 +81,14 @@ The prototype has a **Preview access model** selector with four illustrative per
 
 This selector exists only to help reviewers inspect the different menu shapes. It is not a product requirement, is not an authentication mechanism, and does not reproduce every possible custom permission combination. Actual menus are derived from the user's API-provided permissions and scope.
 
-The current prototype mirrors the high-level source menu groupings and route paths. Clicking a menu item without a designed destination opens a route placeholder. The overview dashboard remains illustrative and contains synthetic school data.
+The prototype uses the reviewed source as a capability reference while exploring a distinct workspace-first interface. The overview and finance dashboards contain synthetic data; non-finance workspaces currently show design placeholders.
 
 ## Shell details retained for visual exploration
 
 - Substantial grouped sidebar and visible school identity.
 - Utility header with search, theme control, notifications and account identity.
 - Responsive sidebar drawer for narrow screens.
-- Nunito Sans font candidate, more readable type sizes and reduced overall font weight.
+- Inter typography, stronger display hierarchy and restrained body/navigation weight.
 - Lucide icons and stock portrait placeholders.
 - More defined borders and panel hierarchy.
 
