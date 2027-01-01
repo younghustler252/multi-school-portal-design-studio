@@ -151,3 +151,38 @@ Only the School overview and Finance management content panels are currently des
 - Confirmed the active navigation logic no longer marks the first item in every group.
 - Confirmed the workspace-preview state is wired for workspaces without detailed screens.
 - Full browser execution, responsive rendering and interactive QA are still outstanding; source checks are not a substitute for browser testing.
+
+
+## SchoolOS source-branch alignment — 2027-01-01
+
+The prototype navigation was reconciled against `younghustler252/multi-school-portal` branch `refactor/modules`, snapshot commit `03d4d439293a0e33daca6a9240442cb57eab7fab`.
+
+See [SchoolOS feature inventory](schoolos-feature-inventory.md) for the module-by-module inventory, role implications, exclusions and verification caveats.
+
+### Navigation corrections
+
+Removed generic or unsupported destinations from the previous menu, including standalone academic analytics, timetable, lesson plans and assignments. Replaced broad placeholder labels with source-backed module concepts.
+
+The current prototype navigation now represents:
+- School overview: school dashboard, sessions/terms, branches, students, guardians, staff, classes/subjects, enrolment, attendance, grades, report cards, finance modules, notifications, automation, audit, settings and roles.
+- Finance management: fee types/structures, discounts, invoices, instalments, adjustments, statements/reports, payments, receipts/allocations, credit/refunds, gateway settlements, ledger, periods, bank reconciliation, vendors, expenses, budgets, recurring expenses, payroll, salary transfers and finance policies.
+- Academic management: sessions/terms, classes/subjects, enrolment/promotion, attendance, teaching assignments, grading and report cards.
+- People management: student records/admissions/import/transfers/graduation, guardian relationships/invitations, staff, branch assignments and portal roles.
+- School administration: branches, school settings, roles/permissions, notifications, message templates, automation and audit.
+
+### Product architecture and permissions
+
+SchoolOS is a modular monolith with a separate Next.js web app and Express API. Its tenant model is PostgreSQL schema-per-school. The frontend must not treat role labels or navigation visibility as authorization. The actual permission model uses school/platform realms, scopes and separate plan entitlements.
+
+Default-role distinctions matter:
+- Principal has oversight and approval/sign-off capabilities, but default access to change school configuration, message templates and automation was revoked.
+- Bursar has finance capabilities and narrow student lookup, not full student-record or enrolment-list access by default.
+- Teacher, student and guardian experiences must remain permission-, assignment- and relationship-scoped.
+
+### Workspace selector status
+
+The topbar workspace selector remains a **design exploration**, not a confirmed existing SchoolOS product feature. The branch documentation describes permission-driven web navigation; the actual web navigation model still needs direct source inspection before this selector can be accepted. Do not represent the workspace selector as an already implemented application feature.
+
+### Feature maturity warning
+
+A backend module and route mount do not establish that a matching web page exists or that the workflow is production-ready. Many module guides explicitly list pending runtime, migration, HTTP, provider, concurrency or integration verification. Prototype destinations are therefore a product-scope map, not a release-readiness statement.
