@@ -1,308 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f8f7">
-  <meta name="description" content="SchoolOS responsive application shell and role-aware dashboard prototype.">
-  <title>SchoolOS — Application shell prototype</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --brand-50:#f0fdfa; --brand-100:#ccfbf1; --brand-200:#99f6e4;
-      --brand-300:#5eead4; --brand-400:#2dd4bf; --brand-500:#14b8a6;
-      --brand-600:#0d9488; --brand-700:#0f766e; --brand-800:#115e59; --brand-900:#134e4a;
-      --ink-950:#17211f; --ink-800:#293632; --ink-700:#40504b; --ink-600:#52615d; --ink-500:#71817b;
-      --line:#e5eae7; --line-strong:#d5ded8; --surface:#fff; --surface-soft:#f8faf9;
-      --canvas:#f5f8f7; --surface-tint:#edf3ef;
-      --success:#166534; --success-bg:#dcfce7; --warning:#92400e; --warning-bg:#fef3c7;
-      --danger:#991b1b; --danger-bg:#fee2e2; --info:#1e40af; --info-bg:#dbeafe;
-      --sidebar:256px; --header:68px; --radius:12px;
-      --shadow-sm:0 1px 2px rgb(20 40 30 / 5%); --shadow-md:0 4px 12px rgb(20 40 30 / 8%);
-      font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      font-synthesis:none; text-rendering:optimizeLegibility;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--canvas);color:var(--ink-950);font-size:14px;line-height:1.5}
-    button,select{font:inherit}
-    button{cursor:pointer}
-    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--brand-300);outline-offset:3px}
-    .app{min-height:100vh}
-    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 16px;z-index:20}
-    .brand{display:flex;align-items:center;gap:11px;padding:0 9px 26px}
-    .brand-mark{width:36px;height:36px;border-radius:11px;background:var(--brand-700);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-1px}
-    .brand-name{font-size:17px;font-weight:800;letter-spacing:-.7px}
-    .brand-sub{font-size:10px;color:var(--ink-500);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-    .school-switch{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;margin:0 0 24px}
-    .school-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#e8f4f0;color:var(--brand-800);font-weight:800}
-    .school-meta{min-width:0;flex:1}.school-meta strong{display:block;font-size:12px}.school-meta span{display:block;font-size:11px;color:var(--ink-500)}
-    .nav-label{padding:0 10px 9px;color:var(--ink-500);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
-    .nav-list{display:grid;gap:4px}
-    .nav-item{border:0;background:transparent;color:var(--ink-600);height:42px;padding:0 11px;border-radius:9px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;font-weight:600;font-size:12px}
-    .nav-item:hover{background:var(--surface-soft);color:var(--ink-950)}
-    .nav-item.active{background:var(--brand-50);color:var(--brand-800);font-weight:700}
-    .nav-icon{width:18px;height:18px;display:grid;place-items:center;font-size:16px}
-    .nav-count{margin-left:auto;font-size:10px;background:var(--surface-tint);padding:2px 7px;border-radius:20px;color:var(--ink-600)}
-    .sidebar-bottom{margin-top:auto}
-    .help-card{padding:13px;background:var(--brand-50);border-radius:10px;margin-bottom:16px}
-    .help-card strong{font-size:12px;display:block}.help-card p{margin:4px 0 9px;color:var(--ink-600);font-size:11px}
-    .help-card button{border:0;background:transparent;color:var(--brand-800);font-weight:700;padding:0;font-size:11px}
-    .profile{display:flex;align-items:center;gap:10px;padding:12px 5px 0;border-top:1px solid var(--line)}
-    .avatar{width:34px;height:34px;border-radius:50%;background:#dcefe9;color:var(--brand-900);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
-    .profile-copy{min-width:0;flex:1}.profile-copy strong{display:block;font-size:11px}.profile-copy span{display:block;color:var(--ink-500);font-size:10px}
-    .main{margin-left:var(--sidebar);min-height:100vh}
-    .topbar{height:var(--header);position:sticky;top:0;z-index:15;background:rgb(255 255 255 / 94%);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
-    .breadcrumbs{display:flex;align-items:center;gap:9px;color:var(--ink-500);font-size:12px}.breadcrumbs strong{color:var(--ink-800);font-weight:700}
-    .top-actions{display:flex;align-items:center;gap:10px}
-    .icon-button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink-600);display:grid;place-items:center;position:relative}
-    .notification-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#e35b55;right:8px;top:7px;border:1px solid #fff}
-    .role-select{height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink-700);padding:0 30px 0 10px;font-size:11px;font-weight:700}
-    .content{max-width:1600px;margin:0 auto;padding:30px 32px 48px}
-    .welcome-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:25px}
-    h1{font-size:28px;line-height:1.2;letter-spacing:-1.1px;margin:0 0 6px;font-weight:800}
-    .subheading{margin:0;color:var(--ink-500);font-size:12px}
-    .welcome-actions{display:flex;gap:9px;align-items:center}
-    .button{height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--ink-700);font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-    .button:hover{background:var(--surface-soft)}
-    .button-primary{background:var(--brand-700);border-color:var(--brand-700);color:#fff}
-    .button-primary:hover{background:var(--brand-800);border-color:var(--brand-800)}
-    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:19px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-    .metric{padding:17px 18px}
-    .metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--ink-500);font-size:11px;font-weight:600}
-    .metric-icon{width:31px;height:31px;border-radius:9px;background:var(--brand-50);color:var(--brand-800);display:grid;place-items:center;font-size:15px}
-    .metric-value{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.8px;margin:12px 0 5px;font-variant-numeric:tabular-nums}
-    .metric-foot{display:flex;align-items:center;gap:6px;color:var(--ink-500);font-size:10px}
-    .trend{color:var(--success);font-weight:700}
-    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;align-items:start}
-    .panel{padding:19px}
-    .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
-    .panel-heading h2{font-size:14px;letter-spacing:-.3px;margin:0;font-weight:800}
-    .panel-heading p{font-size:10px;color:var(--ink-500);margin:3px 0 0}
-    .text-link{border:0;background:none;color:var(--brand-700);font-size:10px;font-weight:700;padding:4px}
-    .chart-legend{display:flex;gap:16px;align-items:center;color:var(--ink-500);font-size:10px}
-    .legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--brand-600)}
-    .legend-dot.alt{background:#b9d9d0}
-    .chart{height:190px;display:flex;align-items:flex-end;gap:clamp(8px,2.1vw,22px);padding:12px 5px 0;border-bottom:1px solid var(--line);position:relative}
-    .chart:before,.chart:after{content:"";position:absolute;left:0;right:0;border-top:1px dashed #e9eeeb;top:33%}
-    .chart:after{top:66%}
-    .bar-group{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative;z-index:1}
-    .bar{width:min(18px,42%);border-radius:5px 5px 0 0;background:var(--brand-600);min-height:8px}
-    .bar.alt{background:#b9d9d0}
-    .chart-labels{display:flex;justify-content:space-around;color:var(--ink-500);font-size:9px;padding-top:8px}
-    .activity-list{display:grid;gap:0}
-    .activity{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eff2f0}
-    .activity:last-child{border-bottom:0;padding-bottom:0}
-    .activity-mark{width:31px;height:31px;flex:none;border-radius:9px;background:var(--surface-tint);display:grid;place-items:center;color:var(--brand-800);font-size:13px}
-    .activity-copy{min-width:0;flex:1}.activity-copy strong{display:block;font-size:10px}.activity-copy span{display:block;color:var(--ink-500);font-size:9px;margin-top:2px}
-    .activity-time{color:var(--ink-500);font-size:9px;white-space:nowrap}
-    .lower-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:16px;margin-top:16px}
-    .table-wrap{overflow:auto}
-    table{width:100%;border-collapse:collapse;white-space:nowrap}
-    th{text-align:left;color:var(--ink-500);font-size:9px;font-weight:700;padding:0 10px 11px;border-bottom:1px solid var(--line)}
-    td{padding:12px 10px;border-bottom:1px solid #eff2f0;font-size:10px;color:var(--ink-700)}
-    tbody tr:last-child td{border-bottom:0}
-    .student{display:flex;align-items:center;gap:8px}.student .avatar{width:27px;height:27px;font-size:9px}.student strong{font-size:10px;color:var(--ink-800)}
-    .pill{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:700}
-    .pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
-    .pill-success{color:var(--success);background:var(--success-bg)}.pill-warning{color:var(--warning);background:var(--warning-bg)}.pill-danger{color:var(--danger);background:var(--danger-bg)}.pill-info{color:var(--info);background:var(--info-bg)}
-    .schedule{display:grid;gap:11px}
-    .schedule-item{display:grid;grid-template-columns:54px 3px 1fr;gap:10px;align-items:stretch}
-    .schedule-time{font-size:9px;color:var(--ink-500);padding-top:2px}
-    .schedule-line{border-radius:4px;background:var(--brand-400)}
-    .schedule-copy strong{display:block;font-size:10px}.schedule-copy span{display:block;color:var(--ink-500);font-size:9px;margin-top:3px}
-    .mobile-brand{display:none}
-    .mobile-nav{display:none}
-    .mobile-overlay{display:none}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:1100px){
-      :root{--sidebar:224px}
-      .content{padding:25px 22px 40px}.topbar{padding:0 22px}
-      .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .dashboard-grid,.lower-grid{grid-template-columns:minmax(0,1fr)}
-    }
-    @media(max-width:767px){
-      body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-      .sidebar{display:none}
-      .main{margin-left:0}
-      .topbar{height:58px;padding:0 16px}
-      .mobile-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.5px}
-      .mobile-brand .brand-mark{width:30px;height:30px;border-radius:9px;font-size:14px}
-      .breadcrumbs{display:none}
-      .top-actions{gap:7px}
-      .role-select{max-width:122px;height:34px;font-size:10px}
-      .icon-button{width:34px;height:34px}
-      .content{padding:23px 16px 30px}
-      .welcome-row{display:block;margin-bottom:19px}
-      h1{font-size:24px;letter-spacing:-.8px}
-      .subheading{font-size:11px}
-      .welcome-actions{margin-top:15px}
-      .welcome-actions .button{flex:1;justify-content:center;height:39px}
-      .metrics{gap:10px;margin-bottom:13px}
-      .metric{padding:13px}
-      .metric-top{font-size:10px}
-      .metric-icon{width:28px;height:28px}
-      .metric-value{font-size:22px;margin:9px 0 4px}
-      .metric-foot{font-size:9px;flex-wrap:wrap}
-      .panel{padding:15px}
-      .dashboard-grid,.lower-grid{gap:12px}
-      .chart{height:160px;gap:8px}
-      .chart-legend{gap:9px;font-size:9px}
-      .lower-grid{margin-top:12px}
-      .mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:30;inset:auto 0 0;background:rgb(255 255 255 / 96%);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 7px calc(7px + env(safe-area-inset-bottom));min-height:66px}
-      .mobile-nav button{border:0;background:transparent;color:var(--ink-500);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:8px;font-size:9px;font-weight:600;min-width:0}
-      .mobile-nav button .nav-icon{font-size:17px;width:22px;height:22px}
-      .mobile-nav button.active{color:var(--brand-800);background:var(--brand-50);font-weight:800}
-      .mobile-nav button.active .nav-icon{transform:translateY(-1px)}
-      .table-wrap{margin:0 -3px}
-    }
-    @media(max-width:380px){
-      .content{padding-left:12px;padding-right:12px}
-      .metrics{gap:8px}.metric{padding:11px}
-      .metric-value{font-size:20px}
-      .metric-top{font-size:9px}
-      .role-select{max-width:106px;padding-left:7px}
-      .mobile-nav{padding-left:3px;padding-right:3px}
-    }
-    @media(prefers-reduced-motion:no-preference){
-      .nav-item,.button,.mobile-nav button{transition:background .16s ease,color .16s ease}
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f8">
+<title>SchoolOS — School management workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--brand:#0f766e;--brand-dark:#115e59;--brand-soft:#e8f5f1;--brand-pale:#f0faf7;--ink:#172522;--muted:#71807b;--line:#e6ece9;--canvas:#f4f7f6;--white:#fff;--purple:#7868c8;--purple-soft:#f0edfb;--orange:#d78a36;--orange-soft:#fff4e7;--blue:#5389c9;--blue-soft:#edf4fc;--green:#27815c;--green-soft:#e8f6ee;--red:#c65c5c;--red-soft:#fff0ef;--sidebar:258px;--shadow:0 2px 10px rgba(22,45,37,.045);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-size:13px;line-height:1.5}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8de0d1;outline-offset:2px}
+.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:#fff;border-right:1px solid var(--line);z-index:30;display:flex;flex-direction:column;overflow:auto;padding:19px 14px 14px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 9px 19px}.brand-mark{width:37px;height:37px;background:var(--brand);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:800}.brand-name{font-size:17px;font-weight:800;letter-spacing:-.7px}.brand-tag{display:block;color:#9aa6a1;font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-top:-2px}
+.school-box{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:11px;margin-bottom:20px}.school-logo{width:34px;height:34px;border-radius:9px;background:#e8f5f1;color:var(--brand);display:grid;place-items:center;font-weight:800}.school-info{min-width:0;flex:1}.school-info strong{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.school-info span{font-size:9px;color:var(--muted)}.chevron{color:#9aa6a1}
+.nav-group{margin:0 0 15px}.group-title{padding:0 10px 7px;color:#9aa6a1;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.nav-link{height:38px;padding:0 10px;display:flex;align-items:center;gap:11px;border:0;border-radius:8px;background:transparent;color:#62716b;width:100%;text-align:left;font-size:11px;font-weight:600;margin:2px 0}.nav-link:hover{background:#f6f9f7;color:var(--ink)}.nav-link.active{background:var(--brand-soft);color:var(--brand);font-weight:800}.nav-icon{width:19px;text-align:center;font-size:15px}.nav-badge{margin-left:auto;background:#fff0e9;color:#bd7041;border-radius:20px;padding:2px 6px;font-size:9px}.sidebar-bottom{margin-top:auto;padding-top:12px}.support{background:#f0f8f5;border-radius:10px;padding:12px;margin-bottom:13px}.support strong{font-size:11px}.support p{margin:3px 0 8px;font-size:9px;color:var(--muted)}.support button{border:0;background:none;padding:0;color:var(--brand);font-size:10px;font-weight:800}.account{border-top:1px solid var(--line);padding:12px 5px 0;display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#dceee7;color:#226c57;font-size:10px;font-weight:800;flex:none}.account-copy{min-width:0;flex:1}.account-copy strong{font-size:10px;display:block}.account-copy span{font-size:9px;color:var(--muted)}
+.main{margin-left:var(--sidebar);min-height:100vh}.topbar{height:66px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top-left,.top-right{display:flex;align-items:center;gap:11px}.crumb{font-size:11px;color:var(--muted)}.crumb strong{color:#33423c}.academic{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#53615b;padding:0 10px;font-size:10px;font-weight:700}.search{height:35px;width:190px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fafcfb;font-size:10px}.top-icon{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#64736d;position:relative}.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#e46a5f;right:7px;top:6px;border:1px solid white}.role-select{height:34px;border:1px solid var(--line);border-radius:8px;background:white;padding:0 8px;font-size:10px;color:#52615b;font-weight:700}.mobile-brand,.menu-toggle{display:none}
+.content{max-width:1700px;padding:25px 28px 45px;margin:0 auto}.welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:19px}.welcome h1{font-size:23px;letter-spacing:-.9px;margin:0 0 3px}.welcome p{font-size:10px;color:var(--muted);margin:0}.welcome-actions{display:flex;gap:8px}.btn{height:35px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#52615b;padding:0 12px;font-size:10px;font-weight:700}.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-dark)}
+.quick-strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.quick{height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;display:flex;align-items:center;gap:7px;color:#586760;font-size:10px;font-weight:700}.quick span{color:var(--brand);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 15px;box-shadow:var(--shadow)}.stat-head{display:flex;align-items:center;justify-content:space-between;color:#718079;font-size:10px;font-weight:700}.stat-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:15px}.tone-green{background:var(--green-soft);color:var(--green)}.tone-purple{background:var(--purple-soft);color:var(--purple)}.tone-orange{background:var(--orange-soft);color:var(--orange)}.tone-blue{background:var(--blue-soft);color:var(--blue)}.stat-value{font-size:24px;letter-spacing:-.8px;font-weight:800;margin:8px 0 2px}.stat-foot{font-size:9px;color:#94a19b}.up{color:#24845d;font-weight:800}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.9fr);gap:14px;align-items:stretch}.grid-equal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}.panel-head h2{font-size:12px;margin:0;font-weight:800;letter-spacing:-.2px}.panel-head p{font-size:9px;color:var(--muted);margin:3px 0 0}.view{border:0;background:none;color:var(--brand);font-size:9px;font-weight:800;padding:3px;white-space:nowrap}
+.distribution{display:grid;grid-template-columns:155px 1fr;align-items:center;gap:15px}.donut{width:142px;height:142px;border-radius:50%;background:conic-gradient(#0f766e 0 32%,#66b5a1 32% 57%,#9b8bd6 57% 77%,#edb36d 77% 91%,#dce7e1 91% 100%);display:grid;place-items:center;margin:auto}.donut-inner{width:94px;height:94px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}.donut-inner strong{font-size:22px;letter-spacing:-1px}.donut-inner span{font-size:8px;color:var(--muted)}.legend-list{display:grid;gap:10px}.legend-row{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:7px;font-size:9px;color:#62716b}.swatch{width:7px;height:7px;border-radius:3px}.legend-row strong{font-size:9px;color:#34433d}.mini-note{font-size:9px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid #eff3f0}
+.attendance-score{display:flex;align-items:flex-end;gap:8px;margin:1px 0 13px}.attendance-score strong{font-size:29px;letter-spacing:-1px}.attendance-score span{font-size:9px;color:#25845c;margin-bottom:5px}.progress-group{display:grid;gap:12px}.progress-item{display:grid;grid-template-columns:75px 1fr 34px;gap:9px;align-items:center;font-size:9px;color:#64726c}.track{height:7px;background:#edf2ef;border-radius:10px;overflow:hidden}.fill{height:100%;border-radius:10px;background:var(--brand)}.progress-item strong{text-align:right;color:#36443e;font-size:9px}
+.chart-area{height:150px;display:flex;align-items:flex-end;gap:clamp(10px,2vw,23px);padding:8px 5px 0;position:relative;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#eef2ef 37px,#eef2ef 38px)}.bar-set{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px}.bar{width:12px;border-radius:4px 4px 0 0;background:#0f766e}.bar.alt{background:#c9e5dc}.months{display:flex;justify-content:space-around;padding-top:7px;color:#8a9791;font-size:8px}.chart-key{display:flex;gap:12px;font-size:8px;color:#7d8a84}.chart-key i{display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--brand);margin-right:4px}.chart-key i.alt{background:#c9e5dc}
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{padding:12px;border-radius:9px;background:#f8faf9;display:flex;gap:9px;align-items:center}.feature .avatar{width:35px;height:35px}.feature strong{display:block;font-size:10px}.feature span{display:block;color:var(--muted);font-size:8px}.feature b{display:block;color:var(--brand);font-size:9px;margin-top:3px}
+.activity{display:grid;gap:0}.activity-item{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #eff3f0}.activity-item:last-child{border-bottom:0;padding-bottom:0}.activity-icon{width:28px;height:28px;flex:none;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}.activity-copy{min-width:0;flex:1}.activity-copy strong{font-size:9px;display:block}.activity-copy span{font-size:8px;color:var(--muted);display:block;margin-top:2px}.activity-time{font-size:8px;color:#9aa6a0;white-space:nowrap}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8a9791;font-size:8px;font-weight:800;padding:0 8px 9px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid #eff3f0;font-size:9px;color:#53615b}tbody tr:last-child td{border-bottom:0}.person{display:flex;align-items:center;gap:7px}.person .avatar{width:25px;height:25px;font-size:8px}.person strong{color:#34423c;font-size:9px}.status{padding:3px 7px;border-radius:20px;font-size:8px;font-weight:800;background:var(--green-soft);color:var(--green)}.status.pending{background:var(--orange-soft);color:#a96a24}
+.fee-total{display:flex;align-items:baseline;gap:8px;margin-bottom:13px}.fee-total strong{font-size:24px;letter-spacing:-.8px}.fee-total span{font-size:8px;color:#25845c;font-weight:800}.fee-track{height:9px;border-radius:20px;background:#edf2ef;overflow:hidden;display:flex}.fee-track span:nth-child(1){background:#0f766e;width:68%}.fee-track span:nth-child(2){background:#e6b36e;width:21%}.fee-track span:nth-child(3){background:#e6eae7;width:11%}.fee-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.fee-legend span{font-size:8px;color:#718079}.fee-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.mobile-nav{display:none}.overlay{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1150px){:root{--sidebar:230px}.content{padding:22px 20px 38px}.topbar{padding:0 20px}.grid-main{grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr)}.stats{gap:9px}.stat{padding:12px}}
+@media(max-width:900px){.grid-main,.grid-equal{grid-template-columns:1fr 1fr}.grid-main>:first-child{grid-column:1/-1}.distribution{grid-template-columns:130px 1fr}.donut{width:125px;height:125px}.donut-inner{width:83px;height:83px}.search{width:145px}}
+@media(max-width:680px){body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}.sidebar{transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 10px 40px rgba(20,40,30,.12)}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;background:rgba(19,35,29,.35);z-index:25}.main{margin:0}.topbar{height:58px;padding:0 13px}.mobile-brand{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800}.mobile-brand .brand-mark{width:29px;height:29px;font-size:14px;border-radius:9px}.menu-toggle{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;color:#56655e}.crumb,.academic,.search{display:none}.top-right{gap:6px}.role-select{max-width:104px;font-size:9px}.top-icon{width:31px;height:31px}.content{padding:19px 13px 28px}.welcome{align-items:flex-start;display:block;margin-bottom:14px}.welcome h1{font-size:21px}.welcome p{font-size:9px}.welcome-actions{margin-top:12px}.welcome-actions .btn{flex:1}.quick-strip{flex-wrap:nowrap;overflow:auto;padding-bottom:3px;margin-right:-13px}.quick{white-space:nowrap;flex:none}.stats{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}.stat{padding:11px}.stat-value{font-size:21px}.stat-head{font-size:9px}.stat-icon{width:27px;height:27px}.grid-main,.grid-equal{grid-template-columns:1fr;gap:11px}.grid-main>:first-child{grid-column:auto}.grid-equal{margin-top:11px}.panel{padding:13px}.distribution{grid-template-columns:125px 1fr;gap:8px}.donut{width:116px;height:116px}.donut-inner{width:78px;height:78px}.feature-row{gap:7px}.feature{padding:9px}.chart-area{height:130px}.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:22;inset:auto 0 0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 5px calc(6px + env(safe-area-inset-bottom));min-height:63px}.mobile-nav button{border:0;background:transparent;color:#839089;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:8px;font-weight:700}.mobile-nav button.active{color:var(--brand)}.mobile-nav .nav-icon{font-size:16px}.activity-time{font-size:7px}}
+@media(max-width:370px){.content{padding-left:10px;padding-right:10px}.distribution{grid-template-columns:108px 1fr}.donut{width:103px;height:103px}.donut-inner{width:70px;height:70px}.legend-row{font-size:8px}.stat{padding:9px}.stat-value{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar" aria-label="Main navigation">
-      <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SchoolOS</div><div class="brand-sub">School management</div></div></div>
-      <div class="school-switch"><div class="school-avatar">GA</div><div class="school-meta"><strong>Greenfield Academy</strong><span> Ikeja, Lagos</span></div><span aria-hidden="true">⌄</span></div>
-      <div class="nav-label">Workspace</div>
-      <nav class="nav-list" id="desktop-nav"></nav>
-      <div class="sidebar-bottom">
-        <div class="help-card"><strong>Need a hand?</strong><p>Find quick answers and product guidance.</p><button type="button">Visit help centre ↗</button></div>
-        <div class="profile"><div class="avatar">AO</div><div class="profile-copy"><strong>Amara Okafor</strong><span id="profile-role">School administrator</span></div><span aria-hidden="true">•••</span></div>
-      </div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div class="mobile-brand"><div class="brand-mark">S</div>SchoolOS</div>
-        <div class="breadcrumbs"><span>Workspace</span><span aria-hidden="true">/</span><strong id="breadcrumb-title">Dashboard</strong></div>
-        <div class="top-actions">
-          <label class="sr-only" for="role-switch">Preview role</label>
-          <select class="role-select" id="role-switch" aria-label="Preview interface role">
-            <option value="admin">Admin preview</option><option value="teacher">Teacher preview</option><option value="parent">Parent preview</option>
-          </select>
-          <button class="icon-button" type="button" aria-label="Search">⌕</button>
-          <button class="icon-button" type="button" aria-label="Notifications"><span aria-hidden="true">♧</span><span class="notification-dot"></span></button>
-        </div>
-      </header>
-      <div class="content">
-        <section class="welcome-row">
-          <div><h1 id="page-title">Good morning, Amara</h1><p class="subheading" id="page-subtitle">Here’s what’s happening at Greenfield Academy today.</p></div>
-          <div class="welcome-actions"><button class="button" type="button">↗ <span id="secondary-action">Download report</span></button><button class="button button-primary" type="button" id="primary-action">＋ Add student</button></div>
-        </section>
-        <section class="metrics" id="metrics" aria-label="Key statistics"></section>
-        <section class="dashboard-grid">
-          <article class="card panel">
-            <div class="panel-heading"><div><h2 id="chart-title">Student overview</h2><p id="chart-subtitle">Enrolment and attendance trend</p></div><div class="chart-legend"><span><i class="legend-dot"></i>This year</span><span><i class="legend-dot alt"></i>Last year</span></div></div>
-            <div class="chart" aria-label="Illustrative bar chart showing monthly activity">
-              <div class="bar-group"><div class="bar alt" style="height:42%"></div><div class="bar" style="height:58%"></div></div>
-              <div class="bar-group"><div class="bar alt" style="height:51%"></div><div class="bar" style="height:65%"></div></div>
-              <div class="bar-group"><div class="bar alt" style="height:47%"></div><div class="bar" style="height:72%"></div></div>
-              <div class="bar-group"><div class="bar alt" style="height:59%"></div><div class="bar" style="height:68%"></div></div>
-              <div class="bar-group"><div class="bar alt" style="height:55%"></div><div class="bar" style="height:82%"></div></div>
-              <div class="bar-group"><div class="bar alt" style="height:62%"></div><div class="bar" style="height:91%"></div></div>
-            </div>
-            <div class="chart-labels"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span></div>
-          </article>
-          <article class="card panel">
-            <div class="panel-heading"><div><h2 id="activity-title">Recent activity</h2><p>Latest updates across your school</p></div><button class="text-link" type="button">View all</button></div>
-            <div class="activity-list" id="activity-list"></div>
-          </article>
-        </section>
-        <section class="lower-grid">
-          <article class="card panel">
-            <div class="panel-heading"><div><h2 id="table-title">Recently added students</h2><p id="table-subtitle">A quick look at new records</p></div><button class="text-link" type="button">View all →</button></div>
-            <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
-          </article>
-          <article class="card panel">
-            <div class="panel-heading"><div><h2 id="schedule-title">Today’s schedule</h2><p>Your next activities</p></div><button class="text-link" type="button">Full calendar</button></div>
-            <div class="schedule" id="schedule-list"></div>
-          </article>
-        </section>
-      </div>
-    </main>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Primary mobile navigation"></nav>
-  </div>
-  <script>
-    const roleData = {
-      admin:{
-        label:"School administrator",name:"Amara",title:"Good morning, Amara",subtitle:"Here’s what’s happening at Greenfield Academy today.",
-        primary:"Add student",secondary:"Download report",chart:"Student overview",chartSub:"Enrolment and attendance trend",activityTitle:"Recent activity",
-        tableTitle:"Recently added students",tableSub:"A quick look at new records",scheduleTitle:"Today’s schedule",
-        nav:[["⌂","Dashboard"],["♙","Students"],["▤","Academics"],["₦","Finance"],["◷","Attendance"],["▧","Staff"],["⚙","Settings"]],
-        mobile:["Dashboard","Students","Academics","Finance","More"],
-        metrics:[["Total students","1,240","↑ 8.2%","vs last term","♙"],["Attendance today","94.6%","↑ 2.4%","vs last week","◷"],["Fees collected","₦8.4m","↑ 12.8%","this term","₦"],["Active teachers","68","4 new","this term","♧"]],
-        activities:[["＋","New student registered","Tomi Adeyemi · Primary 3","12 min ago"],["₦","Fee payment received","₦85,000 · Daniel family","38 min ago"],["✓","Attendance submitted","Primary 5A · Mrs Bello","1 hr ago"]],
-        headers:["Student","Class","Status"],rows:[["TA","Tomi Adeyemi","Primary 3","Active"],["DO","David Okoro","JSS 1","Active"],["MK","Mariam King","Primary 5","Pending"]],
-        schedule:[["08:00","Morning assembly","School grounds"],["10:30","Staff briefing","Conference room"],["13:00","Parent meeting","Admin office"]]
-      },
-      teacher:{
-        label:"Teacher",name:"Chinwe",title:"Good morning, Chinwe",subtitle:"Here’s your teaching day at Greenfield Academy.",
-        primary:"Take attendance",secondary:"Open timetable",chart:"Class attendance",chartSub:"Attendance across your classes",activityTitle:"Class updates",
-        tableTitle:"Your classes",tableSub:"A quick look at your teaching groups",scheduleTitle:"Your timetable",
-        nav:[["⌂","Dashboard"],["▤","My classes"],["◷","Attendance"],["▧","Assignments"],["▣","Results"],["♙","Messages"]],
-        mobile:["Dashboard","Classes","Attendance","Tasks","More"],
-        metrics:[["My students","126","3 classes","this term","♙"],["Attendance today","96.2%","↑ 1.8%","vs last week","◷"],["Pending work","18","6 due today","to review","▤"],["Lessons today","5","Next 10:30","Room B2","▣"]],
-        activities:[["▤","Assignment submitted","JSS 2 Mathematics · 12 students","8 min ago"],["◷","Attendance reminder","Primary 5A · Not submitted","25 min ago"],["✎","New parent message","Message from Daniel’s parent","1 hr ago"]],
-        headers:["Class","Students","Next lesson"],rows:[["JSS 2A","42","10:30 AM"],["Primary 5A","38","12:00 PM"],["JSS 1B","46","1:30 PM"]],
-        schedule:[["09:00","Mathematics · JSS 2A","Room B2"],["10:30","Mathematics · JSS 1B","Room C1"],["12:00","Class teacher period","Primary 5A"]]
-      },
-      parent:{
-        label:"Parent",name:"Daniel",title:"Welcome back, Daniel",subtitle:"A simple view of your family’s school updates.",
-        primary:"Contact school",secondary:"View fee statement",chart:"Learning progress",chartSub:"Your child’s activity this term",activityTitle:"Latest updates",
-        tableTitle:"Your children",tableSub:"School records and class information",scheduleTitle:"Upcoming events",
-        nav:[["⌂","Overview"],["▣","Academics"],["₦","Payments"],["◷","Attendance"],["♙","Messages"]],
-        mobile:["Overview","Academics","Payments","Attendance","More"],
-        metrics:[["Children enrolled","2","Greenfield Academy","both active","♙"],["Attendance","97.1%","Great progress","this term","◷"],["Fee balance","₦45,000","Due 15 Feb","current term","₦"],["New updates","3","2 academic","1 school notice","♧"]],
-        activities:[["▣","New assessment published","Maya · Mathematics","Today"],["◷","Attendance recorded","Maya · Present","Today"],["♧","School announcement","Mid-term activities","Yesterday"]],
-        headers:["Child","Class","Attendance"],rows:[["MO","Maya Okafor","Primary 4","97%"],["CO","Chidi Okafor","JSS 1","96%"]],
-        schedule:[["Tue 14","Mid-term assessment","Maya · Mathematics"],["Thu 16","Parent consultation","School hall"],["Fri 17","School closes early","12:30 PM"]]
-      }
-    };
-    const $ = id => document.getElementById(id);
-    function render(role){
-      const d=roleData[role];
-      $("profile-role").textContent=d.label;
-      $("breadcrumb-title").textContent=d.nav[0][1];
-      $("page-title").textContent=d.title;
-      $("page-subtitle").textContent=d.subtitle;
-      $("primary-action").textContent="＋ "+d.primary;
-      $("secondary-action").textContent=d.secondary;
-      $("chart-title").textContent=d.chart;
-      $("chart-subtitle").textContent=d.chartSub;
-      $("activity-title").textContent=d.activityTitle;
-      $("table-title").textContent=d.tableTitle;
-      $("table-subtitle").textContent=d.tableSub;
-      $("schedule-title").textContent=d.scheduleTitle;
-      $("metrics").innerHTML=d.metrics.map(m=>'<article class="card metric"><div class="metric-top"><span>'+m[0]+'</span><span class="metric-icon">'+m[4]+'</span></div><div class="metric-value">'+m[1]+'</div><div class="metric-foot"><span class="trend">'+m[2]+'</span><span>'+m[3]+'</span></div></article>').join("");
-      $("activity-list").innerHTML=d.activities.map(a=>'<div class="activity"><div class="activity-mark">'+a[0]+'</div><div class="activity-copy"><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div><span class="activity-time">'+a[3]+'</span></div>').join("");
-      $("table-head").innerHTML="<tr>"+d.headers.map(h=>"<th>"+h+"</th>").join("")+"</tr>";
-      $("table-body").innerHTML=d.rows.map(r=>'<tr><td><div class="student"><span class="avatar">'+r[0]+'</span><strong>'+r[1]+'</strong></div></td>'+r.slice(2).map(v=>'<td>'+(role==="admin" && ["Active","Pending"].includes(v)?'<span class="pill '+(v==="Pending"?"pill-warning":"pill-success")+'">'+v+'</span>':v)+'</td>').join("")+'</tr>').join("");
-      $("schedule-list").innerHTML=d.schedule.map(s=>'<div class="schedule-item"><span class="schedule-time">'+s[0]+'</span><span class="schedule-line"></span><div class="schedule-copy"><strong>'+s[1]+'</strong><span>'+s[2]+'</span></div></div>').join("");
-      $("desktop-nav").innerHTML=d.nav.map((n,i)=>'<button class="nav-item '+(i===0?"active":"")+'" type="button" data-nav="'+n[1]+'"><span class="nav-icon">'+n[0]+'</span><span>'+n[1]+'</span>'+(n[1]==="Messages"&&role==="parent"?'<span class="nav-count">2</span>':"")+'</button>').join("");
-      $("mobile-nav").innerHTML=d.mobile.map((n,i)=>'<button type="button" class="'+(i===0?"active":"")+'" data-nav="'+n+'"><span class="nav-icon">'+(d.nav[i]?.[0]||"•••")+'</span><span>'+n+'</span></button>').join("");
-      document.querySelectorAll("[data-nav]").forEach(btn=>btn.addEventListener("click",()=>{
-        document.querySelectorAll("[data-nav]").forEach(x=>x.classList.remove("active"));
-        document.querySelectorAll('[data-nav="'+btn.dataset.nav+'"]').forEach(x=>x.classList.add("active"));
-        $("breadcrumb-title").textContent=btn.dataset.nav;
-        if(btn.dataset.nav!==d.nav[0][1]) $("page-title").textContent=btn.dataset.nav;
-        else $("page-title").textContent=d.title;
-      }));
-    }
-    $("role-switch").addEventListener("change",e=>render(e.target.value));
-    render("admin");
-  </script>
-</body>
-</html>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="School navigation">
+  <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SchoolOS</div><span class="brand-tag">School management</span></div></div>
+  <div class="school-box"><div class="school-logo">GA</div><div class="school-info"><strong>Greenfield Academy</strong><span>Ikeja campus</span></div><span class="chevron">⌄</span></div>
+  <nav id="side-nav"></nav>
+  <div class="sidebar-bottom"><div class="support"><strong>Need some help?</strong><p>Find answers and guidance for your school.</p><button type="button">Visit help centre ↗</button></div><div class="account"><div class="avatar">AO</div><div class="account-copy"><strong>Amara Okafor</strong><span id="account-role">School administrator</span></div><span>•••</span></div></div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<main class="main">
+<header class="topbar">
+  <div class="top-left"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button><div class="mobile-brand"><div class="brand-mark">S</div>SchoolOS</div><div class="crumb">Workspace&nbsp; / &nbsp;<strong id="crumb-title">Dashboard</strong></div></div>
+  <div class="top-right"><label class="sr-only" for="role-switch">Preview role</label><select class="role-select" id="role-switch"><option value="admin">Admin preview</option><option value="teacher">Teacher preview</option><option value="parent">Parent preview</option></select><select class="academic" aria-label="Academic year"><option>2026 / 2027</option><option>2025 / 2026</option></select><input class="search" aria-label="Search SchoolOS" placeholder="⌕  Search students, classes..."><button class="top-icon" aria-label="Notifications">♧<i class="dot"></i></button><div class="avatar">AO</div></div>
+</header>
+<div class="content">
+<section class="welcome"><div><h1 id="welcome-title">Good morning, Amara!</h1><p id="welcome-sub">Here’s your school overview for today.</p></div><div class="welcome-actions"><button class="btn" type="button">⇩ Export</button><button class="btn primary" id="primary-action" type="button">＋ Add student</button></div></section>
+<div class="quick-strip" id="quick-actions"></div>
+<section class="stats" id="stats" aria-label="School summary"></section>
+<section class="grid-main">
+  <article class="panel"><div class="panel-head"><div><h2 id="distribution-title">Class-wise student distribution</h2><p>Student enrolment across school levels</p></div><button class="view">View details ↗</button></div><div class="distribution"><div class="donut"><div class="donut-inner"><strong id="total-students">1,240</strong><span>Total students</span></div></div><div class="legend-list" id="distribution-legend"></div></div><div class="mini-note">Enrolment overview for the 2026 / 2027 academic session.</div></article>
+  <article class="panel"><div class="panel-head"><div><h2 id="attendance-title">Attendance overview</h2><p>Today’s attendance summary</p></div><button class="view">Details ↗</button></div><div class="attendance-score"><strong id="attendance-score">94.6%</strong><span>↑ 2.4% from last week</span></div><div class="progress-group" id="attendance-bars"></div></article>
+</section>
+<section class="grid-equal">
+  <article class="panel"><div class="panel-head"><div><h2 id="trend-title">Enrolment overview</h2><p>Monthly student enrolment trend</p></div><div class="chart-key"><span><i></i>This year</span><span><i class="alt"></i>Last year</span></div></div><div class="chart-area" id="chart"></div><div class="months"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span></div></article>
+  <article class="panel"><div class="panel-head"><div><h2 id="feature-title">School highlights</h2><p>Highlights from your school community</p></div><button class="view">See all ↗</button></div><div class="feature-row" id="features"></div></article>
+</section>
+<section class="grid-equal">
+  <article class="panel"><div class="panel-head"><div><h2 id="table-title">Recently admitted students</h2><p>Latest student records</p></div><button class="view">View all ↗</button></div><div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div></article>
+  <article class="panel"><div class="panel-head"><div><h2 id="activity-title">Recent activity</h2><p>Latest updates across your school</p></div><button class="view">Activity log ↗</button></div><div class="activity" id="activity-list"></div></article>
+</section>
+<section class="grid-equal">
+  <article class="panel"><div class="panel-head"><div><h2 id="finance-title">Fee collection</h2><p>Term fee collection summary</p></div><button class="view">Fee reports ↗</button></div><div class="fee-total"><strong id="fee-total">₦8.4m</strong><span>↑ 12.8% this term</span></div><div class="fee-track"><span></span><span></span><span></span></div><div class="fee-legend"><span><i style="background:#0f766e"></i>Collected 68%</span><span><i style="background:#e6b36e"></i>Outstanding 21%</span><span><i style="background:#e6eae7"></i>Not due 11%</span></div></article>
+  <article class="panel"><div class="panel-head"><div><h2 id="schedule-title">Upcoming on the calendar</h2><p>Important dates and school activities</p></div><button class="view">Open calendar ↗</button></div><div class="activity" id="schedule-list"></div></article>
+</section>
+</div>
+</main>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+</div>
+<script>
+const data={
+admin:{role:"School administrator",name:"Amara",title:"Good morning, Amara!",sub:"Here’s your school overview for today.",action:"Add student",quick:[["＋","New admission"],["♙","Add teacher"],["₦","Record payment"],["▤","Create invoice"],["▣","Schedule exam"]],stats:[["Total students","1,240","↑ 8.2% vs last term","♙","tone-green"],["Attendance today","94.6%","↑ 2.4% vs last week","◷","tone-purple"],["Fees collected","₦8.4m","↑ 12.8% this term","₦","tone-orange"],["Active teachers","68","4 new this term","♧","tone-blue"]],groups:[["Pre-primary","186","15%"],["Primary","496","40%"],["Junior secondary","310","25%"],["Senior secondary","248","20%"]],attendance:[["Students",95],["Teachers",96],["Non-teaching staff",91]],features:[["SB","Sarah Bello","Teacher of the month","4.9 rating"],["MO","Maya Okafor","Top student · Primary 4","98% average"]],tableTitle:"Recently admitted students",headers:["Student","Class","Admission"],rows:[["TA","Tomi Adeyemi","Primary 3","Jan 08"],["DO","David Okoro","JSS 1","Jan 07"],["MK","Mariam King","Primary 5","Jan 06"]],activities:[["＋","New student registered","Tomi Adeyemi · Primary 3","12 min"],["₦","Fee payment received","₦85,000 · Daniel family","38 min"],["✓","Attendance submitted","Primary 5A · Mrs Bello","1 hr"]],events:[["14 Jan","Staff briefing","Conference room"],["16 Jan","Mid-term assessment","All junior classes"],["20 Jan","Parents’ forum","School hall"]],nav:[["⌂","Dashboard"],["♙","Students"],["♧","Teachers"],["▤","Classes & subjects"],["◷","Attendance"],["▣","Examinations"],["▧","Report cards"],["₦","Fees & payments"],["▤","Expenses"],["▥","Analytics"],["⚙","School settings"]],mobile:["Home","Students","Attendance","Finance","More"]},
+teacher:{role:"Teacher",name:"Chinwe",title:"Good morning, Chinwe!",sub:"Here’s what’s on your teaching schedule today.",action:"Take attendance",quick:[["◷","Take attendance"],["▤","Add assignment"],["▣","Enter results"],["♧","Message parent"]],stats:[["My students","126","Across 3 classes","♙","tone-green"],["Attendance today","96.2%","↑ 1.8% this week","◷","tone-purple"],["Work to review","18","6 due today","▤","tone-orange"],["Lessons today","5","Next lesson · 10:30","▣","tone-blue"]],groups:[["JSS 2A","42","33%"],["Primary 5A","38","30%"],["JSS 1B","46","37%"]],attendance:[["Students present",96],["Assignments submitted",78],["Results completed",84]],features:[["J2","JSS 2 Mathematics","Next lesson · 10:30 AM","42 students"],["P5","Primary 5A","Class teacher","38 students"]],tableTitle:"Your classes",headers:["Class","Students","Next lesson"],rows:[["J2","JSS 2A","42 students","10:30 AM"],["P5","Primary 5A","38 students","12:00 PM"],["J1","JSS 1B","46 students","1:30 PM"]],activities:[["▤","Assignment submitted","JSS 2 Mathematics · 12 students","8 min"],["◷","Attendance reminder","Primary 5A · Not submitted","25 min"],["✎","New parent message","Message from Daniel’s parent","1 hr"]],events:[["09:00","Mathematics · JSS 2A","Room B2"],["10:30","Mathematics · JSS 1B","Room C1"],["12:00","Class teacher period","Primary 5A"]],nav:[["⌂","Dashboard"],["▤","My classes"],["◷","Attendance"],["▧","Assignments"],["▣","Results"],["♧","Messages"]],mobile:["Home","Classes","Attendance","Tasks","More"]},
+parent:{role:"Parent",name:"Daniel",title:"Welcome back, Daniel!",sub:"Here are the latest updates for your children.",action:"Contact school",quick:[["▣","View report"],["₦","Fee statement"],["♧","Message teacher"]],stats:[["Children enrolled","2","Both currently active","♙","tone-green"],["Attendance","97.1%","This term","◷","tone-purple"],["Fee balance","₦45,000","Due 15 February","₦","tone-orange"],["New updates","3","2 academic · 1 school","♧","tone-blue"]],groups:[["Maya · Primary 4","97%","50%"],["Chidi · JSS 1","96%","50%"]],attendance:[["Maya · Primary 4",97],["Chidi · JSS 1",96],["School average",94]],features:[["MO","Maya Okafor","Primary 4 · Greenfield","98% average"],["CO","Chidi Okafor","JSS 1 · Greenfield","96% average"]],tableTitle:"Your children",headers:["Child","Class","Attendance"],rows:[["MO","Maya Okafor","Primary 4","97%"],["CO","Chidi Okafor","JSS 1","96%"]],activities:[["▣","New assessment published","Maya · Mathematics","Today"],["◷","Attendance recorded","Maya · Present","Today"],["♧","School announcement","Mid-term activities","Yesterday"]],events:[["14 Jan","Mid-term assessment","Maya · Mathematics"],["16 Jan","Parent consultation","School hall"],["20 Jan","School closes early","12:30 PM"]],nav:[["⌂","Overview"],["▣","Academics"],["◷","Attendance"],["₦","Payments"],["♧","Messages"]],mobile:["Home","Academics","Attendance","Payments","More"]}
+};
+const $=id=>document.getElementById(id);
+function groupsFor(role){const groups=role==="admin"?[["MAIN",[0]],["PEOPLE & ADMISSIONS",[1,2]],["ACADEMICS",[3,4,5,6]],["FINANCE",[7,8]],["INSIGHTS & SETTINGS",[9,10]]]:role==="teacher"?[["WORKSPACE",[0,1,2]],["TEACHING",[3,4]],["COMMUNICATION",[5]]]:[["MY FAMILY",[0,1,2]],["SCHOOL SERVICES",[3,4]]];return groups}
+function render(role){const d=data[role];$("account-role").textContent=d.role;$("crumb-title").textContent=d.nav[0][1];$("welcome-title").textContent=d.title;$("welcome-sub").textContent=d.sub;$("primary-action").textContent="＋ "+d.action;
+$("quick-actions").innerHTML=d.quick.map(q=>'<button class="quick" type="button"><span>'+q[0]+'</span>'+q[1]+'</button>').join("");
+$("stats").innerHTML=d.stats.map(s=>'<article class="stat"><div class="stat-head"><span>'+s[0]+'</span><span class="stat-icon '+s[4]+'">'+s[3]+'</span></div><div class="stat-value">'+s[1]+'</div><div class="stat-foot"><span class="up">'+s[2].split(" ")[0]+'</span> '+s[2].split(" ").slice(1).join(" ")+'</div></article>').join("");
+$("total-students").textContent=role==="admin"?"1,240":role==="teacher"?"126":"2";$("distribution-title").textContent=role==="admin"?"Class-wise student distribution":role==="teacher"?"Your class distribution":"Your children";$("distribution-legend").innerHTML=d.groups.map((g,i)=>'<div class="legend-row"><i class="swatch" style="background:'+["#0f766e","#66b5a1","#9b8bd6","#edb36d"][i%4]+'"></i><span>'+g[0]+'</span><strong>'+g[1]+'</strong></div>').join("");
+$("attendance-score").textContent=role==="admin"?"94.6%":role==="teacher"?"96.2%":"97.1%";$("attendance-title").textContent=role==="admin"?"Attendance overview":role==="teacher"?"Class progress":"Children’s attendance";$("attendance-bars").innerHTML=d.attendance.map(a=>'<div class="progress-item"><span>'+a[0]+'</span><div class="track"><div class="fill" style="width:'+a[1]+'%"></div></div><strong>'+a[1]+'%</strong></div>').join("");
+$("trend-title").textContent=role==="admin"?"Enrolment overview":role==="teacher"?"Class activity":"Learning progress";$("chart").innerHTML=[54,65,61,75,69,88].map((v,i)=>'<div class="bar-set"><div class="bar alt" style="height:'+Math.max(25,v-15)+'%"></div><div class="bar" style="height:'+v+'%"></div></div>').join("");
+$("feature-title").textContent=role==="admin"?"School highlights":role==="teacher"?"Your teaching groups":"Your children";$("features").innerHTML=d.features.map((f,i)=>'<div class="feature"><div class="avatar">'+f[0]+'</div><div><strong>'+f[1]+'</strong><span>'+f[2]+'</span><b>'+f[3]+'</b></div></div>').join("");
+$("table-title").textContent=d.tableTitle;$("table-head").innerHTML="<tr>"+d.headers.map(h=>"<th>"+h+"</th>").join("")+"</tr>";$("table-body").innerHTML=d.rows.map(r=>'<tr><td><div class="person"><span class="avatar">'+r[0]+'</span><strong>'+r[1]+'</strong></div></td>'+r.slice(2).map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("");
+$("activity-title").textContent=role==="admin"?"Recent activity":role==="teacher"?"Class updates":"Latest updates";$("activity-list").innerHTML=d.activities.map(a=>'<div class="activity-item"><div class="activity-icon">'+a[0]+'</div><div class="activity-copy"><strong>'+a[1]+'</strong><span>'+a[2]+'</span></div><span class="activity-time">'+a[3]+'</span></div>').join("");
+$("finance-title").textContent=role==="admin"?"Fee collection":role==="teacher"?"Tasks to complete":"Fee summary";$("fee-total").textContent=role==="admin"?"₦8.4m":role==="teacher"?"18 pending":"₦45,000";$("schedule-title").textContent=role==="admin"?"Upcoming on the calendar":role==="teacher"?"Today’s timetable":"Upcoming school dates";$("schedule-list").innerHTML=d.events.map(e=>'<div class="activity-item"><div class="activity-icon">◷</div><div class="activity-copy"><strong>'+e[1]+'</strong><span>'+e[2]+'</span></div><span class="activity-time">'+e[0]+'</span></div>').join("");
+const groups=groupsFor(role);$("side-nav").innerHTML=groups.map(g=>'<div class="nav-group"><div class="group-title">'+g[0]+'</div>'+g[1].map(i=>'<button class="nav-link '+(i===0?'active':'')+'" data-dest="'+d.nav[i][1]+'" type="button"><span class="nav-icon">'+d.nav[i][0]+'</span>'+d.nav[i][1]+'</button>').join("")+'</div>').join("");
+$("mobile-nav").innerHTML=d.mobile.map((n,i)=>'<button type="button" class="'+(i===0?'active':'')+'" data-mobile="'+n+'"><span class="nav-icon">'+(d.nav[i]?.[0]||"•••")+'</span>'+n+'</button>').join("");
+document.querySelectorAll("[data-dest]").forEach(b=>b.addEventListener("click",()=>activate(b.dataset.dest)));document.querySelectorAll("[data-mobile]").forEach(b=>b.addEventListener("click",()=>activate(b.dataset.mobile)));
+}
+function activate(name){document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.dest===name));document.querySelectorAll("[data-mobile]").forEach(b=>b.classList.toggle("active",b.dataset.mobile===name));$("crumb-title").textContent=name;$("sidebar").classList.remove("open");$("overlay").classList.remove("show")}
+$("role-switch").addEventListener("change",e=>render(e.target.value));$("menu-toggle").addEventListener("click",()=>{$("sidebar").classList.add("open");$("overlay").classList.add("show")});$("overlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("overlay").classList.remove("show")});render("admin");
+</script>
+</body></html>
