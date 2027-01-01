@@ -2,7 +2,7 @@
 
 **Source repository:** https://github.com/younghustler252/multi-school-portal  
 **Source branch:** `refactor/modules`  
-**Branch snapshot inspected:** `03d4d439293a0e33daca6a9240442cb57eab7fab`  
+**Branch snapshot inspected:** `2f18251b0bfb23fc89e62ba9a028efff325ffc69`  
 **Review date:** 2027-01-01  
 **Purpose:** Align the design-studio prototype with the SchoolOS modules and workflows actually represented in the source branch. This is a design inventory, not a release-readiness certification.
 
@@ -80,19 +80,70 @@ Important current distinctions from the latest role changes in the inspected bra
 
 These are default templates and permission boundaries, not hard-coded UI personas. Custom roles and school-specific permissions can change the visible navigation. UI visibility is never an authorization control.
 
-## Navigation changes made in the prototype
+## Actual web navigation model reviewed
 
-The previous prototype contained invented or weakly grounded menu entries such as generic academic analytics, timetable, lesson plans and assignments. Those have been removed from the navigation configuration.
+The Next.js web application was inspected directly at this branch snapshot, including:
 
-The updated prototype groups source-backed modules into these design contexts:
+- `apps/web/src/lib/routes.ts`
+- `apps/web/src/lib/route-access.ts`
+- `apps/web/src/lib/nav-model.ts`
+- `apps/web/src/components/layout/sidebar.tsx`
+- `apps/web/src/components/layout/topbar.tsx`
+- `apps/web/src/components/layout/dashboard-shell.tsx`
+- `apps/web/src/components/layout/route-access-guard.tsx`
 
-1. **School overview:** school dashboard, sessions/terms, branches, people, academic modules, finance modules and administration links.
-2. **Finance management:** fee setup, invoices, adjustments, instalments, reports, payments, credits/refunds, settlements, ledger, reconciliation, expenses, budgets, recurring expenses, payroll and finance settings.
-3. **Academic management:** sessions/terms, classes/subjects, enrolment/promotion, attendance, teaching assignments, grading and report cards.
-4. **People management:** student records/admissions/import/lifecycle, guardian relationships/invitations and staff/branch/portal access.
-5. **School administration:** branches, school settings, roles/permissions, notifications, message templates, automation and audit oversight.
+The actual navigation is **not** based on a topbar workspace selector. It is a single permission-derived sidebar. The same route rules drive both menu visibility and the page access guard. The API remains the authorization authority.
 
-These are **prototype navigation groupings**, not a claim that the current web application has a topbar workspace switcher. The current product's navigation should be permission-driven. The selector is retained as an unapproved design exploration until the actual web navigation model is inspected and the product owner approves it.
+### School-side navigation groups
+
+| Navigation context | Source-backed entries | Notes |
+|---|---|---|
+| Home | Home | Separate from the School group |
+| School | Staff, Students, Guardians, Classes, Subjects, Attendance, Grades, Report cards, Fees, Payments, Notifications, Announcements, Settings | Individual entries appear only when the session satisfies the corresponding permission and scope rule |
+| Teaching | Overview, My classes, Attendance, Grades, Report cards | Visible only when a staff session has one of the teaching permissions at exactly ASSIGNED scope; school versions of Attendance, Grades and Report cards are hidden from the menu while the Teaching versions are shown |
+| Finance | Overview | Fees and Payments are shared page destinations and remain listed once under School; the finance aliases do not create duplicate menu items |
+| Insights | Overview, Attendance, Grades | School-wide read-only pages requiring ALL scope |
+
+The actual route paths are:
+
+- Home: `/home`
+- School: `/school/staff`, `/school/students`, `/school/guardians`, `/school/classes`, `/school/subjects`, `/school/attendance`, `/school/grades`, `/school/report-cards`, `/school/fees`, `/school/payments`, `/school/notifications`, `/school/announcements`, `/school/settings`
+- Teaching: `/teaching/dashboard`, `/teaching/classes`, `/teaching/attendance`, `/teaching/grades`, `/teaching/report-cards`
+- Finance: `/finance/dashboard` (with `/finance/fees` and `/finance/payments` aliases covered by the same access rules)
+- Insights: `/insights/overview`, `/insights/attendance`, `/insights/grades`
+
+### Family and student navigation
+
+Guardian and student menus are separate, persona-scoped experiences:
+
+- Guardian: My children, Fees, Payments, Report cards, Notifications.
+- Student: Dashboard, Attendance, Grades, Report cards, Fees.
+
+These entries use own-scope permissions where applicable. They do not inherit the staff sidebar.
+
+### Platform administration
+
+Platform administration is a separate realm and shell, not a school workspace. Its current menu entries are Dashboard, Schools, Users, Plans, Subscriptions, Feedback, Notifications and Settings, subject to platform permissions.
+
+### Role and permission implications
+
+- Navigation is not hard-coded to role names. The source uses the API-provided persona, permission keys and scopes.
+- The sidebar uses the same rules as the route guard, so the menu and page visibility are intended to agree.
+- A visible menu item is not authorization; API endpoints enforce access independently.
+- School Admin, Principal and Bursar are role templates, but actual visible items depend on the permission grants and scopes. Do not infer a universal menu solely from a role label.
+- Subscription entitlements and plan feature gates are distinct from user permissions and may affect whether a workflow is available.
+
+### Prototype alignment changes
+
+- Removed the unsupported topbar workspace selector from the prototype.
+- Removed the invented Finance, Academic, People and Operations workspace menus.
+- Replaced them with the actual Home, School, Teaching, Finance and Insights navigation groups.
+- Added guardian and student navigation previews.
+- Added a clearly labelled **Preview access model** selector for design review only. It is not a proposed production feature and its presets are illustrative permission shapes, not exact role templates.
+- The finance navigation preview now exposes the actual Finance overview entry. Detailed finance modules remain documented as backend capabilities, not falsely represented as current frontend sidebar pages.
+- Clicking a navigation entry shows a route placeholder unless a corresponding detailed screen already exists in the prototype.
+
+The selector is a prototype testing aid only. The actual product does not currently expose an access-profile selector in the topbar or sidebar.
 
 ## Features intentionally not represented as confirmed modules
 
