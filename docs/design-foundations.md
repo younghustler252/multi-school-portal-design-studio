@@ -221,20 +221,79 @@ Typical use:
 - Sidebar: separator border.
 - Hover states: restrained elevation only where useful.
 
-## 9. Colour system — pending design work
+## 9. Colour system — provisional teal direction
 
-The overall visual direction is modern minimal plus friendly education. The complete brand and semantic colour palette has **not yet been selected or approved**.
+The product owner selected **C — Teal: friendly and contemporary** as the provisional brand direction on 2027-01-01, with no additional adjustment requested. This selects the direction, not final approval of the exact colour values. The palette below is a working proposal for prototype evaluation.
 
-Still to decide:
-- Primary brand green and its interaction shades.
-- Neutral text and icon colours.
-- Secondary accent palette.
-- Success, warning, error and information colours.
-- Status colours for verification, attendance, academics and payments.
-- Dark-mode palette and contrast requirements.
-- Focus, hover, active and disabled states.
+### 9.1 Brand scale
 
-The neutral surface values in Section 8 are provisional and do not constitute approval of the full colour system.
+| Token | Value | Intended use |
+|---|---|---|
+| Teal 50 | `#F0FDFA` | Very soft brand-tinted surfaces |
+| Teal 100 | `#CCFBF1` | Selected backgrounds and subtle highlights |
+| Teal 200 | `#99F6E4` | Decorative accents and focus-ring support |
+| Teal 300 | `#5EEAD4` | Focus-ring and non-text accent candidate |
+| Teal 400 | `#2DD4BF` | Secondary brand accents |
+| Teal 500 | `#14B8A6` | Bright brand accent |
+| Teal 600 | `#0D9488` | Secondary interactive emphasis |
+| Teal 700 | `#0F766E` | Primary buttons, links and active navigation |
+| Teal 800 | `#115E59` | Hover state and stronger emphasis |
+| Teal 900 | `#134E4A` | Pressed state and deepest brand text |
+
+Use Teal 700 as the initial primary action colour, Teal 800 for hover and Teal 900 for pressed. Confirm these states in the rendered prototype; do not use the brightest teal for long-form text.
+
+### 9.2 Neutral palette
+
+| Token | Value | Intended use |
+|---|---|---|
+| Neutral 950 | `#17211F` | Primary text |
+| Neutral 800 | `#293632` | Headings and strong icons |
+| Neutral 700 | `#40504B` | Secondary headings |
+| Neutral 600 | `#52615D` | Secondary text |
+| Neutral 500 | `#71817B` | Muted metadata and icons |
+| Neutral 300 | `#D5DED8` | Strong borders |
+| Neutral 200 | `#E5EAE7` | Default borders and dividers |
+| Neutral 100 | `#EDF3EF` | Secondary surface |
+| Neutral 50 | `#F5F8F7` | Application background |
+| White | `#FFFFFF` | Cards, forms and elevated surfaces |
+
+These values refine the earlier neutral surface proposal. The prototype should check that muted text remains readable and that borders remain visible against adjacent surfaces.
+
+### 9.3 Semantic status colours
+
+Status colours must communicate meaning consistently and must not be confused with the brand colour.
+
+| Semantic role | Foreground | Soft background | Typical use |
+|---|---|---|---|
+| Success | `#166534` | `#DCFCE7` | Paid, verified, completed, present |
+| Warning | `#92400E` | `#FEF3C7` | Pending, attention required, approaching due date |
+| Error | `#991B1B` | `#FEE2E2` | Failed, overdue, rejected, absent where appropriate |
+| Information | `#1E40AF` | `#DBEAFE` | Informational notices and neutral updates |
+
+Pair each status colour with a text label or icon. Do not rely on colour alone. Domain-specific statuses (attendance, payments, academics and verification) should reuse these semantic roles unless a tested workflow establishes a clear reason to distinguish them.
+
+### 9.4 Interaction states
+
+| State | Proposed treatment |
+|---|---|
+| Primary default | Teal 700 `#0F766E` with white text |
+| Primary hover | Teal 800 `#115E59` with white text |
+| Primary pressed | Teal 900 `#134E4A` with white text |
+| Secondary default | White surface, Neutral 200 border, Neutral 950 text |
+| Secondary hover | Neutral 50 surface and Neutral 300 border |
+| Focus | Clearly visible 2px outline using Teal 400/300 with adequate offset |
+| Disabled | Neutral 100 surface, Neutral 500 text, no misleading hover treatment |
+| Selected navigation | Teal-tinted surface, Teal 800 text and a non-colour-only selected indicator |
+
+Disabled controls must remain legible. Focus indicators must be visible on both light surfaces and brand-coloured controls; verify the final combination in browser prototypes.
+
+### 9.5 Dark mode
+
+Dark mode is **not yet specified**. Do not mechanically invert the light palette. Define dark surface, text, border, semantic and interaction tokens only after the light-mode prototype is reviewed. Check contrast and status legibility independently.
+
+### 9.6 Contrast and validation
+
+Treat WCAG 2.2 AA as the target for prototype validation: at least 4.5:1 for normal text and 3:1 for large text, with applicable non-text contrast checks for meaningful UI components and graphics. Test actual foreground/background pairs, including hover, focus, disabled, selected and status states. Hex values in this proposal are candidates, not a claim that every possible pairing already passes.
 
 ## 10. Accessibility and interaction requirements
 
@@ -268,9 +327,13 @@ Exact interaction patterns and accessibility test criteria will be expanded as c
 | Desktop sidebar | 256px / 76px collapsed | Provisional |
 | Desktop header | 68px | Provisional |
 | Surface palette | Neutral, soft green-grey surfaces | Provisional |
+| Brand direction | Teal — friendly and contemporary (choice C) | Provisional selection |
+| Brand and semantic palette | Teal scale, neutral scale and semantic status colours in Section 9 | Proposed; visual and contrast review pending |
+| Interaction colour states | Default, hover, pressed, focus, disabled and selected tokens | Proposed; prototype validation pending |
+| Dark mode | Not specified | Pending |
 | Standard card radius | 12px | Provisional |
 | Shadows | Subtle and selective | Provisional |
-| Full brand palette | Not selected | Pending |
+| Exact palette values | Teal proposal documented in Section 9 | Provisional; pending visual review |
 | Mobile navigation | Not selected | Pending |
 | Component library | Not designed yet | Pending |
 | Dashboard and persona screens | Not designed yet | Pending |
