@@ -322,3 +322,25 @@ themeButton.addEventListener("click", () => {
     : '<i data-lucide="moon" aria-hidden="true"></i>';
   renderIcons();
 });
+
+/* Dashboard shortcuts route to the relevant workspace or contextual preview. */
+const dashboardActions = {
+  student: ["people", "Students", "Student records, admissions and enrolment."],
+  students: ["people", "Students", "Student records, admissions and enrolment."],
+  staff: ["people", "Staff", "Staff records, assignments and portal access."],
+  finance: ["finance", "Finance", "Fees, invoices, collections, payments and expenses."],
+  fees: ["finance", "Fees", "Fee structures, invoices, instalments and outstanding balances."],
+  payments: ["finance", "Payments", "Payment recording, allocations, receipts and reversals."],
+  expenses: ["finance", "Expenses", "Expense bills, approvals, outgoing payments and budgets."],
+  attendance: ["academics", "Attendance", "Class registers, daily marks and attendance summaries."],
+  reportcards: ["academics", "Report cards", "Report-card preparation, review, publication and family access."],
+  insights: ["insights", "Insights", "School-wide attendance and academic performance."],
+  activity: ["settings", "Activity", "A review surface for school activity and administrative updates."]
+};
+document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const [workspace, title, description] = dashboardActions[button.dataset.dashboardAction];
+    setWorkspace(workspace);
+    if (workspace !== "finance" && workspace !== "overview") showWorkspaceMessage(title, description);
+  });
+});
