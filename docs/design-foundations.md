@@ -60,7 +60,7 @@ Every prototype must consider:
 - Responsive typography and content hierarchy.
 - Keyboard accessibility and visible focus states at every viewport.
 
-The exact mobile navigation pattern (bottom navigation, drawer, compact header, or another pattern) remains undecided and must be evaluated in prototypes.
+The provisional mobile navigation direction is **role-aware bottom navigation**: each persona receives task-relevant primary destinations within the shared design system. A compact top bar provides brand context and utility actions. Secondary destinations are expected to live under a More entry. This direction is recorded for prototype evaluation, not final approval. Tablet navigation remains under review.
 
 ## 4. Typography
 
@@ -334,7 +334,7 @@ Exact interaction patterns and accessibility test criteria will be expanded as c
 | Standard card radius | 12px | Provisional |
 | Shadows | Subtle and selective | Provisional |
 | Exact palette values | Teal proposal documented in Section 9 | Provisional; pending visual review |
-| Mobile navigation | Not selected | Pending |
+| Mobile navigation | Role-aware bottom navigation with compact top bar; secondary destinations under More | Provisional selection; prototype review pending |
 | Component library | Not designed yet | Pending |
 | Dashboard and persona screens | Not designed yet | Pending |
 
