@@ -9,7 +9,7 @@
     </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest">
     </script>
     <link rel="stylesheet" href="./styles.css">
@@ -57,23 +57,38 @@
       <nav id="side-nav">
       </nav>
       <div class="sidebar-foot">
-        <div class="profile-mini">
-          <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Administrator portrait">
-          <div class="profile-copy">
-            <b>
-              Amara Okafor
-            </b>
-            <small>
-              School administrator
-            </small>
-          </div>
-          <i data-lucide="chevrons-up-down" class="profile-more">
-          </i>
-        </div>
+        <button class="profile-mini" id="profile-trigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="">
+          <span class="profile-copy">
+            <b>Amara Okafor</b>
+            <small>School administrator</small>
+          </span>
+          <i data-lucide="ellipsis" class="profile-more" aria-hidden="true"></i>
+        </button>
       </div>
     </aside>
     <div class="overlay" id="overlay">
     </div>
+      <div class="profile-backdrop" id="profile-backdrop" hidden>
+        <section class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-dialog-title">
+          <button class="profile-close" id="profile-close" type="button" aria-label="Close profile">
+            <i data-lucide="x"></i>
+          </button>
+          <div class="profile-dialog-head">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=128&h=128&fit=crop&crop=faces" alt="">
+            <div>
+              <h2 id="profile-dialog-title">Amara Okafor</h2>
+              <p>School administrator</p>
+            </div>
+          </div>
+          <div class="profile-details">
+            <div><span>School</span><strong>Greenfield Academy</strong></div>
+            <div><span>Campus</span><strong>Main campus · Ikeja</strong></div>
+            <div><span>Account status</span><strong class="profile-status">Active</strong></div>
+          </div>
+          <p class="profile-demo-note">Sample profile information for the design prototype.</p>
+        </section>
+      </div>
     <main class="main">
       <header class="topbar">
         <div class="top-left">
@@ -100,7 +115,9 @@
               </span>
             </button>
           </div>
-          <img class="top-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Amara Okafor">
+          <button class="top-avatar-button" id="top-profile-trigger" type="button" aria-label="Open Amara Okafor profile" aria-haspopup="dialog" aria-expanded="false">
+            <img class="top-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="">
+          </button>
         </div>
       </header>
       <div class="content">
