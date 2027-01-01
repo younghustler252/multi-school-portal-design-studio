@@ -360,3 +360,51 @@ A decision is considered **approved** only after explicit product-owner approval
 ---
 
 **Guiding principle:** Design first, render early, review honestly, revise freely, and implement only after approval.
+
+
+## 14. Revised administrator workspace and visual exploration — 2027-01-01
+
+The initial generic SaaS dashboard direction was rejected after review against the product owner's supplied PreSkool reference. The administrator experience is now being explored as a school-management product with multiple substantial work domains.
+
+### Navigation architecture proposal
+
+Adopt **one SchoolOS application with switchable management workspaces** rather than one flat sidebar containing every module or separate disconnected applications.
+
+The topbar workspace selector is proposed to switch among:
+- School overview
+- Finance management
+- Academic management
+- People & HR
+- School operations
+- Reports & analytics
+
+The selected workspace changes the sidebar module groups and page context. School/campus identity, account, global search and notifications remain in the shared application shell. Workspace selection is navigation only; backend permissions remain authoritative. This is a provisional design proposal pending product-owner approval.
+
+### Visual exploration revision
+
+The next prototype explores:
+- Nunito Sans instead of Plus Jakarta Sans.
+- Larger typography: body around 14–15px, navigation 14px, card headings 17px, page title 30px and KPI values 29px.
+- Stronger blue/indigo interactive colour, with purposeful cyan, violet, green and amber data accents.
+- Lucide line icons instead of Unicode symbols.
+- Portrait-photo placeholders instead of initials-only avatars.
+- More defined borders, stronger card hierarchy, deliberate panel composition and modest elevation.
+- A more expressive welcome panel and operational quick actions.
+
+These are experimental values, not approved permanent design tokens. The earlier teal direction remains a historical selection, but this newer visual exploration intentionally tests a more vivid blue/indigo direction after feedback that the teal prototype felt dull.
+
+### Decision status
+
+| Decision | Status |
+|---|---|
+| One application with switchable management workspaces | Proposed; needs product-owner review |
+| Topbar workspace selector | Proposed; prototype interaction available |
+| Workspace-specific sidebar navigation | Proposed; prototype interaction available |
+| Nunito Sans | Exploration candidate |
+| Blue/indigo primary accent | Exploration candidate; replaces teal in this prototype only |
+| Larger type scale | Exploration candidate; validate on actual devices |
+| Lucide icons | Prototype implementation |
+| Portrait-photo avatars | Stock placeholder only; final asset policy pending |
+| Finance workspace as a first-class admin area | Proposed; scope must be reconciled to approved finance roadmap |
+
+Do not mark these decisions approved until the product owner explicitly confirms them. Update the earlier typography, font, colour and navigation entries above when the new direction is approved.
