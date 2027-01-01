@@ -1537,3 +1537,254 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
     margin-inline: 12px;
   }
 }
+
+
+/* Typography: Inter with strong display hierarchy and restrained UI weight. */
+:root {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body, button, input, select {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page-heading h1,
+.welcome-copy h2,
+.panel-head h3,
+.profile-dialog h2 {
+  font-weight: 800;
+}
+
+.sidebar-foot {
+  flex: none;
+  margin-top: auto;
+  padding: 12px 0 2px;
+  border-top: 0;
+}
+
+.profile-mini {
+  width: 100%;
+  min-height: 66px;
+  padding: 10px;
+  border: 1px solid #e0e6f1;
+  border-radius: 15px;
+  background: #f8faff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 3px 12px rgba(37, 58, 110, .06);
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.profile-mini:hover {
+  background: #f0f3ff;
+  border-color: #cbd5f5;
+  transform: translateY(-1px);
+}
+
+.profile-mini:focus-visible {
+  outline: 3px solid #9baaff;
+  outline-offset: 3px;
+}
+
+.profile-copy b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile-copy small {
+  display: block;
+  line-height: 1.4;
+}
+
+.profile-more {
+  flex: none;
+}
+
+.top-avatar-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.top-avatar-button:focus-visible {
+  outline: 3px solid #9baaff;
+  outline-offset: 3px;
+}
+
+.top-avatar {
+  display: block;
+}
+
+.profile-backdrop[hidden] {
+  display: none;
+}
+
+.profile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(19, 29, 52, .42);
+  backdrop-filter: blur(3px);
+}
+
+.profile-dialog {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  color: #202d4a;
+  box-shadow: 0 24px 70px rgba(18, 31, 58, .24);
+}
+
+.profile-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #52617e;
+}
+
+.profile-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 28px;
+}
+
+.profile-dialog-head img {
+  width: 66px;
+  height: 66px;
+  border-radius: 17px;
+  object-fit: cover;
+}
+
+.profile-dialog h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.profile-dialog-head p {
+  margin: 0;
+  color: #71809e;
+  font-size: 13px;
+}
+
+.profile-details {
+  display: grid;
+  gap: 0;
+  margin-top: 22px;
+  border-top: 1px solid #e7ebf3;
+}
+
+.profile-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7ebf3;
+  font-size: 13px;
+}
+
+.profile-details span {
+  color: #7886a0;
+}
+
+.profile-details strong {
+  text-align: right;
+  font-weight: 600;
+}
+
+.profile-status {
+  color: #16845b;
+}
+
+.profile-demo-note {
+  margin: 16px 0 0;
+  color: #8591a7;
+  font-size: 11px;
+}
+
+.theme-dark {
+  --ink: #e8edf8;
+  --muted: #a2aec4;
+  --line: #35415a;
+  --canvas: #121a2a;
+  --white: #1b263a;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.theme-dark .sidebar,
+.theme-dark .topbar,
+.theme-dark .panel,
+.theme-dark .welcome,
+.theme-dark .stat,
+.theme-dark .profile-dialog {
+  background: #1b263a;
+  color: #e8edf8;
+  border-color: #35415a;
+}
+
+.theme-dark .profile-mini {
+  background: #243149;
+  border-color: #3a4862;
+  color: #e8edf8;
+}
+
+.theme-dark .profile-mini:hover {
+  background: #2a3955;
+}
+
+.theme-dark .nav-item {
+  color: #b4bfd3;
+}
+
+.theme-dark .nav-item.active {
+  background: #293b68;
+  color: #b9c8ff;
+}
+
+.theme-dark .group-label,
+.theme-dark .page-heading p,
+.theme-dark .welcome-copy p,
+.theme-dark .profile-dialog-head p,
+.theme-dark .profile-details span {
+  color: #a2aec4;
+}
+
+.theme-dark .search-wrap,
+.theme-dark .search-wrap input,
+.theme-dark .icon-button,
+.theme-dark .button,
+.theme-dark .select-control,
+.theme-dark .profile-close {
+  background: #243149;
+  color: #e8edf8;
+  border-color: #3a4862;
+}
+
+.theme-dark .profile-details,
+.theme-dark .profile-details > div {
+  border-color: #35415a;
+}
+
+@media (max-width: 767px) {
+  .profile-dialog {
+    padding: 21px;
+  }
+}
