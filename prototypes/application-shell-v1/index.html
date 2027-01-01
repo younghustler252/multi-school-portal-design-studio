@@ -1,20 +1,863 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>SchoolOS — Admin workspace concept</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><script src="https://unpkg.com/lucide@latest"></script>
-<link rel="stylesheet" href="./styles.css"></head><body>
-<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><i data-lucide="graduation-cap"></i></div><div class="brand-name">School<span>OS</span></div></div>
-<div class="school-switch"><div class="school-logo"><i data-lucide="school"></i></div><div class="school-copy"><b>Greenfield Academy</b><small>Ikeja · Main campus</small></div><i data-lucide="chevrons-up-down" style="width:16px;color:#8b98b1"></i></div>
-<nav id="side-nav"></nav>
-<div class="sidebar-foot"><div class="profile-mini"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Administrator portrait"><div class="profile-copy"><b>Amara Okafor</b><small>School administrator</small></div><i data-lucide="chevrons-up-down" class="profile-more"></i></div></div></aside>
-<div class="overlay" id="overlay"></div><main class="main"><header class="topbar"><div class="top-left"><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><i data-lucide="menu"></i></button><label class="search-wrap"><i data-lucide="search"></i><input placeholder="Search students, invoices, classes..." aria-label="Search SchoolOS"></label></div><div class="top-right"><div class="workspace-wrap"><button class="workspace-select" id="workspace-toggle" aria-haspopup="true" aria-expanded="false"><span class="ws-icon"><i data-lucide="layout-dashboard"></i></span><span id="workspace-label">School overview</span><i data-lucide="chevron-down"></i></button><div class="workspace-menu" id="workspace-menu"><div class="menu-caption">Switch workspace</div><div id="workspace-options"></div></div></div><div class="top-actions"><button class="icon-button" aria-label="Calendar"><i data-lucide="calendar-days"></i></button><button class="icon-button" aria-label="Messages"><i data-lucide="messages-square"></i></button><button class="icon-button" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot"></span></button></div><img class="top-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Amara Okafor"></div></header>
-<div class="content"><section class="page-heading"><div><div class="eyebrow" id="eyebrow">ADMINISTRATION</div><h1 id="page-title">School overview</h1><p id="page-subtitle">A clear picture of what is happening across your school today.</p></div><div class="heading-tools"><select class="select-control" aria-label="Academic year"><option>Academic year · 2026/2027</option><option>2025/2026</option></select><button class="button"><i data-lucide="calendar-range"></i>This month</button><button class="button"><i data-lucide="download"></i>Export</button></div></section>
-<div id="overview-view"><section class="welcome"><div class="welcome-top"><div class="welcome-symbol"><i data-lucide="school"></i></div><div class="welcome-copy"><h2>Good morning, Amara</h2><p>Greenfield Academy <span>·</span> Thursday, 1 January 2027 <span>·</span> Academic year 2026/2027</p></div></div><div class="welcome-actions"><button class="button primary"><i data-lucide="user-round-plus"></i>New admission</button><button class="button"><i data-lucide="wallet"></i>Collect fees</button><button class="button"><i data-lucide="file-chart-column"></i>View reports</button></div></section>
-<section class="stats"><article class="stat"><div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon"><i data-lucide="users-round"></i></span></div><div class="stat-value">1,248</div><div class="stat-foot"><span class="trend">↗ 8.4%</span> compared with last term</div></article><article class="stat"><div class="stat-top"><span class="stat-label">Present today</span><span class="stat-icon"><i data-lucide="clipboard-check"></i></span></div><div class="stat-value">1,182</div><div class="stat-foot"><span class="trend">94.7%</span> attendance rate</div></article><article class="stat"><div class="stat-top"><span class="stat-label">Fees collected</span><span class="stat-icon"><i data-lucide="wallet"></i></span></div><div class="stat-value">₦18.6m</div><div class="stat-foot"><span class="trend">↗ 12.2%</span> this academic year</div></article><article class="stat"><div class="stat-top"><span class="stat-label">Teaching staff</span><span class="stat-icon"><i data-lucide="graduation-cap"></i></span></div><div class="stat-value">74</div><div class="stat-foot"><span class="trend">68 active</span> across 4 departments</div></article></section>
-<section class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h3>Student capacity</h3><p>How enrolment is distributed across school levels</p></div><button class="panel-action">View students ↗</button></div><div class="panel-body"><div class="capacity"><div class="donut"><div class="donut-hole"><strong>1,248</strong><span>Enrolled</span></div></div><div class="legend"><div class="legend-row"><i class="legend-dot" style="background:#4562ec"></i><span>Primary</span><b>496 · 40%</b></div><div class="legend-row"><i class="legend-dot" style="background:#20a9c4"></i><span>Junior secondary</span><b>312 · 25%</b></div><div class="legend-row"><i class="legend-dot" style="background:#8b69df"></i><span>Senior secondary</span><b>254 · 20%</b></div><div class="legend-row"><i class="legend-dot" style="background:#f0ad3f"></i><span>Early years</span><b>186 · 15%</b></div></div></div></div></article>
-<article class="panel"><div class="panel-head"><div><h3>Attendance today</h3><p>Student attendance across all classes</p></div><button class="panel-action">Details ↗</button></div><div class="panel-body"><div class="attendance-big"><strong>94.7%</strong><span>↗ 2.1% this week</span></div><div class="progress-list"><div class="progress-row"><span>Students</span><div class="progress"><span style="width:95%"></span></div><b>95%</b></div><div class="progress-row"><span>Teachers</span><div class="progress"><span style="width:97%"></span></div><b>97%</b></div><div class="progress-row"><span>Support staff</span><div class="progress"><span style="width:91%"></span></div><b>91%</b></div></div></div></article></section>
-<section class="lower-grid"><article class="panel"><div class="panel-head"><div><h3>Enrolment trend</h3><p>Student registrations over the last six months</p></div><div class="chart-legend"><span><i></i>This year</span><span><i class="alt"></i>Last year</span></div></div><div class="panel-body"><div class="chart"><div class="bar-group"><i class="bar alt" style="height:47%"></i><i class="bar" style="height:57%"></i></div><div class="bar-group"><i class="bar alt" style="height:54%"></i><i class="bar" style="height:63%"></i></div><div class="bar-group"><i class="bar alt" style="height:52%"></i><i class="bar" style="height:71%"></i></div><div class="bar-group"><i class="bar alt" style="height:61%"></i><i class="bar" style="height:69%"></i></div><div class="bar-group"><i class="bar alt" style="height:66%"></i><i class="bar" style="height:78%"></i></div><div class="bar-group"><i class="bar alt" style="height:70%"></i><i class="bar" style="height:88%"></i></div></div><div class="months"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span></div></div></article>
-<article class="panel"><div class="panel-head"><div><h3>Recent school activity</h3><p>Updates that may need your attention</p></div><button class="panel-action">Activity log ↗</button></div><div class="activity"><div class="activity-row"><span class="activity-icon"><i data-lucide="user-round-plus"></i></span><div class="activity-copy"><b>New admission submitted</b><small>Chidera Okafor · Primary 3</small></div><time class="activity-time">12 min</time></div><div class="activity-row"><span class="activity-icon" style="background:#fff4df;color:#d79525"><i data-lucide="wallet"></i></span><div class="activity-copy"><b>Fee payment recorded</b><small>₦125,000 · Family account</small></div><time class="activity-time">34 min</time></div><div class="activity-row"><span class="activity-icon" style="background:#e8f8ef;color:#159b63"><i data-lucide="clipboard-check"></i></span><div class="activity-copy"><b>Attendance submitted</b><small>JSS 2A · Mrs Adebayo</small></div><time class="activity-time">1 hr</time></div></div></article></section>
-<section class="finance-strip"><div><h3>Finance at a glance</h3><p>Keep track of collections, outstanding balances and expenses.</p></div><div class="finance-numbers"><div><strong>₦18.6m</strong><span>Collected</span></div><div><strong>₦4.2m</strong><span>Outstanding</span></div><div><strong>₦2.1m</strong><span>Expenses</span></div></div></section></div>
-<div id="finance-view" hidden><div class="workspace-heading"><span class="big-icon"><i data-lucide="wallet"></i></span><div><h2>Finance management</h2><p>Manage school income, billing, collections and expenditure.</p></div></div><section class="finance-cards"><article class="finance-card"><label>Total collected</label><strong>₦18.6m</strong><small>↑ 12.2% this academic year</small></article><article class="finance-card"><label>Outstanding fees</label><strong>₦4.2m</strong><small>Across 186 student accounts</small></article><article class="finance-card"><label>Expenses this term</label><strong>₦2.1m</strong><small>Across 8 expense categories</small></article><article class="finance-card"><label>Pending invoices</label><strong>42</strong><small>₦1.8m awaiting payment</small></article></section><section class="finance-main"><article class="panel"><div class="panel-head"><div><h3>Recent invoices</h3><p>Latest fee invoices issued to families</p></div><button class="panel-action">All invoices ↗</button></div><div class="panel-body" style="overflow:auto"><table class="invoice-table"><thead><tr><th>Invoice</th><th>Student / Family</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>INV-2027-041</td><td>Chidera Okafor</td><td>₦185,000</td><td><span class="pill">Paid</span></td></tr><tr><td>INV-2027-040</td><td>Daniel Bello</td><td>₦240,000</td><td><span class="pill pending">Pending</span></td></tr><tr><td>INV-2027-039</td><td>Fatima Yusuf</td><td>₦165,000</td><td><span class="pill overdue">Overdue</span></td></tr><tr><td>INV-2027-038</td><td>Samuel James</td><td>₦210,000</td><td><span class="pill">Paid</span></td></tr></tbody></table></div></article><article class="panel"><div class="panel-head"><div><h3>Finance shortcuts</h3><p>Common finance tasks</p></div></div><div class="activity"><div class="activity-row"><span class="activity-icon"><i data-lucide="receipt-text"></i></span><div class="activity-copy"><b>Fee structures</b><small>Configure charges by class and term</small></div><i data-lucide="chevron-right"></i></div><div class="activity-row"><span class="activity-icon"><i data-lucide="file-plus-2"></i></span><div class="activity-copy"><b>Invoices & receipts</b><small>Create, issue and review billing records</small></div><i data-lucide="chevron-right"></i></div><div class="activity-row"><span class="activity-icon"><i data-lucide="arrow-left-right"></i></span><div class="activity-copy"><b>Payment records</b><small>Review and reconcile payments</small></div><i data-lucide="chevron-right"></i></div><div class="activity-row"><span class="activity-icon"><i data-lucide="chart-no-axes-combined"></i></span><div class="activity-copy"><b>Financial reports</b><small>Collections, balances and expense reports</small></div><i data-lucide="chevron-right"></i></div></div></article></section></div>
-</div></main>
-<script src="./app.js" defer></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>
+      SchoolOS — Admin workspace concept
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest">
+    </script>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <i data-lucide="graduation-cap">
+          </i>
+        </div>
+        <div class="brand-name">
+          School
+          <span>
+            OS
+          </span>
+        </div>
+      </div>
+      <div class="school-switch">
+        <div class="school-logo">
+          <i data-lucide="school">
+          </i>
+        </div>
+        <div class="school-copy">
+          <b>
+            Greenfield Academy
+          </b>
+          <small>
+            Ikeja · Main campus
+          </small>
+        </div>
+        <i data-lucide="chevrons-up-down" style="width:16px;color:#8b98b1">
+        </i>
+      </div>
+      <nav id="side-nav">
+      </nav>
+      <div class="sidebar-foot">
+        <div class="profile-mini">
+          <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Administrator portrait">
+          <div class="profile-copy">
+            <b>
+              Amara Okafor
+            </b>
+            <small>
+              School administrator
+            </small>
+          </div>
+          <i data-lucide="chevrons-up-down" class="profile-more">
+          </i>
+        </div>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay">
+    </div>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">
+            <i data-lucide="menu">
+            </i>
+          </button>
+          <label class="search-wrap">
+            <i data-lucide="search">
+            </i>
+            <input placeholder="Search students, invoices, classes..." aria-label="Search SchoolOS">
+          </label>
+        </div>
+        <div class="top-right">
+          <div class="workspace-wrap">
+            <button class="workspace-select" id="workspace-toggle" aria-haspopup="true" aria-expanded="false">
+              <span class="ws-icon">
+                <i data-lucide="layout-dashboard">
+                </i>
+              </span>
+              <span id="workspace-label">
+                School overview
+              </span>
+              <i data-lucide="chevron-down">
+              </i>
+            </button>
+            <div class="workspace-menu" id="workspace-menu">
+              <div class="menu-caption">
+                Switch workspace
+              </div>
+              <div id="workspace-options">
+              </div>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" aria-label="Calendar">
+              <i data-lucide="calendar-days">
+              </i>
+            </button>
+            <button class="icon-button" aria-label="Messages">
+              <i data-lucide="messages-square">
+              </i>
+            </button>
+            <button class="icon-button" aria-label="Notifications">
+              <i data-lucide="bell">
+              </i>
+              <span class="notification-dot">
+              </span>
+            </button>
+          </div>
+          <img class="top-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="Amara Okafor">
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">
+              ADMINISTRATION
+            </div>
+            <h1 id="page-title">
+              School overview
+            </h1>
+            <p id="page-subtitle">
+              A clear picture of what is happening across your school today.
+            </p>
+          </div>
+          <div class="heading-tools">
+            <select class="select-control" aria-label="Academic year">
+              <option>
+                Academic year · 2026/2027
+              </option>
+              <option>
+                2025/2026
+              </option>
+            </select>
+            <button class="button">
+              <i data-lucide="calendar-range">
+              </i>
+              This month
+            </button>
+            <button class="button">
+              <i data-lucide="download">
+              </i>
+              Export
+            </button>
+          </div>
+        </section>
+        <div id="overview-view">
+          <section class="welcome">
+            <div class="welcome-top">
+              <div class="welcome-symbol">
+                <i data-lucide="school">
+                </i>
+              </div>
+              <div class="welcome-copy">
+                <h2>
+                  Good morning, Amara
+                </h2>
+                <p>
+                  Greenfield Academy
+                  <span>
+                    ·
+                  </span>
+                  Thursday, 1 January 2027
+                  <span>
+                    ·
+                  </span>
+                  Academic year 2026/2027
+                </p>
+              </div>
+            </div>
+            <div class="welcome-actions">
+              <button class="button primary">
+                <i data-lucide="user-round-plus">
+                </i>
+                New admission
+              </button>
+              <button class="button">
+                <i data-lucide="wallet">
+                </i>
+                Collect fees
+              </button>
+              <button class="button">
+                <i data-lucide="file-chart-column">
+                </i>
+                View reports
+              </button>
+            </div>
+          </section>
+          <section class="stats">
+            <article class="stat">
+              <div class="stat-top">
+                <span class="stat-label">
+                  Total students
+                </span>
+                <span class="stat-icon">
+                  <i data-lucide="users-round">
+                  </i>
+                </span>
+              </div>
+              <div class="stat-value">
+                1,248
+              </div>
+              <div class="stat-foot">
+                <span class="trend">
+                  ↗ 8.4%
+                </span>
+                compared with last term
+              </div>
+            </article>
+            <article class="stat">
+              <div class="stat-top">
+                <span class="stat-label">
+                  Present today
+                </span>
+                <span class="stat-icon">
+                  <i data-lucide="clipboard-check">
+                  </i>
+                </span>
+              </div>
+              <div class="stat-value">
+                1,182
+              </div>
+              <div class="stat-foot">
+                <span class="trend">
+                  94.7%
+                </span>
+                attendance rate
+              </div>
+            </article>
+            <article class="stat">
+              <div class="stat-top">
+                <span class="stat-label">
+                  Fees collected
+                </span>
+                <span class="stat-icon">
+                  <i data-lucide="wallet">
+                  </i>
+                </span>
+              </div>
+              <div class="stat-value">
+                ₦18.6m
+              </div>
+              <div class="stat-foot">
+                <span class="trend">
+                  ↗ 12.2%
+                </span>
+                this academic year
+              </div>
+            </article>
+            <article class="stat">
+              <div class="stat-top">
+                <span class="stat-label">
+                  Teaching staff
+                </span>
+                <span class="stat-icon">
+                  <i data-lucide="graduation-cap">
+                  </i>
+                </span>
+              </div>
+              <div class="stat-value">
+                74
+              </div>
+              <div class="stat-foot">
+                <span class="trend">
+                  68 active
+                </span>
+                across 4 departments
+              </div>
+            </article>
+          </section>
+          <section class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    Student capacity
+                  </h3>
+                  <p>
+                    How enrolment is distributed across school levels
+                  </p>
+                </div>
+                <button class="panel-action">
+                  View students ↗
+                </button>
+              </div>
+              <div class="panel-body">
+                <div class="capacity">
+                  <div class="donut">
+                    <div class="donut-hole">
+                      <strong>
+                        1,248
+                      </strong>
+                      <span>
+                        Enrolled
+                      </span>
+                    </div>
+                  </div>
+                  <div class="legend">
+                    <div class="legend-row">
+                      <i class="legend-dot" style="background:#4562ec">
+                      </i>
+                      <span>
+                        Primary
+                      </span>
+                      <b>
+                        496 · 40%
+                      </b>
+                    </div>
+                    <div class="legend-row">
+                      <i class="legend-dot" style="background:#20a9c4">
+                      </i>
+                      <span>
+                        Junior secondary
+                      </span>
+                      <b>
+                        312 · 25%
+                      </b>
+                    </div>
+                    <div class="legend-row">
+                      <i class="legend-dot" style="background:#8b69df">
+                      </i>
+                      <span>
+                        Senior secondary
+                      </span>
+                      <b>
+                        254 · 20%
+                      </b>
+                    </div>
+                    <div class="legend-row">
+                      <i class="legend-dot" style="background:#f0ad3f">
+                      </i>
+                      <span>
+                        Early years
+                      </span>
+                      <b>
+                        186 · 15%
+                      </b>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    Attendance today
+                  </h3>
+                  <p>
+                    Student attendance across all classes
+                  </p>
+                </div>
+                <button class="panel-action">
+                  Details ↗
+                </button>
+              </div>
+              <div class="panel-body">
+                <div class="attendance-big">
+                  <strong>
+                    94.7%
+                  </strong>
+                  <span>
+                    ↗ 2.1% this week
+                  </span>
+                </div>
+                <div class="progress-list">
+                  <div class="progress-row">
+                    <span>
+                      Students
+                    </span>
+                    <div class="progress">
+                      <span style="width:95%">
+                      </span>
+                    </div>
+                    <b>
+                      95%
+                    </b>
+                  </div>
+                  <div class="progress-row">
+                    <span>
+                      Teachers
+                    </span>
+                    <div class="progress">
+                      <span style="width:97%">
+                      </span>
+                    </div>
+                    <b>
+                      97%
+                    </b>
+                  </div>
+                  <div class="progress-row">
+                    <span>
+                      Support staff
+                    </span>
+                    <div class="progress">
+                      <span style="width:91%">
+                      </span>
+                    </div>
+                    <b>
+                      91%
+                    </b>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+          <section class="lower-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    Enrolment trend
+                  </h3>
+                  <p>
+                    Student registrations over the last six months
+                  </p>
+                </div>
+                <div class="chart-legend">
+                  <span>
+                    <i>
+                    </i>
+                    This year
+                  </span>
+                  <span>
+                    <i class="alt">
+                    </i>
+                    Last year
+                  </span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart">
+                  <div class="bar-group">
+                    <i class="bar alt" style="height:47%">
+                    </i>
+                    <i class="bar" style="height:57%">
+                    </i>
+                  </div>
+                  <div class="bar-group">
+                    <i class="bar alt" style="height:54%">
+                    </i>
+                    <i class="bar" style="height:63%">
+                    </i>
+                  </div>
+                  <div class="bar-group">
+                    <i class="bar alt" style="height:52%">
+                    </i>
+                    <i class="bar" style="height:71%">
+                    </i>
+                  </div>
+                  <div class="bar-group">
+                    <i class="bar alt" style="height:61%">
+                    </i>
+                    <i class="bar" style="height:69%">
+                    </i>
+                  </div>
+                  <div class="bar-group">
+                    <i class="bar alt" style="height:66%">
+                    </i>
+                    <i class="bar" style="height:78%">
+                    </i>
+                  </div>
+                  <div class="bar-group">
+                    <i class="bar alt" style="height:70%">
+                    </i>
+                    <i class="bar" style="height:88%">
+                    </i>
+                  </div>
+                </div>
+                <div class="months">
+                  <span>
+                    Aug
+                  </span>
+                  <span>
+                    Sep
+                  </span>
+                  <span>
+                    Oct
+                  </span>
+                  <span>
+                    Nov
+                  </span>
+                  <span>
+                    Dec
+                  </span>
+                  <span>
+                    Jan
+                  </span>
+                </div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    Recent school activity
+                  </h3>
+                  <p>
+                    Updates that may need your attention
+                  </p>
+                </div>
+                <button class="panel-action">
+                  Activity log ↗
+                </button>
+              </div>
+              <div class="activity">
+                <div class="activity-row">
+                  <span class="activity-icon">
+                    <i data-lucide="user-round-plus">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      New admission submitted
+                    </b>
+                    <small>
+                      Chidera Okafor · Primary 3
+                    </small>
+                  </div>
+                  <time class="activity-time">
+                    12 min
+                  </time>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-icon" style="background:#fff4df;color:#d79525">
+                    <i data-lucide="wallet">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      Fee payment recorded
+                    </b>
+                    <small>
+                      ₦125,000 · Family account
+                    </small>
+                  </div>
+                  <time class="activity-time">
+                    34 min
+                  </time>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-icon" style="background:#e8f8ef;color:#159b63">
+                    <i data-lucide="clipboard-check">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      Attendance submitted
+                    </b>
+                    <small>
+                      JSS 2A · Mrs Adebayo
+                    </small>
+                  </div>
+                  <time class="activity-time">
+                    1 hr
+                  </time>
+                </div>
+              </div>
+            </article>
+          </section>
+          <section class="finance-strip">
+            <div>
+              <h3>
+                Finance at a glance
+              </h3>
+              <p>
+                Keep track of collections, outstanding balances and expenses.
+              </p>
+            </div>
+            <div class="finance-numbers">
+              <div>
+                <strong>
+                  ₦18.6m
+                </strong>
+                <span>
+                  Collected
+                </span>
+              </div>
+              <div>
+                <strong>
+                  ₦4.2m
+                </strong>
+                <span>
+                  Outstanding
+                </span>
+              </div>
+              <div>
+                <strong>
+                  ₦2.1m
+                </strong>
+                <span>
+                  Expenses
+                </span>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div id="finance-view" hidden>
+          <div class="workspace-heading">
+            <span class="big-icon">
+              <i data-lucide="wallet">
+              </i>
+            </span>
+            <div>
+              <h2>
+                Finance management
+              </h2>
+              <p>
+                Manage school income, billing, collections and expenditure.
+              </p>
+            </div>
+          </div>
+          <section class="finance-cards">
+            <article class="finance-card">
+              <label>
+                Total collected
+              </label>
+              <strong>
+                ₦18.6m
+              </strong>
+              <small>
+                ↑ 12.2% this academic year
+              </small>
+            </article>
+            <article class="finance-card">
+              <label>
+                Outstanding fees
+              </label>
+              <strong>
+                ₦4.2m
+              </strong>
+              <small>
+                Across 186 student accounts
+              </small>
+            </article>
+            <article class="finance-card">
+              <label>
+                Expenses this term
+              </label>
+              <strong>
+                ₦2.1m
+              </strong>
+              <small>
+                Across 8 expense categories
+              </small>
+            </article>
+            <article class="finance-card">
+              <label>
+                Pending invoices
+              </label>
+              <strong>
+                42
+              </strong>
+              <small>
+                ₦1.8m awaiting payment
+              </small>
+            </article>
+          </section>
+          <section class="finance-main">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    Recent invoices
+                  </h3>
+                  <p>
+                    Latest fee invoices issued to families
+                  </p>
+                </div>
+                <button class="panel-action">
+                  All invoices ↗
+                </button>
+              </div>
+              <div class="panel-body" style="overflow:auto">
+                <table class="invoice-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        Invoice
+                      </th>
+                      <th>
+                        Student / Family
+                      </th>
+                      <th>
+                        Amount
+                      </th>
+                      <th>
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        INV-2027-041
+                      </td>
+                      <td>
+                        Chidera Okafor
+                      </td>
+                      <td>
+                        ₦185,000
+                      </td>
+                      <td>
+                        <span class="pill">
+                          Paid
+                        </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        INV-2027-040
+                      </td>
+                      <td>
+                        Daniel Bello
+                      </td>
+                      <td>
+                        ₦240,000
+                      </td>
+                      <td>
+                        <span class="pill pending">
+                          Pending
+                        </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        INV-2027-039
+                      </td>
+                      <td>
+                        Fatima Yusuf
+                      </td>
+                      <td>
+                        ₦165,000
+                      </td>
+                      <td>
+                        <span class="pill overdue">
+                          Overdue
+                        </span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        INV-2027-038
+                      </td>
+                      <td>
+                        Samuel James
+                      </td>
+                      <td>
+                        ₦210,000
+                      </td>
+                      <td>
+                        <span class="pill">
+                          Paid
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>
+                    Finance shortcuts
+                  </h3>
+                  <p>
+                    Common finance tasks
+                  </p>
+                </div>
+              </div>
+              <div class="activity">
+                <div class="activity-row">
+                  <span class="activity-icon">
+                    <i data-lucide="receipt-text">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      Fee structures
+                    </b>
+                    <small>
+                      Configure charges by class and term
+                    </small>
+                  </div>
+                  <i data-lucide="chevron-right">
+                  </i>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-icon">
+                    <i data-lucide="file-plus-2">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      Invoices & receipts
+                    </b>
+                    <small>
+                      Create, issue and review billing records
+                    </small>
+                  </div>
+                  <i data-lucide="chevron-right">
+                  </i>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-icon">
+                    <i data-lucide="arrow-left-right">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      Payment records
+                    </b>
+                    <small>
+                      Review and reconcile payments
+                    </small>
+                  </div>
+                  <i data-lucide="chevron-right">
+                  </i>
+                </div>
+                <div class="activity-row">
+                  <span class="activity-icon">
+                    <i data-lucide="chart-no-axes-combined">
+                    </i>
+                  </span>
+                  <div class="activity-copy">
+                    <b>
+                      Financial reports
+                    </b>
+                    <small>
+                      Collections, balances and expense reports
+                    </small>
+                  </div>
+                  <i data-lucide="chevron-right">
+                  </i>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+        <section class="panel workspace-placeholder" id="workspace-placeholder" hidden>
+          <div class="panel-body">
+            <h3 id="placeholder-title">
+              Workspace preview
+            </h3>
+            <p id="placeholder-copy">
+              This workspace is part of the navigation concept. Its detailed screens will be designed in a later pass.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="./app.js" defer>
+    </script>
+  </body>
+</html>
