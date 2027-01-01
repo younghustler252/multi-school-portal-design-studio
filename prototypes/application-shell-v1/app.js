@@ -215,3 +215,50 @@ document.addEventListener("keydown", (event) => {
 });
 
 setAccessProfile("schoolWideStaff");
+
+
+/* Profile controls are interactive in this prototype. */
+const profileControls = {
+  sidebarTrigger: document.getElementById("profile-trigger"),
+  topbarTrigger: document.getElementById("top-profile-trigger"),
+  backdrop: document.getElementById("profile-backdrop"),
+  close: document.getElementById("profile-close")
+};
+
+function setProfileOpen(isOpen) {
+  profileControls.backdrop.hidden = !isOpen;
+  profileControls.sidebarTrigger.setAttribute("aria-expanded", String(isOpen));
+  profileControls.topbarTrigger.setAttribute("aria-expanded", String(isOpen));
+
+  if (isOpen) {
+    profileControls.close.focus();
+  } else {
+    profileControls.sidebarTrigger.focus();
+  }
+}
+
+profileControls.sidebarTrigger.addEventListener("click", () => setProfileOpen(true));
+profileControls.topbarTrigger.addEventListener("click", () => setProfileOpen(true));
+profileControls.close.addEventListener("click", () => setProfileOpen(false));
+
+profileControls.backdrop.addEventListener("click", (event) => {
+  if (event.target === profileControls.backdrop) setProfileOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !profileControls.backdrop.hidden) {
+    setProfileOpen(false);
+  }
+});
+
+/* Theme toggle is a working local preview preference. */
+const themeButton = document.querySelector('[aria-label="Toggle theme"]');
+themeButton.addEventListener("click", () => {
+  const isDark = document.body.classList.toggle("theme-dark");
+  themeButton.setAttribute("aria-pressed", String(isDark));
+  themeButton.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  themeButton.innerHTML = isDark
+    ? '<i data-lucide="sun" aria-hidden="true"></i>'
+    : '<i data-lucide="moon" aria-hidden="true"></i>';
+  renderIcons();
+});
