@@ -1,93 +1,122 @@
-# SchoolOS application shell — prototype specification
+# SchoolOS application shell — workspace-based admin concept
 
-**Status:** Revised visual direction; prototype remains unapproved  
+**Status:** Revised concept for product-owner review; not approved  
 **Branch:** `prototype/mobile-first-shell-v1`  
-**Date:** 2027-01-01
+**Updated:** 2027-01-01
 
-## Visual reference and design intent
+## Reference study
 
-The first shell was rejected as too generic and too similar to a standard SaaS dashboard. The revised direction uses the Preskool school-management ERP dashboard as a visual reference:
-
+Reference supplied by the product owner:
 https://preskool.dreamstechnologies.com/html/index.html
 
-The goal is not to copy Preskool's proprietary template or reproduce its screens. Use its product-specific visual language as inspiration: a recognisable school workspace, grouped module navigation, school/session context, prominent quick actions, richer dashboard widgets, compact operational summaries and a more deliberate information hierarchy.
+The supplied screenshot and reference page were reviewed. The useful design characteristics are:
 
-SchoolOS must retain its own product identity, workflows, roles, scope and teal design foundation.
+- A persistent, substantial left navigation with grouped domain modules.
+- A clear school identity / campus switcher near the top of the sidebar.
+- A slim utility header with prominent search, compact icon actions and a recognisable user profile.
+- Strong page titles and contextual breadcrumbs.
+- A school-context welcome panel with a distinct icon block and direct operational actions.
+- Dashboard cards with visible borders, purposeful spacing and a more confident typographic hierarchy.
+- Distinctive highlight panels and richer dashboard widgets instead of a repeated grid of identical generic KPI tiles.
+- A coherent profile dropdown / account area rather than a text-only avatar placeholder.
 
-## Revised application shell
+The SchoolOS concept should learn from this craft and information hierarchy without copying the template, branding, exact composition or its full module catalogue.
 
-### Desktop
+## Key product decision: one application, multiple workspaces
 
-- Full-height left navigation with grouped school-management modules rather than a short generic SaaS menu.
-- School identity and campus context near the top of the sidebar.
-- Navigation groups reflect SchoolOS scope: workspace, people/admissions, academics, finance, insights and settings.
-- Top utility bar includes page context, role preview, academic-year selector, search, notifications and account identity.
-- Main dashboard begins with a contextual welcome/title row and visible primary action.
-- Quick-action strip exposes common school tasks.
-- Dashboard uses a deliberate multi-panel composition rather than a uniform row of generic KPI cards.
-- Panels include class distribution, attendance, enrolment trend, school highlights, recent records, activity, fee collection and upcoming dates.
-- Use compact labels, meaningful status treatments and a restrained mix of teal, purple, orange and blue accents while keeping teal as the primary brand colour.
+A school administrator has several substantial responsibilities. A single flat sidebar containing every function becomes difficult to scan, while separate applications for each department fragment the school context and create unnecessary navigation overhead.
 
-### Mobile
+The proposed model is **one SchoolOS application with switchable management workspaces**.
 
-- Sidebar becomes a slide-in navigation drawer opened from the compact top bar.
-- Persistent role-aware bottom navigation keeps the most-used destinations available.
-- Secondary modules remain in the drawer / More destination.
-- Dashboard panels stack vertically; KPI cards remain two-column only where labels and values remain readable.
-- Quick actions can scroll horizontally without causing page-level horizontal overflow.
-- Safe-area insets are respected.
+A workspace selector in the topbar switches the administrator's working context. The sidebar then changes to show the navigation for that domain. The user remains in the same school, tenant, account and application shell.
 
-### Tablet
+### Proposed workspaces
 
-- Sidebar remains available at a reduced width in the current prototype.
-- Dashboard grids progressively collapse from multi-column to two-column layouts.
-- Tablet navigation and density still require a dedicated review pass.
-
-## Role configurations
-
-| Persona | Navigation emphasis | Dashboard emphasis |
+| Workspace | Purpose | Example navigation |
 |---|---|---|
-| School administrator | Students, teachers, classes, attendance, exams, report cards, fees, expenses, analytics and school settings | Enrolment, attendance, class distribution, fee collection, school activity and upcoming dates |
-| Teacher | My classes, attendance, assignments, results and messages | Class activity, students, tasks, teaching groups and timetable |
-| Parent | Academics, attendance, payments and messages | Children, progress, attendance, fee balance and school updates |
+| School overview | Cross-school situational awareness and shortcuts | Dashboard, calendar, students, teachers, admissions, academics, finance, analytics |
+| Finance management | Day-to-day school finance | Finance dashboard, fee structures, invoices, receipts, fee collection, payment records, reconciliation, expenses, ledger, financial reports |
+| Academic management | Academic administration | Classes, subjects, timetable, lesson plans, assignments, attendance, examinations, report cards, academic analytics |
+| People & HR | Student and workforce records | Student directory, admissions, student records, teachers, staff, leave and attendance, roles |
+| School operations | Day-to-day administration | Calendar, attendance, announcements, documents, communication, settings |
+| Reports & analytics | Cross-domain reporting | Enrolment, finance, attendance and academic reports |
 
-The role selector is a prototype-only preview control. Navigation visibility is a usability choice, not an authorization boundary; server-side permissions remain authoritative.
+These are proposed navigation groupings, not a request to implement every listed function immediately. The final menu must be reconciled against the approved SchoolOS roadmap and implemented capabilities.
 
-## Interaction included
+### Workspace behaviour
 
-- Role selector switches administrator, teacher and parent sample dashboards.
-- Sidebar groups and destinations are generated from role configuration.
-- Mobile menu opens and closes the navigation drawer.
-- Selecting a navigation destination updates the active state and page context.
-- Responsive layouts for desktop, tablet and mobile.
-- Visible focus styles and reduced-motion handling.
+- The selector displays the current workspace clearly.
+- Selecting a workspace updates the sidebar navigation and page context without a full application switch.
+- The school/campus identity remains visible and independent of workspace selection.
+- The academic-year control remains a global context control where relevant.
+- Search, notifications, messages and account access remain in the global topbar.
+- Workspace selection is a navigation convenience, not a permission boundary. Backend authorization remains authoritative.
+- Users only see workspaces and actions permitted by their role and school configuration.
+- Deep links should resolve to the correct workspace context.
+- Preserve useful page context when switching back and forth where practical; do not unexpectedly discard unsaved work.
 
-## Product scope guardrails
+## Visual direction revision
 
-Preskool contains many modules that are not currently part of the SchoolOS approved scope. Do not copy its entire navigation catalogue. The prototype should only represent current SchoolOS domains and plausible near-term workflows already present in the product roadmap.
+The first prototypes were judged too generic, too small in typography and visually muted. The current concept changes the visual language:
 
-Do not add library, transport, hostel, cafeteria, biometric, AI, payroll or other modules merely because they appear in the reference template. Such modules require separate roadmap approval.
+- More confident blue / indigo as the primary interactive accent, with distinct cyan, violet, green and amber data accents.
+- Stronger heading and body hierarchy.
+- Larger sidebar labels, controls, card headings, metadata and KPI values.
+- Nunito Sans as the prototype font candidate, replacing the previous Plus Jakarta Sans candidate for this exploration.
+- Real line icons through Lucide rather than Unicode glyphs / emoji-like substitutes.
+- Portrait photography for administrator identity and avatars rather than initials in coloured circles.
+- Clearly outlined cards, slightly more defined elevation, larger radii on major containers and carefully structured panels.
+- A more expressive welcome panel and stronger operational action buttons.
 
-## Prototype limitations
+Colour and font changes are exploration candidates. They are not yet approved foundations. Verify all text and icon contrast in the rendered design.
 
-- All displayed school names, people, metrics and records are synthetic demonstration data.
-- Search, notifications, export, quick-add actions, panel links and help centre are visual placeholders.
-- No authentication, tenant resolution, authorization, persistence, API calls or backend integration.
-- No real student or school information is represented.
-- Charts and percentages are illustrative, not backed by real datasets.
-- The prototype is a design artifact only and must not be copied into the production application before design approval.
-- Full browser rendering and responsive QA have not yet been completed.
+## Current prototype contents
+
+File: `prototypes/application-shell-v1/index.html`
+
+- School overview workspace with enrolment, attendance, staff, finance snapshot, capacity, trend and activity panels.
+- Finance management workspace with finance KPIs, recent invoices and finance shortcuts.
+- Topbar workspace selector with School overview, Finance management, Academic management, People & HR, School operations and Reports & analytics options.
+- Sidebar changes by selected workspace.
+- Search field, global calendar/messages/notifications controls and account portrait.
+- School/campus selector visual.
+- Responsive sidebar drawer for narrower screens.
+- Responsive dashboard grids and reduced-motion support.
+
+The workspace selector and sidebar navigation are prototype interactions. Other visible controls are mostly visual examples, not fully wired product functionality.
+
+## Persona / role model
+
+This prototype now focuses on the administrator's multi-domain work. It does not remove the need for separate teacher and parent experiences. Those should be designed as role-specific product surfaces with the same shared component system, but should not be squeezed into the administrator's navigation model.
+
+## Scope guardrails
+
+- Keep the concept within SchoolOS roadmap scope.
+- Do not import Preskool-only modules such as transport, hostel, cafeteria, library, biometric access or AI features without product-roadmap approval.
+- Do not imply that illustrative finance data is real.
+- Do not treat workspace visibility as authorization.
+- Do not transfer the prototype directly into the production application before explicit design approval.
+
+## Prototype data and limitations
+
+- School, staff, student, invoice and finance records are synthetic examples.
+- The administrator portrait is a stock-photo placeholder, not a real SchoolOS user.
+- External Google Fonts, Lucide and image assets require network access.
+- The prototype has no authentication, tenant resolution, API calls, persistence, real permission checks or real finance calculations.
+- Search, quick actions, notifications, profile and many panel links are visual placeholders.
+- Browser-based visual QA at all target breakpoints remains outstanding.
 
 ## Review checklist
 
-- [ ] Review the overall visual resemblance to the requested school ERP reference without copying its proprietary template.
-- [ ] Inspect 360px and 390px mobile widths; check no page-level horizontal overflow.
-- [ ] Inspect tablet widths around 768px and 1024px.
-- [ ] Inspect desktop widths around 1280px and 1440px.
-- [ ] Review sidebar grouping, naming and information architecture against the SchoolOS roadmap.
-- [ ] Review administrator, teacher and parent navigation labels and priorities.
-- [ ] Review dashboard density, panel ordering and information hierarchy for each persona.
-- [ ] Validate colour contrast for actual text, status, focus and control combinations.
-- [ ] Review mobile drawer and bottom-navigation usability.
-- [ ] Review screen-reader names, keyboard order and focus visibility.
-- [ ] Record product-owner changes before calling any foundation approved.
+- [ ] Is workspace switching clearer than a flat all-modules sidebar?
+- [ ] Does the current workspace remain obvious at all times?
+- [ ] Are global controls clearly separated from workspace-specific navigation?
+- [ ] Does switching workspaces preserve school/campus context?
+- [ ] Are workspace contents consistent with the SchoolOS roadmap?
+- [ ] Is the typography now comfortably readable at desktop and mobile sizes?
+- [ ] Are the blue/indigo palette and data accents more distinctive without becoming noisy?
+- [ ] Do the iconography, portrait imagery, borders, radii and card treatments feel cohesive?
+- [ ] Review 360px, 390px, 768px, 1024px, 1280px and 1440px layouts.
+- [ ] Validate contrast, keyboard focus, screen-reader names and mobile drawer behaviour.
+- [ ] Review administrator overview and finance workspace before designing teacher/parent screens.
+
