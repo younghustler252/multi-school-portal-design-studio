@@ -1481,3 +1481,59 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
   font-weight: 500;
 }
 
+
+
+/* Permission-preview controls are design-review tooling, not product navigation. */
+.access-preview-control {
+  margin: 14px 14px 10px;
+  padding: 12px;
+  border: 1px solid var(--border, #dce3ed);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.access-preview-control label {
+  display: block;
+  margin-bottom: 7px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.access-preview-control select {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  background: #fff;
+  color: #243247;
+  font: inherit;
+  font-size: 13px;
+}
+
+.access-preview-control small {
+  display: block;
+  margin-top: 7px;
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.navigation-preview[hidden] {
+  display: none;
+}
+
+.navigation-preview code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+@media (max-width: 767px) {
+  .access-preview-control {
+    margin-inline: 12px;
+  }
+}
