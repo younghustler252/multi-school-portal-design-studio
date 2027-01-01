@@ -1556,10 +1556,14 @@ body, button, input, select {
 }
 
 .sidebar-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   flex: none;
   margin-top: auto;
   padding: 12px 0 2px;
   border-top: 0;
+  background: #fff;
 }
 
 .profile-mini {
@@ -1738,6 +1742,10 @@ body, button, input, select {
   background: #1b263a;
   color: #e8edf8;
   border-color: #35415a;
+}
+
+.theme-dark .sidebar-foot {
+  background: #1b263a;
 }
 
 .theme-dark .profile-mini {
