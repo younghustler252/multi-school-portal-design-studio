@@ -348,3 +348,43 @@ document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
     if (workspace !== "finance" && workspace !== "overview") showWorkspaceMessage(title, description);
   });
 });
+
+/* Local branch selector: sample school with two campus contexts. */
+const branchWrap = document.getElementById("branch-switch-wrap");
+const branchTrigger = document.getElementById("branch-switch-trigger");
+const branchMenu = document.getElementById("branch-switch-menu");
+const branchLabel = document.getElementById("active-branch-label");
+const branchOptions = [...document.querySelectorAll("[data-branch]")];
+const manageBranchesButton = document.getElementById("manage-branches");
+function toggleBranchMenu(open) {
+  if (!branchMenu || !branchTrigger) return;
+  branchMenu.hidden = !open;
+  branchMenu.classList.toggle("open", open);
+  branchTrigger.setAttribute("aria-expanded", String(open));
+}
+if (branchTrigger && branchMenu) {
+  branchTrigger.addEventListener("click", () => toggleBranchMenu(branchMenu.hidden));
+  branchOptions.forEach((option) => option.addEventListener("click", () => {
+    const isIkeja = option.dataset.branch === "ikeja";
+    branchLabel.textContent = isIkeja ? "Ikeja · Main campus" : "Lekki · East campus";
+    branchOptions.forEach((item) => {
+      const selected = item === option;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    toggleBranchMenu(false);
+  }));
+  document.addEventListener("click", (event) => {
+    if (branchWrap && !branchWrap.contains(event.target)) toggleBranchMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") toggleBranchMenu(false);
+  });
+}
+if (manageBranchesButton) {
+  manageBranchesButton.addEventListener("click", () => {
+    toggleBranchMenu(false);
+    setWorkspace("settings");
+    if (typeof showWorkspaceMessage === "function") showWorkspaceMessage("Branch management", "Manage the school’s branch directory, status, plan limits and staff/student branch assignments. This is a design preview, not a live backend action.");
+  });
+}
