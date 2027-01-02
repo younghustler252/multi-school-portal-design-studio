@@ -20,6 +20,9 @@ const elements = {
   previewPath: document.getElementById("navigation-preview-path")
 };
 
+const workspaceContent = document.getElementById("workspace-content");
+const headingTools = document.querySelector(".heading-tools");
+
 let currentProfile = "schoolWideStaff";
 let activePath = "/home";
 
@@ -112,7 +115,6 @@ function setAccessProfile(key) {
 
   currentProfile = key;
   headingTools.hidden = false;
-  workspaceContent?.setAttribute("hidden", "");
   const profile = navigationProfiles[key];
 
   activePath = profile.items[0].path;
@@ -150,9 +152,6 @@ setAccessProfile("schoolWideStaff");
 
 
 /* Main content target for workspace and settings previews. */
-const workspaceContent = document.getElementById("workspace-content");
-const headingTools = document.querySelector(".heading-tools");
-elements.headingTools = headingTools;
 initAccountMenu({
   setWorkspace,
   showWorkspaceMessage
