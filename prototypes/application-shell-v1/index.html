@@ -116,6 +116,19 @@
           </label>
         </div>
         <div class="top-right">
+<div class="workspace-launcher" id="workspace-launcher">
+<button class="icon-button workspace-launcher-trigger" id="workspace-launcher-trigger" type="button" aria-label="Switch workspace" aria-haspopup="true" aria-expanded="false"><i data-lucide="layout-grid"></i></button>
+<section class="workspace-launcher-menu" id="workspace-launcher-menu" hidden aria-label="School workspaces">
+<div class="workspace-launcher-heading"><strong>Workspaces</strong><span>Switch your working area</span></div>
+<div class="workspace-launcher-grid">
+<button type="button" data-workspace="overview"><i data-lucide="layout-dashboard"></i><span><b>Overview</b><small>School-wide dashboard</small></span></button>
+<button type="button" data-workspace="academics"><i data-lucide="book-open"></i><span><b>Academics</b><small>Classes, attendance and results</small></span></button>
+<button type="button" data-workspace="people"><i data-lucide="users"></i><span><b>People &amp; HR</b><small>Staff and employee operations</small></span></button>
+<button type="button" data-workspace="finance"><i data-lucide="wallet"></i><span><b>Finance</b><small>Fees, payments and accounts</small></span></button>
+<button type="button" data-workspace="operations"><i data-lucide="calendar-days"></i><span><b>School operations</b><small>Calendar, events and notices</small></span></button>
+<button type="button" data-workspace="insights"><i data-lucide="chart-no-axes-combined"></i><span><b>Insights</b><small>School performance</small></span></button>
+<button type="button" data-workspace="administration"><i data-lucide="settings"></i><span><b>Administration</b><small>Branches and access settings</small></span></button>
+</div><p class="workspace-launcher-note">Available destinations depend on your school permissions.</p></section></div>
           <div class="top-actions">
             <button class="icon-button" aria-label="Toggle theme">
               <i data-lucide="moon">
@@ -602,42 +615,7 @@
               </div>
             </article>
           </section>
-          <section class="finance-strip">
-            <div>
-              <h3>
-                Finance at a glance
-              </h3>
-              <p>
-                Keep track of collections, outstanding balances and expenses.
-              </p>
-            </div>
-            <div class="finance-numbers">
-              <div>
-                <strong>
-                  ₦18.6m
-                </strong>
-                <span>
-                  Collected
-                </span>
-              </div>
-              <div>
-                <strong>
-                  ₦4.2m
-                </strong>
-                <span>
-                  Outstanding
-                </span>
-              </div>
-              <div>
-                <strong>
-                  ₦2.1m
-                </strong>
-                <span>
-                  Expenses
-                </span>
-              </div>
-            </div>
-          </section>
+          
         </div>
         <div id="finance-view" class="finance-workspace" hidden>
           <section class="finance-kpi-grid" aria-label="Finance summary">
