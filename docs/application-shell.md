@@ -33,7 +33,7 @@ The directory starts with two sample branches: Ikeja Main and Lekki East. Editin
 
 ## Frontend architecture
 
-The prototype uses plain HTML, CSS and native JavaScript ES modules without introducing a framework or build tool.
+The prototype uses plain HTML, CSS and native JavaScript ES modules without introducing a framework or build tool. Serve it over HTTP (for example, `python3 -m http.server 8000` from the repository root) because browsers block local ES-module imports from a `file://` URL.
 
 ### CSS
 
