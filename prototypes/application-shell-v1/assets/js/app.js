@@ -120,6 +120,7 @@ function setAccessProfile(key) {
   if (!Object.prototype.hasOwnProperty.call(navigationProfiles, key)) return;
 
   currentProfile = key;
+  currentWorkspace = "overview";
   headingTools.hidden = false;
   workspaceContent.hidden = true;
   const profile = navigationProfiles[key];
