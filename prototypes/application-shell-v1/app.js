@@ -253,26 +253,9 @@ document.addEventListener("click", (event) => {
   if (!accountWrap.contains(event.target) && !accountTriggers.some((trigger) => trigger.contains(event.target))) toggleAccountMenu(false);
 });
 
-/* Workspace switcher: independent from the account dropdown and permission preview. */
-const workspaceMenu = document.getElementById("workspace-menu");
-const workspaceTrigger = document.getElementById("workspace-trigger");
+/* Main content target for workspace and settings previews. */
 const workspaceContent = document.getElementById("workspace-content");
-if (!workspaceMenu || !workspaceTrigger || !workspaceContent) throw new Error("Workspace controls are missing from the prototype markup.");
-function toggleWorkspaceMenu(force) {
-  const open = typeof force === "boolean" ? force : workspaceMenu.hidden;
-  workspaceMenu.hidden = !open;
-  workspaceMenu.classList.toggle("open", open);
-  workspaceTrigger.classList.toggle("active", open);
-  workspaceTrigger.setAttribute("aria-expanded", String(open));
-}
-workspaceTrigger.addEventListener("click", (event) => {
-  event.stopPropagation();
-  toggleAccountMenu(false);
-  toggleWorkspaceMenu();
-});
-document.addEventListener("click", (event) => {
-  if (!document.getElementById("workspace-dropdown-wrap").contains(event.target)) toggleWorkspaceMenu(false);
-});
+
 function showBranchManagement() {
  elements.overviewView.hidden=true; elements.financeView.hidden=true; elements.previewView.hidden=true; workspaceContent.hidden=false;
  workspaceContent.innerHTML=`
@@ -300,7 +283,6 @@ function showWorkspaceMessage(title, description) {
   renderIcons();
 }
 function setWorkspace(key) {
-  toggleWorkspaceMenu(false);
   workspaceContent.hidden = true;
   elements.overviewView.hidden = key !== "overview";
   elements.financeView.hidden = key !== "finance";
@@ -318,17 +300,16 @@ function setWorkspace(key) {
   elements.pageTitle.textContent = title;
   elements.pageEyebrow.textContent = "SCHOOL WORKSPACE";
   elements.pageSubtitle.textContent = description;
-  if (key === "settings") showBranchManagement();\n  else if (key !== "overview" && key !== "finance") showWorkspaceMessage(title, description);
+  if (key === "settings") showBranchManagement();
+  else if (key !== "overview" && key !== "finance") showWorkspaceMessage(title, description);
   document.querySelectorAll("[data-workspace]").forEach((button) => button.classList.toggle("selected", button.dataset.workspace === key));
 }
 document.querySelectorAll("[data-workspace]").forEach((button) => button.addEventListener("click", () => setWorkspace(button.dataset.workspace)));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     toggleAccountMenu(false);
-    toggleWorkspaceMenu(false);
   }
 });
-window.addEventListener("resize", () => toggleWorkspaceMenu(false));
 
 /* Theme toggle is a working local preview preference. */
 const themeButton = document.querySelector('[aria-label="Toggle theme"]');
@@ -366,7 +347,8 @@ document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
 
 document.addEventListener("click",(event)=>{const button=event.target.closest("[data-branch-action]");if(!button)return;const action=button.dataset.branchAction;const editor=document.getElementById("branch-editor");if(action==="add"||action==="edit"){editor.hidden=false;document.getElementById("branch-editor-title").textContent=action==="add"?"Add a branch":"Edit branch details";const form=document.getElementById("branch-editor-form");form.reset();if(action==="edit"){const card=button.closest(".branch-management-card");form.elements.name.value=card.querySelector("h4").textContent;form.elements.address.value=card.querySelector(".branch-management-main > p").textContent;}return;}if(action==="close")editor.hidden=true;});
 document.addEventListener("submit",(event)=>{if(event.target.id!=="branch-editor-form")return;event.preventDefault();document.getElementById("branch-feedback").textContent="Branch details captured in this local preview only. No SchoolOS records were changed.";document.getElementById("branch-editor").hidden=true;});
-\n/* Local branch selector: sample school with two campus contexts. */
+
+/* Local branch selector: sample school with two campus contexts. */
 const branchWrap = document.getElementById("branch-switch-wrap");
 const branchTrigger = document.getElementById("branch-switch-trigger");
 const branchMenu = document.getElementById("branch-switch-menu");
