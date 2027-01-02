@@ -63,3 +63,14 @@ Keep page state and event handlers inside their owning page module. Shared shell
 ## QA status and next checkpoint
 
 Source-level corrections are included for the duplicate heading and branch form behaviour. A rendered browser QA pass has **not** yet been completed because the connected browser could not provide the local prototype page. Before expanding the design, inspect the rendered desktop, tablet and mobile layouts; test keyboard focus, Escape/outside-click behaviour, branch add/edit, mobile navigation, theme toggle and dashboard preservation. Check at 360px, 390px, 768px, 1024px, 1280px and 1440px. Verify WCAG 2.2 AA contrast and touch-target sizing before design approval.
+
+
+## Workspace launcher and contextual navigation
+
+The four-square control in the shared topbar is the **workspace launcher**. It switches the active operating area; it is not a duplicate page menu. The sidebar then shows only navigation entries relevant to the selected workspace and current prototype access profile. The school/branch selector remains a separate control for changing campus context.
+
+The design prototype exposes Overview, Academics, People & HR, Finance, School operations, Insights and Administration. These are conceptual groupings over one school tenant and shared application shell, not separate applications, databases or authentication realms. People & HR currently uses the existing Staff web route as its grounded destination; payroll and broader HR screens remain placeholders pending frontend route verification. School calendar and events appear in the backend feature inventory, but a dedicated calendar web route has not been verified.
+
+The launcher is a design proposal and does not alter backend permissions. Actual menu visibility and API authorization remain permission-driven. Platform administration remains a separate realm and is not included in the school workspace launcher.
+
+The School dashboard's duplicate Finance at a glance strip has been removed. Financial snapshot remains the single dashboard finance summary and links to Finance overview.
