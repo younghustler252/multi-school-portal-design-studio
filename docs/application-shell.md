@@ -125,3 +125,9 @@ Before expanding the dashboard, review:
 - Manage branches routes to the School Settings branch-management preview. This is prototype interaction only; it does not change backend data or prove branch-specific data filtering.
 - The branch directory, lifecycle, plan limits and visibility scopes are grounded in the source feature inventory. Sample branch names and addresses are illustrative.
 \n\n## Branch management screen\n\n- School Settings opens a dedicated management view for the two illustrative campuses: Ikeja Main and Lekki East.\n- The view includes branch summary, branch cards, sample staff/student counts, addresses, opening dates, edit and add-branch form interactions, and branch access notes.\n- Add/edit interactions are local prototype-only and do not persist records or mutate SchoolOS backend data.\n- The four-square workspace launcher is removed from the School Admin header because it duplicated sidebar navigation. The sidebar remains primary navigation; the branch selector changes campus context.\n- Permission-scope preview is labelled and visually separated as prototype-only.\n
+
+## Prototype access-preview placement correction
+
+- The “Prototype only · Preview as” control belongs in the sidebar, directly below the school branch selector and above the role-specific navigation.
+- It must not appear in the main content area or between the page header and dashboard.
+- Keep the control visibly labelled as a prototype/testing aid; it does not represent a production SchoolOS setting and does not grant permissions.
