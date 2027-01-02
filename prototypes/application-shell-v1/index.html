@@ -52,16 +52,6 @@
           <div class="branch-menu-footer"><button type="button" id="manage-branches"><i data-lucide="settings-2"></i> Manage branches</button></div>
         </section>
       </div>
-      <div class="access-preview-control">
-        <label for="access-preview">PREVIEW ACCESS MODEL</label>
-        <select id="access-preview" aria-label="Preview permission profile">
-          <option value="schoolWideStaff">School-wide staff</option>
-          <option value="assignedStaff">Assigned staff</option>
-          <option value="guardian">Guardian</option>
-          <option value="student">Student</option>
-        </select>
-        <small id="access-preview-note">Illustrates broad staff permissions (ALL scope).</small>
-      </div>
       <nav id="side-nav">
       </nav>
       <div class="sidebar-foot">
@@ -101,6 +91,17 @@
         </section>
       </div>
     <main class="main">
+      <div class="access-preview-control prototype-access-toolbar">
+        <label for="access-preview">PROTOTYPE ONLY · PREVIEW AS</label>
+        <select id="access-preview" aria-label="Preview permission profile">
+          <option value="schoolWideStaff">School-wide staff</option>
+          <option value="assignedStaff">Assigned staff</option>
+          <option value="guardian">Guardian</option>
+          <option value="student">Student</option>
+        </select>
+        <small id="access-preview-note">Test how navigation changes for different access scopes.</small>
+      </div>
+
       <header class="topbar">
         <div class="top-left">
           <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">
@@ -126,21 +127,7 @@
               </span>
             </button>
           </div>
-          <div class="workspace-dropdown-wrap" id="workspace-dropdown-wrap">
-            <button class="icon-button workspace-trigger" id="workspace-trigger" type="button" aria-label="Open workspaces" aria-haspopup="true" aria-expanded="false"><i data-lucide="layout-grid"></i></button>
-            <section class="workspace-menu" id="workspace-menu" hidden aria-label="Workspaces">
-              <div class="workspace-menu-title"><strong>Switch workspace</strong><span>Choose an area to work in</span></div>
-              <div class="workspace-menu-grid">
-                <button type="button" data-workspace="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
-                <button type="button" data-workspace="finance"><i data-lucide="wallet"></i><span>Finance</span></button>
-                <button type="button" data-workspace="people"><i data-lucide="users"></i><span>People</span></button>
-                <button type="button" data-workspace="academics"><i data-lucide="book-open-check"></i><span>Academics</span></button>
-                <button type="button" data-workspace="settings"><i data-lucide="settings"></i><span>School settings</span></button>
-                <button type="button" data-workspace="automations"><i data-lucide="workflow"></i><span>Automations</span></button>
-                <button type="button" data-workspace="insights"><i data-lucide="chart-no-axes-combined"></i><span>Insights</span></button>
-              </div>
-            </section>
-          </div>
+v>
           <button class="top-avatar-button" id="top-profile-trigger" type="button" aria-label="Open Amara Okafor profile" aria-haspopup="dialog" aria-expanded="false">
             <img class="top-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces" alt="">
           </button>
