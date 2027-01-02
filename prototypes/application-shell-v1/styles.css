@@ -1939,3 +1939,59 @@ body, button, input, select {
 .workspace-menu { top:calc(100% + 12px); right:-54px; }
 .workspace-trigger { position:relative; z-index:2; cursor:pointer; pointer-events:auto; }
 @media(max-width:800px) { .restored-attention-grid { grid-template-columns:1fr; } }
+
+/* Align the two operational cards as a single balanced dashboard row. */
+.admin-main-grid {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: stretch;
+}
+.admin-main-grid > .panel {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100%;
+  align-self: stretch;
+}
+.finance-summary-panel {
+  display: flex;
+  flex-direction: column;
+}
+.finance-summary-panel .finance-link-button {
+  margin-top: auto;
+}
+.attention-panel .attention-item {
+  min-height: 61px;
+  box-sizing: border-box;
+}
+.attention-panel .attention-foot {
+  margin-top: auto;
+}
+.workspace-dropdown-wrap {
+  position: relative;
+  z-index: 100;
+}
+.workspace-trigger {
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.workspace-menu {
+  display: none;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 200;
+}
+.workspace-menu.open {
+  display: block;
+}
+.workspace-menu[hidden] {
+  display: none !important;
+}
+.workspace-trigger.active {
+  color: #0f766e;
+  border-color: #99d9cf;
+  background: #effbf8;
+}
+@media(max-width:800px) {
+  .admin-main-grid { grid-template-columns: minmax(0,1fr); }
+  .admin-main-grid > .panel { height: auto; }
+}
