@@ -197,17 +197,17 @@
               </div>
             </div>
             <div class="welcome-actions">
-              <button class="button primary">
+              <button class="button primary" type="button" data-dashboard-action="student">
                 <i data-lucide="user-round-plus">
                 </i>
                 New admission
               </button>
-              <button class="button">
+              <button class="button" type="button" data-dashboard-action="finance">
                 <i data-lucide="wallet">
                 </i>
                 Collect fees
               </button>
-              <button class="button">
+              <button class="button" type="button" data-dashboard-action="insights">
                 <i data-lucide="file-chart-column">
                 </i>
                 View reports
@@ -307,7 +307,7 @@
                     How enrolment is distributed across school levels
                   </p>
                 </div>
-                <button class="panel-action">
+                <button class="panel-action" type="button" data-dashboard-action="students">
                   View students ↗
                 </button>
               </div>
@@ -378,7 +378,7 @@
                     Student attendance across all classes
                   </p>
                 </div>
-                <button class="panel-action">
+                <button class="panel-action" type="button" data-dashboard-action="attendance">
                   Details ↗
                 </button>
               </div>
@@ -548,7 +548,7 @@
                     Updates that may need your attention
                   </p>
                 </div>
-                <button class="panel-action">
+                <button class="panel-action" type="button" data-dashboard-action="activity">
                   Activity log ↗
                 </button>
               </div>
@@ -887,6 +887,7 @@
             </article>
           </section>
         </div>
+        <div id="workspace-content" hidden></div>
         <section class="panel navigation-preview" id="navigation-preview" hidden>
           <div class="panel-head">
             <div>
