@@ -1395,3 +1395,51 @@
 
 
 }
+
+
+/* Keep the prototype access switch in the sidebar, separate from product navigation. */
+.sidebar .prototype-access-toolbar {
+  flex:none;
+  margin: 0 0 14px;
+  padding: 10px;
+  border: 1px dashed #cbd8d1;
+  border-radius: 10px;
+  background: #f8fbf9;
+}
+.sidebar .prototype-access-toolbar label {
+  display:block;
+  font-size:9px;
+  letter-spacing:.06em;
+  color:#71817b;
+}
+.sidebar .prototype-access-toolbar select {
+  width:100%;
+  min-width:0;
+  margin-top:6px;
+  padding:8px 9px;
+  border:1px solid #dce7e1;
+  border-radius:8px;
+  background:#fff;
+  color:#34443f;
+  font-size:11px;
+}
+.sidebar .prototype-access-toolbar small {
+  display:block;
+  margin-top:6px;
+  color:#788780;
+  font-size:10px;
+  line-height:1.4;
+}
+
+/* Branch management layout: one page title lives in the shared application header. */
+.branch-list-heading { align-items:center; }
+.branch-list-heading h2 { margin:0 0 4px; font-size:14px; color:var(--ink); }
+.branch-list-actions { display:flex; align-items:center; gap:10px; }
+.branch-list-actions .button { white-space:nowrap; }
+.branch-management-card h3 { margin:0; font-size:13px; color:var(--ink); }
+.branch-editor-head h2 { margin:0 0 4px; font-size:16px; color:var(--ink); }
+.heading-tools[hidden] { display:none !important; }
+@media(max-width:620px) {
+  .branch-list-heading { align-items:flex-start; flex-direction:column; }
+  .branch-list-actions { width:100%; justify-content:space-between; }
+}
