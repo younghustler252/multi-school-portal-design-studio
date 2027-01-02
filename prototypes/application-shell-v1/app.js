@@ -273,6 +273,21 @@ workspaceTrigger.addEventListener("click", (event) => {
 document.addEventListener("click", (event) => {
   if (!document.getElementById("workspace-dropdown-wrap").contains(event.target)) toggleWorkspaceMenu(false);
 });
+function showBranchManagement() {
+ elements.overviewView.hidden=true; elements.financeView.hidden=true; elements.previewView.hidden=true; workspaceContent.hidden=false;
+ workspaceContent.innerHTML=`
+ <section class="branch-management">
+  <div class="branch-page-heading"><div><p class="eyebrow">SCHOOL SETTINGS / LOCATIONS</p><h2>Branch management</h2><p>Manage your school locations, branch details and operational status.</p></div><button class="button primary" type="button" data-branch-action="add"><i data-lucide="plus"></i> Add branch</button></div>
+  <div class="branch-summary-grid"><article class="branch-summary-card"><span>Total branches</span><strong>2</strong><small>Registered school locations</small></article><article class="branch-summary-card"><span>Active branches</span><strong>2</strong><small>Currently available locations</small></article><article class="branch-summary-card"><span>School-wide records</span><strong>Shared</strong><small>Access depends on user permissions</small></article></div>
+  <div class="branch-list-panel"><div class="branch-list-heading"><div><h3>School branches</h3><p>Each branch can have its own staff, students and operational records.</p></div><span class="branch-count-pill">2 locations</span></div>
+   <article class="branch-management-card"><div class="branch-management-icon"><i data-lucide="building-2"></i></div><div class="branch-management-main"><div class="branch-name-row"><h4>Ikeja · Main campus</h4><span class="status-pill active">Active</span></div><p>Allen Avenue, Ikeja, Lagos</p><div class="branch-meta"><span>42 staff</span><span>680 students</span><span>Opened September 2018</span></div></div><button type="button" data-branch-action="edit" data-branch-id="ikeja">Edit details</button></article>
+   <article class="branch-management-card"><div class="branch-management-icon"><i data-lucide="school"></i></div><div class="branch-management-main"><div class="branch-name-row"><h4>Lekki · East campus</h4><span class="status-pill active">Active</span></div><p>Admiralty Way, Lekki, Lagos</p><div class="branch-meta"><span>28 staff</span><span>415 students</span><span>Opened September 2022</span></div></div><button type="button" data-branch-action="edit" data-branch-id="lekki">Edit details</button></article>
+  </div>
+  <div class="branch-management-bottom"><article class="branch-info-panel"><i data-lucide="shield-check"></i><div><h3>Branch access and data</h3><p>Branch visibility should follow each user's assigned branch access and permissions. Changing campus context here is a UI preview only.</p></div></article><article class="branch-info-panel"><i data-lucide="info"></i><div><h3>Illustrative information</h3><p>Addresses, opening dates and staff/student counts are sample data, not live SchoolOS records.</p></div></article></div>
+  <div class="branch-editor" id="branch-editor" hidden><div class="branch-editor-head"><div><h3 id="branch-editor-title">Add a branch</h3><p>Enter the branch details for this school.</p></div><button type="button" data-branch-action="close" aria-label="Close editor">×</button></div><form id="branch-editor-form"><label>Branch name<input name="name" required placeholder="e.g. Yaba · North campus"></label><label>Address<input name="address" required placeholder="Street, area, city"></label><div class="branch-editor-actions"><button type="button" data-branch-action="close">Cancel</button><button type="submit" class="button primary">Save branch preview</button></div></form><small>Prototype only: changes are not saved to SchoolOS.</small></div><div class="branch-feedback" id="branch-feedback" role="status"></div>
+ </section>`;
+ elements.pageTitle.textContent="Branch management"; elements.pageEyebrow.textContent="SCHOOL SETTINGS"; elements.pageSubtitle.textContent="Manage the locations that make up Greenfield Academy."; renderIcons();
+}
 function showWorkspaceMessage(title, description) {
   elements.overviewView.hidden = true;
   elements.financeView.hidden = true;
@@ -303,7 +318,7 @@ function setWorkspace(key) {
   elements.pageTitle.textContent = title;
   elements.pageEyebrow.textContent = "SCHOOL WORKSPACE";
   elements.pageSubtitle.textContent = description;
-  if (key !== "overview" && key !== "finance") showWorkspaceMessage(title, description);
+  if (key === "settings") showBranchManagement();\n  else if (key !== "overview" && key !== "finance") showWorkspaceMessage(title, description);
   document.querySelectorAll("[data-workspace]").forEach((button) => button.classList.toggle("selected", button.dataset.workspace === key));
 }
 document.querySelectorAll("[data-workspace]").forEach((button) => button.addEventListener("click", () => setWorkspace(button.dataset.workspace)));
@@ -349,7 +364,9 @@ document.querySelectorAll("[data-dashboard-action]").forEach((button) => {
   });
 });
 
-/* Local branch selector: sample school with two campus contexts. */
+document.addEventListener("click",(event)=>{const button=event.target.closest("[data-branch-action]");if(!button)return;const action=button.dataset.branchAction;const editor=document.getElementById("branch-editor");if(action==="add"||action==="edit"){editor.hidden=false;document.getElementById("branch-editor-title").textContent=action==="add"?"Add a branch":"Edit branch details";const form=document.getElementById("branch-editor-form");form.reset();if(action==="edit"){const card=button.closest(".branch-management-card");form.elements.name.value=card.querySelector("h4").textContent;form.elements.address.value=card.querySelector(".branch-management-main > p").textContent;}return;}if(action==="close")editor.hidden=true;});
+document.addEventListener("submit",(event)=>{if(event.target.id!=="branch-editor-form")return;event.preventDefault();document.getElementById("branch-feedback").textContent="Branch details captured in this local preview only. No SchoolOS records were changed.";document.getElementById("branch-editor").hidden=true;});
+\n/* Local branch selector: sample school with two campus contexts. */
 const branchWrap = document.getElementById("branch-switch-wrap");
 const branchTrigger = document.getElementById("branch-switch-trigger");
 const branchMenu = document.getElementById("branch-switch-menu");
@@ -385,6 +402,5 @@ if (manageBranchesButton) {
   manageBranchesButton.addEventListener("click", () => {
     toggleBranchMenu(false);
     setWorkspace("settings");
-    if (typeof showWorkspaceMessage === "function") showWorkspaceMessage("Branch management", "Manage the school’s branch directory, status, plan limits and staff/student branch assignments. This is a design preview, not a live backend action.");
   });
 }
