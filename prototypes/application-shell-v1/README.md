@@ -4,7 +4,7 @@ A static, mobile-first UI/UX prototype for reviewing the SchoolOS application sh
 
 ## Run locally
 
-Open `index.html` in a modern browser. The prototype uses native ES modules and does not require a build step or package installation. An internet connection is used for the optional Inter font and Lucide icon library.
+Serve the prototype over HTTP because browsers restrict JavaScript ES modules opened directly through `file://`. From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/prototypes/application-shell-v1/`. No build step or package installation is required. An internet connection is used for the optional Inter font and Lucide icon library.
 
 ## Project structure
 
