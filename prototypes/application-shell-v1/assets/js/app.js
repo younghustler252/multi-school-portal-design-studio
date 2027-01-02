@@ -189,6 +189,7 @@ function showWorkspaceMessage(title, description) {
   renderIcons();
 }
 function setWorkspace(key) {
+  if (key === "settings") key = "administration";
   const config={overview:["School overview","A clear picture of what is happening across your school today.","/home"],academics:["Academics","Coordinate classes, subjects, attendance, grades and report cards.","/school/classes"],people:["People & HR","Manage staff records, employee access and people operations.","/school/staff"],finance:["Finance overview","Manage school income, billing, collections and expenditure.","/finance/dashboard"],operations:["School operations","Coordinate school calendar, events, announcements and operational notices.",null],insights:["Insights","Understand attendance, academic outcomes and school-wide performance.","/insights/overview"],administration:["Administration","Configure school identity, branches, roles and operational preferences.","/school/settings"]};
   if(!config[key])return;currentWorkspace=key;const[title,description,firstPath]=config[key];activePath=firstPath||"";
   headingTools.hidden=key==="operations";workspaceContent.hidden=true;elements.overviewView.hidden=key!=="overview";elements.financeView.hidden=key!=="finance";elements.previewView.hidden=true;
