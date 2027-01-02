@@ -1931,3 +1931,11 @@ body, button, input, select {
 @media(max-width:1100px) { .admin-kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .quick-action-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:800px) { .admin-main-grid,.admin-secondary-grid { grid-template-columns:1fr; } .admin-welcome { align-items:flex-start; flex-direction:column; } }
 @media(max-width:520px) { .admin-welcome h2 { font-size:23px; } .admin-kpi-grid { gap:9px; } .admin-kpi-card { padding:13px; } .admin-kpi-card > strong { font-size:21px; } .admin-kpi-foot { flex-wrap:wrap; } .quick-action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .attention-copy strong { font-size:10px; } .finance-total-row strong { font-size:21px; } }
+
+/* Restored dashboard layout with new operational panels integrated. */
+.restored-attention-grid { margin:18px 0; }
+.restored-attention-grid .panel { min-width:0; }
+.workspace-dropdown-wrap { display:flex; align-items:center; position:relative; }
+.workspace-menu { top:calc(100% + 12px); right:-54px; }
+.workspace-trigger { position:relative; z-index:2; cursor:pointer; pointer-events:auto; }
+@media(max-width:800px) { .restored-attention-grid { grid-template-columns:1fr; } }
