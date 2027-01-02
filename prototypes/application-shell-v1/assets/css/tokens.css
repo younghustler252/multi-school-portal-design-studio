@@ -1,0 +1,24 @@
+:root {
+  --blue:#405eea;
+  --blue-dark:#304bd0;
+  --blue-pale:#eef1ff;
+  --navy:#172344;
+  --ink:#202d4a;
+  --muted:#71809e;
+  --line:#e1e7f2;
+  --canvas:#f5f7fb;
+  --white:#fff;
+  --green:#16a56a;
+  --green-bg:#e8f8f0;
+  --amber:#e99a25;
+  --amber-bg:#fff5df;
+  --red:#dc5c67;
+  --red-bg:#fff0f1;
+  --purple:#8666dc;
+  --purple-bg:#f1edff;
+  --cyan:#21a8c5;
+  --cyan-bg:#e7f8fc;
+  --sidebar:276px;
+  --shadow:0 5px 20px rgba(37,58,110,.055);
+  font-family:"Nunito Sans",system-ui,sans-serif
+}
