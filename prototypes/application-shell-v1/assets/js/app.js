@@ -209,6 +209,23 @@ document.querySelectorAll("[data-workspace]").forEach((button) => button.addEven
 /* Theme preference is isolated in its own component module. */
 initThemeToggle(renderIcons);
 
+/* Finance overview actions open their dedicated design placeholders. */
+const financeActions = {
+  outstanding: ["Outstanding fees", "Review unpaid student balances and follow-up status."],
+  invoices: ["Invoices & receipts", "Create, issue, track and review family billing records."],
+  "fee-structures": ["Fee structures", "Configure charges by class, academic year and term."],
+  payments: ["Payment records", "Review payment entries, allocations, receipts and reversals."],
+  expenses: ["Expenses", "Record, review and categorise school expenditure."],
+  reconciliation: ["Payment reconciliation", "Match payment provider or bank records against SchoolOS payment entries."],
+  reports: ["Financial reports", "Review collections, outstanding balances and expenditure reports."]
+};
+document.querySelectorAll("[data-finance-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const [title, description] = financeActions[button.dataset.financeAction];
+    showWorkspaceMessage(title, description);
+  });
+});
+
 /* Dashboard shortcuts route to the relevant workspace or contextual preview. */
 const dashboardActions = {
   student: ["people", "Students", "Student records, admissions and enrolment."],
