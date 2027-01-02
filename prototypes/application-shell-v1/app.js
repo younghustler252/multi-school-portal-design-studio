@@ -257,6 +257,7 @@ document.addEventListener("click", (event) => {
 const workspaceMenu = document.getElementById("workspace-menu");
 const workspaceTrigger = document.getElementById("workspace-trigger");
 const workspaceContent = document.getElementById("workspace-content");
+if (!workspaceMenu || !workspaceTrigger || !workspaceContent) throw new Error("Workspace controls are missing from the prototype markup.");
 function toggleWorkspaceMenu(force) {
   const open = typeof force === "boolean" ? force : workspaceMenu.hidden;
   workspaceMenu.hidden = !open;
