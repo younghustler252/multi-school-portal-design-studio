@@ -639,247 +639,99 @@
             </div>
           </section>
         </div>
-        <div id="finance-view" hidden>
-          <div class="workspace-heading">
-            <span class="big-icon">
-              <i data-lucide="wallet">
-              </i>
-            </span>
+        <div id="finance-view" class="finance-workspace" hidden>
+          <div class="finance-workspace-heading">
             <div>
-              <h2>
-                Finance management
-              </h2>
-              <p>
-                Manage school income, billing, collections and expenditure.
-              </p>
+              <span class="eyebrow">SCHOOL FINANCE</span>
+              <h2>Finance overview</h2>
+              <p>Monitor collections, outstanding balances and school expenditure.</p>
             </div>
+            <span class="finance-period-label"><i data-lucide="calendar-days"></i> Current academic year</span>
           </div>
-          <section class="finance-cards">
-            <article class="finance-card">
-              <label>
-                Total collected
-              </label>
-              <strong>
-                ₦18.6m
-              </strong>
-              <small>
-                ↑ 12.2% this academic year
-              </small>
+
+          <section class="finance-kpi-grid" aria-label="Finance summary">
+            <article class="finance-kpi-card">
+              <span class="finance-kpi-label">Total collected</span>
+              <strong>₦18.6m</strong>
+              <small class="finance-kpi-positive"><i data-lucide="trending-up"></i> 12.2% this academic year</small>
             </article>
-            <article class="finance-card">
-              <label>
-                Outstanding fees
-              </label>
-              <strong>
-                ₦4.2m
-              </strong>
-              <small>
-                Across 186 student accounts
-              </small>
+            <article class="finance-kpi-card">
+              <span class="finance-kpi-label">Outstanding fees</span>
+              <strong>₦4.2m</strong>
+              <small>Across 186 student accounts</small>
             </article>
-            <article class="finance-card">
-              <label>
-                Expenses this term
-              </label>
-              <strong>
-                ₦2.1m
-              </strong>
-              <small>
-                Across 8 expense categories
-              </small>
+            <article class="finance-kpi-card">
+              <span class="finance-kpi-label">Expenses this term</span>
+              <strong>₦2.1m</strong>
+              <small>Across 8 expense categories</small>
             </article>
-            <article class="finance-card">
-              <label>
-                Pending invoices
-              </label>
-              <strong>
-                42
-              </strong>
-              <small>
-                ₦1.8m awaiting payment
-              </small>
+            <article class="finance-kpi-card">
+              <span class="finance-kpi-label">Pending invoices</span>
+              <strong>42</strong>
+              <small>₦1.8m awaiting payment</small>
             </article>
           </section>
-          <section class="finance-main">
-            <article class="panel">
-              <div class="panel-head">
-                <div>
-                  <h3>
-                    Recent invoices
-                  </h3>
-                  <p>
-                    Latest fee invoices issued to families
-                  </p>
-                </div>
-                <button class="panel-action">
-                  All invoices ↗
-                </button>
+
+          <section class="finance-overview-grid">
+            <article class="finance-overview-panel finance-collection-panel">
+              <div class="finance-panel-heading">
+                <div><h3>Collection performance</h3><p>Collected against billed fees this academic year</p></div>
+                <span class="finance-period-chip">Year to date</span>
               </div>
-              <div class="panel-body" style="overflow:auto">
-                <table class="invoice-table">
-                  <thead>
-                    <tr>
-                      <th>
-                        Invoice
-                      </th>
-                      <th>
-                        Student / Family
-                      </th>
-                      <th>
-                        Amount
-                      </th>
-                      <th>
-                        Status
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        INV-2027-041
-                      </td>
-                      <td>
-                        Chidera Okafor
-                      </td>
-                      <td>
-                        ₦185,000
-                      </td>
-                      <td>
-                        <span class="pill">
-                          Paid
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        INV-2027-040
-                      </td>
-                      <td>
-                        Daniel Bello
-                      </td>
-                      <td>
-                        ₦240,000
-                      </td>
-                      <td>
-                        <span class="pill pending">
-                          Pending
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        INV-2027-039
-                      </td>
-                      <td>
-                        Fatima Yusuf
-                      </td>
-                      <td>
-                        ₦165,000
-                      </td>
-                      <td>
-                        <span class="pill overdue">
-                          Overdue
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        INV-2027-038
-                      </td>
-                      <td>
-                        Samuel James
-                      </td>
-                      <td>
-                        ₦210,000
-                      </td>
-                      <td>
-                        <span class="pill">
-                          Paid
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="finance-collection-total"><strong>₦18.6m</strong><span>of ₦22.8m billed</span></div>
+              <div class="finance-progress-track" role="progressbar" aria-label="Fee collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81.6">
+                <span style="width:81.6%"></span>
               </div>
+              <div class="finance-progress-legend"><span><i></i> Collected <b>81.6%</b></span><span>Outstanding <b>₦4.2m</b></span></div>
+              <div class="finance-collection-note"><i data-lucide="info"></i><span>Figures are illustrative and represent the current prototype dataset.</span></div>
             </article>
-            <article class="panel">
-              <div class="panel-head">
-                <div>
-                  <h3>
-                    Finance shortcuts
-                  </h3>
-                  <p>
-                    Common finance tasks
-                  </p>
-                </div>
+
+            <article class="finance-overview-panel finance-attention-panel">
+              <div class="finance-panel-heading">
+                <div><h3>Needs attention</h3><p>Items that may require finance follow-up</p></div>
+                <span class="finance-attention-count">2</span>
               </div>
-              <div class="activity">
-                <div class="activity-row">
-                  <span class="activity-icon">
-                    <i data-lucide="receipt-text">
-                    </i>
-                  </span>
-                  <div class="activity-copy">
-                    <b>
-                      Fee structures
-                    </b>
-                    <small>
-                      Configure charges by class and term
-                    </small>
-                  </div>
-                  <i data-lucide="chevron-right">
-                  </i>
-                </div>
-                <div class="activity-row">
-                  <span class="activity-icon">
-                    <i data-lucide="file-plus-2">
-                    </i>
-                  </span>
-                  <div class="activity-copy">
-                    <b>
-                      Invoices & receipts
-                    </b>
-                    <small>
-                      Create, issue and review billing records
-                    </small>
-                  </div>
-                  <i data-lucide="chevron-right">
-                  </i>
-                </div>
-                <div class="activity-row">
-                  <span class="activity-icon">
-                    <i data-lucide="arrow-left-right">
-                    </i>
-                  </span>
-                  <div class="activity-copy">
-                    <b>
-                      Payment records
-                    </b>
-                    <small>
-                      Review and reconcile payments
-                    </small>
-                  </div>
-                  <i data-lucide="chevron-right">
-                  </i>
-                </div>
-                <div class="activity-row">
-                  <span class="activity-icon">
-                    <i data-lucide="chart-no-axes-combined">
-                    </i>
-                  </span>
-                  <div class="activity-copy">
-                    <b>
-                      Financial reports
-                    </b>
-                    <small>
-                      Collections, balances and expense reports
-                    </small>
-                  </div>
-                  <i data-lucide="chevron-right">
-                  </i>
-                </div>
-              </div>
+              <button type="button" class="finance-attention-item" data-finance-action="outstanding">
+                <span class="finance-attention-icon warning"><i data-lucide="wallet"></i></span>
+                <span><b>Outstanding fees</b><small>186 student accounts have unpaid balances</small></span>
+                <strong>₦4.2m</strong><i data-lucide="chevron-right"></i>
+              </button>
+              <button type="button" class="finance-attention-item" data-finance-action="invoices">
+                <span class="finance-attention-icon info"><i data-lucide="file-clock"></i></span>
+                <span><b>Pending invoices</b><small>42 invoices are awaiting payment</small></span>
+                <strong>₦1.8m</strong><i data-lucide="chevron-right"></i>
+              </button>
             </article>
+          </section>
+
+          <section class="finance-overview-panel finance-invoices-panel">
+            <div class="finance-panel-heading">
+              <div><h3>Recent invoices</h3><p>Latest fee invoices issued to families</p></div>
+              <button type="button" class="finance-text-action" data-finance-action="invoices">View all invoices <i data-lucide="arrow-up-right"></i></button>
+            </div>
+            <div class="finance-table-wrap">
+              <table class="invoice-table">
+                <thead><tr><th>Invoice</th><th>Student / Family</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>INV-2027-041</td><td>Chidera Okafor</td><td>₦185,000</td><td><span class="pill">Paid</span></td></tr>
+                  <tr><td>INV-2027-040</td><td>Daniel Bello</td><td>₦240,000</td><td><span class="pill pending">Pending</span></td></tr>
+                  <tr><td>INV-2027-039</td><td>Fatima Yusuf</td><td>₦165,000</td><td><span class="pill overdue">Overdue</span></td></tr>
+                  <tr><td>INV-2027-038</td><td>Samuel James</td><td>₦210,000</td><td><span class="pill">Paid</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="finance-tools-section">
+            <div class="finance-panel-heading"><div><h3>Finance tools</h3><p>Go directly to a common finance workflow</p></div></div>
+            <div class="finance-tools-grid">
+              <button type="button" class="finance-tool-card" data-finance-action="fee-structures"><span class="finance-tool-icon"><i data-lucide="receipt-text"></i></span><span><b>Fee structures</b><small>Configure charges by class and term</small></span><i data-lucide="chevron-right"></i></button>
+              <button type="button" class="finance-tool-card" data-finance-action="invoices"><span class="finance-tool-icon"><i data-lucide="file-plus-2"></i></span><span><b>Invoices & receipts</b><small>Create and review billing records</small></span><i data-lucide="chevron-right"></i></button>
+              <button type="button" class="finance-tool-card" data-finance-action="payments"><span class="finance-tool-icon"><i data-lucide="arrow-left-right"></i></span><span><b>Payment records</b><small>Review and reconcile payments</small></span><i data-lucide="chevron-right"></i></button>
+              <button type="button" class="finance-tool-card" data-finance-action="expenses"><span class="finance-tool-icon"><i data-lucide="wallet-cards"></i></span><span><b>Expenses</b><small>Track school expenditure</small></span><i data-lucide="chevron-right"></i></button>
+              <button type="button" class="finance-tool-card" data-finance-action="reconciliation"><span class="finance-tool-icon"><i data-lucide="scale"></i></span><span><b>Reconciliation</b><small>Match payments with records</small></span><i data-lucide="chevron-right"></i></button>
+              <button type="button" class="finance-tool-card" data-finance-action="reports"><span class="finance-tool-icon"><i data-lucide="chart-no-axes-combined"></i></span><span><b>Financial reports</b><small>Review collections and expenses</small></span><i data-lucide="chevron-right"></i></button>
+            </div>
           </section>
         </div>
         <div id="workspace-content" hidden></div>
