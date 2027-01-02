@@ -115,6 +115,7 @@ function setAccessProfile(key) {
 
   currentProfile = key;
   headingTools.hidden = false;
+  workspaceContent.hidden = true;
   const profile = navigationProfiles[key];
 
   activePath = profile.items[0].path;
