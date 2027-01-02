@@ -32,7 +32,7 @@ The existence of a module or route does not prove every screen is implemented in
 | Product area | Confirmed module capabilities represented in source | Design treatment |
 |---|---|---|
 | School profile & dashboard | School profile, verification documents, settlement/payment setup, setup checklist, dashboard sections for people, academics, fees and attendance, subject to permissions | School overview and school settings |
-| Branches | Branch directory, lifecycle, plan limits and visibility scopes | Branch management |
+| Branches | Branch directory, lifecycle, plan limits and visibility scopes | Branch selector in the school shell; branch management preview |
 | Staff | Staff records, branch assignment, portal access/invitations, role assignment, activation/deactivation | Staff directory and staff detail |
 | Students | Directory, profile, lifecycle, graduation reversal, branch transfer, private photo, CSV template/preview/import, narrow student lookup | Student directory, admissions and import |
 | Guardians | Guardian records, student links, primary relationship, invitations and guardian child view | Guardian directory and relationships |
