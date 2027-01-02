@@ -21,9 +21,13 @@ The source review confirmed that SchoolOS derives navigation from route-access r
 ## Current screen inventory
 
 - School Admin overview: synthetic school metrics, student capacity, attendance, attention queue, financial snapshot, activity and quick actions.
-- Finance: illustrative finance overview.
+- Finance: finance overview with collection performance, items needing attention, recent invoices and entry points to fee structures, invoices, payments, expenses, reconciliation and reports.
 - Branch management: branch directory, summary counts, add/edit form and branch access notes.
 - Other navigation destinations: clearly labelled route/design placeholders.
+
+## Finance workspace
+
+The Finance workspace uses the shared application page heading as its single page title. Its overview contains four summary metrics, collection progress, outstanding-fee and pending-invoice attention items, a recent-invoices table and six workflow shortcuts. Shortcut actions open clearly labelled design placeholders; the underlying finance workflows are not yet implemented. Figures and family names are synthetic sample data. Collection progress is calculated from the illustrative collected and outstanding totals.
 
 ## Branch management
 
