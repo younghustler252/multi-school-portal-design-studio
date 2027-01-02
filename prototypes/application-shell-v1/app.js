@@ -261,6 +261,8 @@ if (!workspaceMenu || !workspaceTrigger || !workspaceContent) throw new Error("W
 function toggleWorkspaceMenu(force) {
   const open = typeof force === "boolean" ? force : workspaceMenu.hidden;
   workspaceMenu.hidden = !open;
+  workspaceMenu.classList.toggle("open", open);
+  workspaceTrigger.classList.toggle("active", open);
   workspaceTrigger.setAttribute("aria-expanded", String(open));
 }
 workspaceTrigger.addEventListener("click", (event) => {
@@ -311,6 +313,7 @@ document.addEventListener("keydown", (event) => {
     toggleWorkspaceMenu(false);
   }
 });
+window.addEventListener("resize", () => toggleWorkspaceMenu(false));
 
 /* Theme toggle is a working local preview preference. */
 const themeButton = document.querySelector('[aria-label="Toggle theme"]');
