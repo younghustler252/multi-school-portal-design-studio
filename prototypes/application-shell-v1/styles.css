@@ -1995,3 +1995,28 @@ body, button, input, select {
   .admin-main-grid { grid-template-columns: minmax(0,1fr); }
   .admin-main-grid > .panel { height: auto; }
 }
+
+/* Multi-branch school context selector */
+.branch-switch-wrap { position:relative; margin:7px 0 21px; z-index:30; }
+.branch-switch-wrap .school-switch { width:100%; margin:0; text-align:left; cursor:pointer; background:var(--surface,#fff); font:inherit; }
+.branch-switch-wrap .school-switch:hover { border-color:#b7dcd4; background:#fbfefd; }
+.branch-switch-chevron { width:16px; flex:none; color:#8b98b1; }
+.branch-switch-menu { position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:150; padding:9px; border:1px solid var(--line); border-radius:13px; background:#fff; box-shadow:0 14px 38px #1b33251c; }
+.branch-switch-menu[hidden] { display:none !important; }
+.branch-switch-menu.open { display:block; }
+.branch-menu-heading { display:flex; align-items:center; justify-content:space-between; padding:5px 7px 9px; border-bottom:1px solid #edf1ee; }
+.branch-menu-heading strong { color:#31433c; font-size:12px; font-weight:750; }
+.branch-menu-heading span { color:#89958f; font-size:10px; }
+.branch-option { width:100%; display:flex; align-items:center; gap:9px; padding:10px 7px; border:0; border-radius:9px; background:transparent; text-align:left; cursor:pointer; }
+.branch-option:hover,.branch-option.active { background:#f0faf7; }
+.branch-option-icon { width:30px; height:30px; display:grid; place-items:center; flex:none; border-radius:8px; background:#e9f7f3; color:#0d9488; }
+.branch-option-icon i { width:15px; height:15px; }
+.branch-option-copy { min-width:0; flex:1; display:grid; gap:3px; }
+.branch-option-copy b { color:#34443f; font-size:11px; font-weight:650; }
+.branch-option-copy small { color:#8b9791; font-size:9px; }
+.branch-option-check { width:15px; height:15px; color:#0d9488; opacity:0; }
+.branch-option.active .branch-option-check { opacity:1; }
+.branch-menu-footer { margin-top:4px; padding-top:7px; border-top:1px solid #edf1ee; }
+.branch-menu-footer button { width:100%; display:flex; align-items:center; gap:8px; padding:8px 7px; border:0; border-radius:8px; background:transparent; color:#0f766e; font-size:10px; font-weight:650; cursor:pointer; }
+.branch-menu-footer button:hover { background:#f0faf7; }
+.branch-menu-footer i { width:14px; height:14px; }
