@@ -1,0 +1,76 @@
+/* Multi-branch school context selector */
+.branch-switch-wrap { position:relative; margin:7px 0 21px; z-index:30; }
+.branch-switch-wrap .school-switch { width:100%; margin:0; text-align:left; cursor:pointer; background:var(--surface,#fff); font:inherit; }
+.branch-switch-wrap .school-switch:hover { border-color:#b7dcd4; background:#fbfefd; }
+.branch-switch-chevron { width:16px; flex:none; color:#8b98b1; }
+.branch-switch-menu { position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:150; padding:9px; border:1px solid var(--line); border-radius:13px; background:#fff; box-shadow:0 14px 38px #1b33251c; }
+.branch-switch-menu[hidden] { display:none !important; }
+.branch-switch-menu.open { display:block; }
+.branch-menu-heading { display:flex; align-items:center; justify-content:space-between; padding:5px 7px 9px; border-bottom:1px solid #edf1ee; }
+.branch-menu-heading strong { color:#31433c; font-size:12px; font-weight:750; }
+.branch-menu-heading span { color:#89958f; font-size:10px; }
+.branch-option { width:100%; display:flex; align-items:center; gap:9px; padding:10px 7px; border:0; border-radius:9px; background:transparent; text-align:left; cursor:pointer; }
+.branch-option:hover,.branch-option.active { background:#f0faf7; }
+.branch-option-icon { width:30px; height:30px; display:grid; place-items:center; flex:none; border-radius:8px; background:#e9f7f3; color:#0d9488; }
+.branch-option-icon i { width:15px; height:15px; }
+.branch-option-copy { min-width:0; flex:1; display:grid; gap:3px; }
+.branch-option-copy b { color:#34443f; font-size:11px; font-weight:650; }
+.branch-option-copy small { color:#8b9791; font-size:9px; }
+.branch-option-check { width:15px; height:15px; color:#0d9488; opacity:0; }
+.branch-option.active .branch-option-check { opacity:1; }
+.branch-menu-footer { margin-top:4px; padding-top:7px; border-top:1px solid #edf1ee; }
+.branch-menu-footer button { width:100%; display:flex; align-items:center; gap:8px; padding:8px 7px; border:0; border-radius:8px; background:transparent; color:#0f766e; font-size:10px; font-weight:650; cursor:pointer; }
+.branch-menu-footer button:hover { background:#f0faf7; }
+.branch-menu-footer i { width:14px; height:14px; }
+
+.prototype-access-toolbar{margin:12px 18px 4px;padding:9px 11px;border:1px dashed #cbd8d1;border-radius:10px;background:#f8fbf9}.prototype-access-toolbar label{font-size:9px;letter-spacing:.06em;color:#71817b}.prototype-access-toolbar select{width:100%;margin-top:5px}.prototype-access-toolbar small{display:block;margin-top:4px;color:#788780;font-size:10px}.workspace-dropdown-wrap{display:none!important}
+.branch-management{display:grid;gap:18px;padding-bottom:28px}.branch-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.branch-page-heading h2{margin:4px 0;font-size:25px;font-weight:800;color:var(--ink)}.branch-page-heading p:not(.eyebrow){margin:0;color:var(--muted);font-size:13px}.branch-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.branch-summary-card,.branch-list-panel,.branch-info-panel,.branch-editor{border:1px solid var(--line);border-radius:13px;background:var(--card,#fff)}.branch-summary-card{display:grid;gap:5px;padding:16px}.branch-summary-card span,.branch-summary-card small{font-size:11px;color:var(--muted)}.branch-summary-card strong{font-size:23px;color:var(--ink);font-weight:800}.branch-list-panel{padding:18px}.branch-list-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.branch-list-heading h3,.branch-info-panel h3{margin:0 0 4px;font-size:14px;color:var(--ink)}.branch-list-heading p,.branch-info-panel p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}.branch-count-pill{font-size:10px;color:#0f766e;background:#eff8f5;padding:5px 9px;border-radius:20px;white-space:nowrap}.branch-management-card{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line)}.branch-management-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#eaf7f3;color:#0f766e}.branch-management-main{flex:1;min-width:0}.branch-name-row{display:flex;align-items:center;gap:8px}.branch-name-row h4{margin:0;font-size:13px;color:var(--ink)}.branch-management-main>p{margin:4px 0 8px;color:var(--muted);font-size:11px}.branch-meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:10px}.branch-management-card>button{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card,#fff);color:var(--ink);font-size:10px;cursor:pointer}.branch-management-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px}.branch-info-panel{display:flex;gap:10px;padding:14px}.branch-info-panel>i{color:#0f9488;flex:none}.branch-editor{padding:17px}.branch-editor[hidden]{display:none!important}.branch-editor-head{display:flex;justify-content:space-between}.branch-editor-head h3{margin:0 0 4px;color:var(--ink)}.branch-editor-head p,.branch-editor>small{margin:0;color:var(--muted);font-size:11px}.branch-editor form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.branch-editor label{display:grid;gap:6px;font-size:11px;color:var(--ink)}.branch-editor input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}.branch-editor-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}.branch-feedback{font-size:11px;color:#0f766e}
+@media(max-width:760px){.branch-summary-grid{grid-template-columns:1fr 1fr}.branch-page-heading{flex-direction:column}.branch-management-card{align-items:flex-start;flex-wrap:wrap}.branch-management-card>button{margin-left:54px}.branch-management-bottom{grid-template-columns:1fr}.branch-editor form{grid-template-columns:1fr}}
+@media(max-width:440px){.branch-summary-grid{grid-template-columns:1fr}}
+
+/* Keep the prototype access switch in the sidebar, separate from product navigation. */
+.sidebar .prototype-access-toolbar {
+  flex:none;
+  margin: 0 0 14px;
+  padding: 10px;
+  border: 1px dashed #cbd8d1;
+  border-radius: 10px;
+  background: #f8fbf9;
+}
+.sidebar .prototype-access-toolbar label {
+  display:block;
+  font-size:9px;
+  letter-spacing:.06em;
+  color:#71817b;
+}
+.sidebar .prototype-access-toolbar select {
+  width:100%;
+  min-width:0;
+  margin-top:6px;
+  padding:8px 9px;
+  border:1px solid #dce7e1;
+  border-radius:8px;
+  background:#fff;
+  color:#34443f;
+  font-size:11px;
+}
+.sidebar .prototype-access-toolbar small {
+  display:block;
+  margin-top:6px;
+  color:#788780;
+  font-size:10px;
+  line-height:1.4;
+}
+
+/* Branch management layout: one page title lives in the shared application header. */
+.branch-list-heading { align-items:center; }
+.branch-list-heading h2 { margin:0 0 4px; font-size:14px; color:var(--ink); }
+.branch-list-actions { display:flex; align-items:center; gap:10px; }
+.branch-list-actions .button { white-space:nowrap; }
+.branch-management-card h3 { margin:0; font-size:13px; color:var(--ink); }
+.branch-editor-head h2 { margin:0 0 4px; font-size:16px; color:var(--ink); }
+.heading-tools[hidden] { display:none !important; }
+@media(max-width:620px) {
+  .branch-list-heading { align-items:flex-start; flex-direction:column; }
+  .branch-list-actions { width:100%; justify-content:space-between; }
+}
