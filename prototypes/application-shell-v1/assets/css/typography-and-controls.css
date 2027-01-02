@@ -1,0 +1,400 @@
+/* Typography refinement: keep hierarchy clear without heavy, repeated bold. */
+.brand-name,
+.page-heading h1,
+.welcome-copy h2,
+.panel-head h3,
+.workspace-heading h2,
+.finance-strip h3 {
+  font-weight: 600;
+}
+
+.stat-value,
+.attendance-big strong,
+.finance-card strong,
+.finance-numbers strong,
+.donut-hole strong,
+.school-copy b,
+.profile-copy b,
+.activity-copy b,
+.invoice-table td:first-child {
+  font-weight: 600;
+}
+
+.nav-item.active,
+.button,
+.select-control,
+.workspace-select,
+.workspace-option b,
+.panel-action,
+.finance-card label,
+.stat-label,
+.trend,
+.pill {
+  font-weight: 500;
+}
+
+
+
+/* Permission-preview controls are design-review tooling, not product navigation. */
+.access-preview-control {
+  margin: 14px 14px 10px;
+  padding: 12px;
+  border: 1px solid var(--border, #dce3ed);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.access-preview-control label {
+  display: block;
+  margin-bottom: 7px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.access-preview-control select {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  background: #fff;
+  color: #243247;
+  font: inherit;
+  font-size: 13px;
+}
+
+.access-preview-control small {
+  display: block;
+  margin-top: 7px;
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.navigation-preview[hidden] {
+  display: none;
+}
+
+.navigation-preview code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+@media (max-width: 767px) {
+  .access-preview-control {
+    margin-inline: 12px;
+  }
+}
+
+
+/* Typography: Inter with strong display hierarchy and restrained UI weight. */
+:root {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body, button, input, select {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page-heading h1,
+.welcome-copy h2,
+.panel-head h3,
+.profile-dialog h2 {
+  font-weight: 800;
+}
+
+.sidebar-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex: none;
+  margin-top: auto;
+  padding: 12px 0 2px;
+  border-top: 0;
+  background: #fff;
+}
+
+.profile-mini {
+  width: 100%;
+  min-height: 66px;
+  padding: 10px;
+  border: 1px solid #e0e6f1;
+  border-radius: 15px;
+  background: #f8faff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 3px 12px rgba(37, 58, 110, .06);
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.profile-mini:hover {
+  background: #f0f3ff;
+  border-color: #cbd5f5;
+  transform: translateY(-1px);
+}
+
+.profile-mini:focus-visible {
+  outline: 3px solid #9baaff;
+  outline-offset: 3px;
+}
+
+.profile-copy b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile-copy small {
+  display: block;
+  line-height: 1.4;
+}
+
+.profile-more {
+  flex: none;
+}
+
+.top-avatar-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.top-avatar-button:focus-visible {
+  outline: 3px solid #9baaff;
+  outline-offset: 3px;
+}
+
+.top-avatar {
+  display: block;
+}
+
+.profile-backdrop[hidden] {
+  display: none;
+}
+
+.profile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(19, 29, 52, .42);
+  backdrop-filter: blur(3px);
+}
+
+.profile-dialog {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  color: #202d4a;
+  box-shadow: 0 24px 70px rgba(18, 31, 58, .24);
+}
+
+.profile-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #52617e;
+}
+
+.profile-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 28px;
+}
+
+.profile-dialog-head img {
+  width: 66px;
+  height: 66px;
+  border-radius: 17px;
+  object-fit: cover;
+}
+
+.profile-dialog h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.profile-dialog-head p {
+  margin: 0;
+  color: #71809e;
+  font-size: 13px;
+}
+
+.profile-details {
+  display: grid;
+  gap: 0;
+  margin-top: 22px;
+  border-top: 1px solid #e7ebf3;
+}
+
+.profile-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7ebf3;
+  font-size: 13px;
+}
+
+.profile-details span {
+  color: #7886a0;
+}
+
+.profile-details strong {
+  text-align: right;
+  font-weight: 600;
+}
+
+.profile-status {
+  color: #16845b;
+}
+
+.profile-demo-note {
+  margin: 16px 0 0;
+  color: #8591a7;
+  font-size: 11px;
+}
+
+.theme-dark {
+  --ink: #e8edf8;
+  --muted: #a2aec4;
+  --line: #35415a;
+  --canvas: #121a2a;
+  --white: #1b263a;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.theme-dark .sidebar,
+.theme-dark .topbar,
+.theme-dark .panel,
+.theme-dark .welcome,
+.theme-dark .stat,
+.theme-dark .profile-dialog {
+  background: #1b263a;
+  color: #e8edf8;
+  border-color: #35415a;
+}
+
+.theme-dark .sidebar-foot {
+  background: #1b263a;
+}
+
+.theme-dark .profile-mini {
+  background: #243149;
+  border-color: #3a4862;
+  color: #e8edf8;
+}
+
+.theme-dark .profile-mini:hover {
+  background: #2a3955;
+}
+
+.theme-dark .nav-item {
+  color: #b4bfd3;
+}
+
+.theme-dark .nav-item.active {
+  background: #293b68;
+  color: #b9c8ff;
+}
+
+.theme-dark .group-label,
+.theme-dark .page-heading p,
+.theme-dark .welcome-copy p,
+.theme-dark .profile-dialog-head p,
+.theme-dark .profile-details span {
+  color: #a2aec4;
+}
+
+.theme-dark .search-wrap,
+.theme-dark .search-wrap input,
+.theme-dark .icon-button,
+.theme-dark .button,
+.theme-dark .select-control,
+.theme-dark .profile-close {
+  background: #243149;
+  color: #e8edf8;
+  border-color: #3a4862;
+}
+
+.theme-dark .profile-details,
+.theme-dark .profile-details > div {
+  border-color: #35415a;
+}
+
+@media (max-width: 767px) {
+  .profile-dialog {
+    padding: 21px;
+  }
+}
+
+/* Workspace switcher and anchored account dropdown. */
+.workspace-trigger { display:grid; place-items:center; }
+.workspace-dropdown-wrap { position:relative; }
+.workspace-menu {
+  position:absolute; z-index:90; top:calc(100% + 12px); right:-62px;
+  width:330px; padding:16px; border:1px solid var(--line); border-radius:16px;
+  background:#fff; box-shadow:0 18px 48px rgba(24,38,68,.18);
+}
+.workspace-menu[hidden], .profile-dropdown[hidden] { display:none; }
+.workspace-menu-title { display:grid; gap:3px; margin:1px 2px 13px; }
+.workspace-menu-title strong { color:#202d4a; font-size:14px; font-weight:750; }
+.workspace-menu-title span { color:#8793a9; font-size:12px; }
+.workspace-menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.workspace-menu-grid button {
+  min-height:78px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:9px;
+  padding:12px; border:1px solid #e8edf4; border-radius:11px; background:#fff; color:#46536c; text-align:left;
+}
+.workspace-menu-grid button:hover,.workspace-menu-grid button.selected { border-color:#8bd6cb; background:#effbf8; color:#0f766e; }
+.workspace-menu-grid button i { width:19px; height:19px; }
+.workspace-menu-grid button span { font-size:12px; font-weight:600; }
+.profile-dropdown-wrap { position:fixed; top:66px; right:18px; z-index:95; }
+.profile-dropdown {
+  width:290px; overflow:hidden; border:1px solid #e5eaf0; border-radius:15px;
+  background:#fff; box-shadow:0 18px 48px rgba(24,38,68,.18); color:#303b50;
+}
+.profile-dropdown-head { display:flex; align-items:center; gap:11px; padding:14px; background:#f5f8fc; border-bottom:1px solid #e9edf3; }
+.profile-dropdown-head img { width:42px; height:42px; border-radius:50%; object-fit:cover; }
+.profile-dropdown-identity { min-width:0; flex:1; display:grid; gap:3px; }
+.profile-dropdown-identity strong { font-size:13px; font-weight:700; }
+.profile-dropdown-identity span { overflow:hidden; color:#8993a5; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.role-badge { padding:4px 8px; border-radius:20px; background:#e8edff; color:#5268c8; font-size:10px; font-weight:700; }
+.profile-dropdown-links { display:grid; padding:7px 0; }
+.profile-dropdown-links + .profile-dropdown-links { border-top:1px solid #edf0f4; }
+.profile-dropdown-links button { min-height:39px; display:flex; align-items:center; gap:12px; padding:0 15px; border:0; background:transparent; color:#465064; text-align:left; font-size:13px; }
+.profile-dropdown-links button:hover { background:#f5f8fb; }
+.profile-dropdown-links button i { width:16px; height:16px; color:#8792a3; }
+.profile-dropdown-links button span { flex:1; }
+.menu-count { min-width:20px; padding:3px 6px; border-radius:20px; background:#4262db; color:#fff; text-align:center; font-size:10px; }
+.profile-dropdown-links .logout-action { color:#d94b63; }
+.workspace-placeholder { min-height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:36px; border:1px solid var(--line); border-radius:16px; background:#fff; text-align:center; }
+.workspace-placeholder-icon { width:56px; height:56px; display:grid; place-items:center; border-radius:16px; background:#eaf8f5; color:#0f766e; }
+.workspace-placeholder .eyebrow { margin:18px 0 5px; color:#0f766e; font-size:10px; font-weight:700; letter-spacing:.12em; }
+.workspace-placeholder h2 { margin:0; color:#202d4a; font-size:24px; font-weight:800; }
+.workspace-placeholder > p:not(.eyebrow) { max-width:480px; color:#78869d; font-size:14px; }
+.workspace-placeholder-note { max-width:480px; margin-top:18px; padding:12px 15px; border-radius:10px; background:#f5f8fa; color:#748196; font-size:12px; line-height:1.6; }
+@media(max-width:620px) {
+ .workspace-menu { position:fixed; top:62px; right:12px; width:min(330px,calc(100vw - 24px)); }
+ .profile-dropdown-wrap { top:62px; right:12px; }
+}
