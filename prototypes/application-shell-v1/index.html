@@ -28,21 +28,29 @@
           </span>
         </div>
       </div>
-      <div class="school-switch">
-        <div class="school-logo">
-          <i data-lucide="school">
-          </i>
-        </div>
-        <div class="school-copy">
-          <b>
-            Greenfield Academy
-          </b>
-          <small>
-            Ikeja · Main campus
-          </small>
-        </div>
-        <i data-lucide="chevrons-up-down" style="width:16px;color:#8b98b1">
-        </i>
+      <div class="branch-switch-wrap" id="branch-switch-wrap">
+        <button class="school-switch" id="branch-switch-trigger" type="button" aria-label="Switch school branch" aria-haspopup="true" aria-expanded="false">
+          <span class="school-logo"><i data-lucide="school"></i></span>
+          <span class="school-copy">
+            <b>Greenfield Academy</b>
+            <small id="active-branch-label">Ikeja · Main campus</small>
+          </span>
+          <i data-lucide="chevrons-up-down" class="branch-switch-chevron"></i>
+        </button>
+        <section class="branch-switch-menu" id="branch-switch-menu" hidden aria-label="Select school branch">
+          <div class="branch-menu-heading"><strong>School branches</strong><span>2 locations</span></div>
+          <button class="branch-option active" type="button" data-branch="ikeja">
+            <span class="branch-option-icon"><i data-lucide="building-2"></i></span>
+            <span class="branch-option-copy"><b>Ikeja · Main campus</b><small>Allen Avenue, Ikeja</small></span>
+            <i data-lucide="check" class="branch-option-check"></i>
+          </button>
+          <button class="branch-option" type="button" data-branch="lekki">
+            <span class="branch-option-icon"><i data-lucide="school"></i></span>
+            <span class="branch-option-copy"><b>Lekki · East campus</b><small>Admiralty Way, Lekki</small></span>
+            <i data-lucide="check" class="branch-option-check"></i>
+          </button>
+          <div class="branch-menu-footer"><button type="button" id="manage-branches"><i data-lucide="settings-2"></i> Manage branches</button></div>
+        </section>
       </div>
       <div class="access-preview-control">
         <label for="access-preview">PREVIEW ACCESS MODEL</label>
