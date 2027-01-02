@@ -52,6 +52,16 @@
           <div class="branch-menu-footer"><button type="button" id="manage-branches"><i data-lucide="settings-2"></i> Manage branches</button></div>
         </section>
       </div>
+      <div class="access-preview-control prototype-access-toolbar">
+        <label for="access-preview">PROTOTYPE ONLY · PREVIEW AS</label>
+        <select id="access-preview" aria-label="Preview permission profile">
+          <option value="schoolWideStaff">School-wide staff</option>
+          <option value="assignedStaff">Assigned staff</option>
+          <option value="guardian">Guardian</option>
+          <option value="student">Student</option>
+        </select>
+        <small id="access-preview-note">Test how navigation changes for different access scopes.</small>
+      </div>
       <nav id="side-nav">
       </nav>
       <div class="sidebar-foot">
@@ -124,16 +134,6 @@
         </div>
       </header>
       <div class="content">
-      <div class="access-preview-control prototype-access-toolbar">
-        <label for="access-preview">PROTOTYPE ONLY · PREVIEW AS</label>
-        <select id="access-preview" aria-label="Preview permission profile">
-          <option value="schoolWideStaff">School-wide staff</option>
-          <option value="assignedStaff">Assigned staff</option>
-          <option value="guardian">Guardian</option>
-          <option value="student">Student</option>
-        </select>
-        <small id="access-preview-note">Test how navigation changes for different access scopes.</small>
-      </div>
         <section class="page-heading">
           <div>
             <div class="eyebrow" id="eyebrow">
