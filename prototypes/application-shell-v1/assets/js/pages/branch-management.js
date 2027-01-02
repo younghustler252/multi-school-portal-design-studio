@@ -30,7 +30,7 @@ export function renderBranchManagement(root, renderIcons) {
                 <p>${escapeHtml(branch.address)}</p>
                 <div class="branch-meta"><span>${branch.staff} staff</span><span>${branch.students} students</span><span>Opened ${escapeHtml(branch.opened)}</span></div>
               </div>
-              <button type="button" data-branch-action="edit" data-branch-id="${escapeHtml(branch.id)}">Edit details</button>
+              <button type="button" class="branch-edit-button" data-branch-action="edit" data-branch-id="${escapeHtml(branch.id)}">Edit details</button>
             </article>`).join("")}
         </div>
       </section>
@@ -39,12 +39,12 @@ export function renderBranchManagement(root, renderIcons) {
         <article class="branch-info-panel"><i data-lucide="info"></i><div><h3>Illustrative information</h3><p>Addresses, opening dates and staff/student counts are sample data, not live SchoolOS records.</p></div></article>
       </div>
       <section class="branch-editor" id="branch-editor" hidden aria-labelledby="branch-editor-title">
-        <div class="branch-editor-head"><div><h2 id="branch-editor-title">Add a branch</h2><p>Enter the branch details for this school.</p></div><button type="button" data-branch-action="close" aria-label="Close editor">×</button></div>
+        <div class="branch-editor-head"><div><h2 id="branch-editor-title">Add a branch</h2><p>Enter the branch details for this school.</p></div><button type="button" class="branch-editor-close" data-branch-action="close" aria-label="Close editor"><i data-lucide="x"></i></button></div>
         <form id="branch-editor-form">
           <input type="hidden" name="id">
           <label>Branch name<input name="name" required maxlength="80" placeholder="e.g. Yaba · North campus"></label>
           <label>Address<input name="address" required maxlength="160" placeholder="Street, area, city"></label>
-          <div class="branch-editor-actions"><button type="button" data-branch-action="close">Cancel</button><button type="submit" class="button primary">Save branch preview</button></div>
+          <div class="branch-editor-actions"><button type="button" class="button branch-button-secondary" data-branch-action="close">Cancel</button><button type="submit" class="button primary branch-button-primary">Save branch preview</button></div>
         </form>
         <small>Prototype only: changes are held in this browser session and are not saved to SchoolOS.</small>
       </section>
