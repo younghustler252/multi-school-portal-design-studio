@@ -23,7 +23,7 @@ The actual Next.js navigation and shell were inspected in:
 
 ## Navigation architecture — confirmed source behaviour
 
-The current web app uses a permission-derived sidebar, but this design exploration is not required to reproduce that UI. The prototype now explores a **topbar workspace switcher** for major school domains, with contextual navigation to be refined separately. The backend and route review informs capability and access boundaries; it does not dictate the visual architecture.
+The current web app uses a permission-derived sidebar, but this design exploration is not required to reproduce that UI. The prototype keeps the **sidebar as the primary navigation**. The four-square workspace launcher was removed because it duplicated destinations already present in the sidebar. The branch selector changes campus context; it is not a module switcher. The backend and route review informs capability and access boundaries; it does not dictate the visual architecture.
 
 The route registry defines the page paths. The route-access registry defines persona, permission, scope, labels, icons and grouping. The navigation model derives visible menu entries from those same rules. The route guard uses the same rules to decide whether a page may render. The API independently enforces authorization.
 
