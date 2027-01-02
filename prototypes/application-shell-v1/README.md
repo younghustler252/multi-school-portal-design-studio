@@ -1,23 +1,51 @@
-# SchoolOS mobile-first shell prototype
+# SchoolOS application shell prototype
 
-This is a static, browser-runnable design prototype for the SchoolOS application shell.
+A static, mobile-first UI/UX prototype for reviewing the SchoolOS application shell and selected school-administration screens.
 
 ## Run locally
 
-Open `index.html` directly in a modern browser. No build step or package installation is required. An internet connection is used only for the optional Plus Jakarta Sans web font; the page falls back to system sans-serif fonts.
+Open `index.html` in a modern browser. The prototype uses native ES modules and does not require a build step or package installation. An internet connection is used for the optional Inter font and Lucide icon library.
 
-## Preview personas
+## Project structure
 
-Use the role selector in the top-right area to switch between:
-- School administrator
-- Teacher
-- Parent
+```text
+application-shell-v1/
+├── index.html
+└── assets/
+    ├── css/
+    │   ├── main.css
+    │   ├── tokens.css
+    │   ├── base.css
+    │   ├── shell.css
+    │   ├── typography-and-controls.css
+    │   ├── dashboard.css
+    │   └── branch-management.css
+    └── js/
+        ├── app.js
+        ├── data/
+        │   └── navigation-profiles.js
+        ├── components/
+        │   ├── account-menu.js
+        │   └── theme-toggle.js
+        └── pages/
+            └── branch-management.js
+```
 
-The mobile layout uses role-aware bottom navigation. On wider screens, the same role configuration appears in the sidebar.
+## Architecture boundaries
 
-## Files
+- `index.html` owns the semantic shell and shared page-heading region.
+- `assets/css/main.css` is the CSS entry point; each imported stylesheet has a defined concern.
+- `tokens.css` owns design tokens; `base.css` owns reset and global defaults.
+- `shell.css` owns the application shell and shared navigation layout.
+- `typography-and-controls.css` owns refinements and shared controls.
+- `dashboard.css` owns dashboard-specific layout and components.
+- `branch-management.css` owns branch-directory and editor styling.
+- JavaScript uses native ES modules. Navigation data, account menu, theme control and branch-management behaviour are isolated from the application entry point.
 
-- `index.html` — complete responsive prototype (HTML, CSS and JavaScript).
-- `docs/application-shell.md` — shell decisions, scope, limitations and review checklist.
+## Branch management behaviour
 
-All data is synthetic. This prototype has no backend, authentication, authorization or production integration. It is not approved for production implementation.
+The branch directory starts with two illustrative campuses. Add and edit actions update an in-memory array and re-render the cards and summary counts for the current page session. New entries receive zero staff/student counts until those workflows are designed. This is local preview state only: it does not persist across reloads, update the branch switcher, call an API, or modify SchoolOS data.
+
+## Scope and limitations
+
+All names, addresses, metrics and activity are synthetic. There is no backend, authentication, authorization, tenant resolution, persistence or production integration. Preview access profiles are design-review presets only. This prototype is not approved for production implementation.
