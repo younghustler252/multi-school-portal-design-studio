@@ -116,3 +116,11 @@ Before expanding the dashboard, review:
 - [ ] Does the current visual language remain readable at 360px, 390px, 768px, 1024px, 1280px and 1440px?
 - [ ] Validate keyboard focus, screen-reader labels, contrast and mobile drawer behaviour.
 
+
+
+## Multi-branch school context
+
+- The sample school, Greenfield Academy, is represented with two branches: Ikeja · Main campus and Lekki · East campus.
+- The sidebar school identity control opens a branch selector. Selecting a branch updates the active branch label and selected state locally.
+- Manage branches routes to the School Settings branch-management preview. This is prototype interaction only; it does not change backend data or prove branch-specific data filtering.
+- The branch directory, lifecycle, plan limits and visibility scopes are grounded in the source feature inventory. Sample branch names and addresses are illustrative.
