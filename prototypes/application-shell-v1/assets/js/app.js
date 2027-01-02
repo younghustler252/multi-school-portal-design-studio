@@ -17,7 +17,10 @@ const elements = {
   financeView: document.getElementById("finance-view"),
   previewView: document.getElementById("navigation-preview"),
   previewTitle: document.getElementById("navigation-preview-title"),
-  previewPath: document.getElementById("navigation-preview-path")
+  previewPath: document.getElementById("navigation-preview-path"),
+  workspaceLauncher: document.getElementById("workspace-launcher"),
+  workspaceTrigger: document.getElementById("workspace-launcher-trigger"),
+  workspaceMenu: document.getElementById("workspace-launcher-menu")
 };
 
 const workspaceContent = document.getElementById("workspace-content");
@@ -25,6 +28,7 @@ const headingTools = document.querySelector(".heading-tools");
 
 let currentProfile = "schoolWideStaff";
 let activePath = "/home";
+let currentWorkspace = "overview";
 
 function renderIcons() {
   window.lucide?.createIcons();
@@ -52,7 +56,9 @@ function groupItems(items) {
 
 function renderNavigation() {
   const profile = navigationProfiles[currentProfile];
-  const groups = groupItems(profile.items);
+  const workspaceRoutes = { overview:["/home"], academics:["/school/classes","/school/subjects","/school/attendance","/school/grades","/school/report-cards","/teaching/dashboard","/teaching/classes","/teaching/attendance","/teaching/grades","/teaching/report-cards"], people:["/school/staff","/school/students","/school/guardians"], finance:["/finance/dashboard","/school/fees","/school/payments"], operations:["/school/notifications","/school/announcements"], insights:["/insights/overview","/insights/attendance","/insights/grades"], administration:["/school/settings"] };
+  const visibleItems = profile.items.filter((item) => workspaceRoutes[currentWorkspace]?.includes(item.path));
+  const groups = groupItems(visibleItems);
 
   elements.sideNav.innerHTML = groups.map(({ name, items }) => {
     const heading = name
@@ -99,7 +105,7 @@ function openNavigationPreview(path) {
   elements.pageEyebrow.textContent = item.group
     ? `SCHOOL PORTAL / ${item.group.toUpperCase()}`
     : "SCHOOL PORTAL";
-  elements.pageSubtitle.textContent = `Navigation preview for ${item.label.toLowerCase()}.`;
+  elements.pageSubtitle.textContent = item.path === "/finance/dashboard" ? "Manage school income, billing, collections and expenditure." : `Manage ${item.label.toLowerCase()} across the school.`;
 
   const isFinanceDashboard = item.path === "/finance/dashboard";
   workspaceContent.hidden = true;
@@ -183,29 +189,22 @@ function showWorkspaceMessage(title, description) {
   renderIcons();
 }
 function setWorkspace(key) {
-  headingTools.hidden = false;
-  workspaceContent.hidden = true;
-  elements.overviewView.hidden = key !== "overview";
-  elements.financeView.hidden = key !== "finance";
-  elements.previewView.hidden = true;
-  const config = {
-    overview: ["School overview", "A clear picture of what is happening across your school today."],
-    finance: ["Finance", "Fees, billing, collections, payment records and financial operations."],
-    people: ["People", "Manage staff, students, guardians and school relationships."],
-    academics: ["Academics", "Coordinate classes, subjects, attendance, grades and report cards."],
-    settings: ["School settings", "Configure school identity, academic structure, campuses and operational preferences."],
-    automations: ["Automations", "Design and monitor school workflows, reminders and recurring operational tasks."],
-    insights: ["Insights", "Understand attendance, academic outcomes and school-wide performance."]
-  };
-  const [title, description] = config[key];
-  elements.pageTitle.textContent = title;
-  elements.pageEyebrow.textContent = "SCHOOL WORKSPACE";
-  elements.pageSubtitle.textContent = description;
-  if (key === "settings") showBranchManagement();
-  else if (key !== "overview" && key !== "finance") showWorkspaceMessage(title, description);
-  document.querySelectorAll("[data-workspace]").forEach((button) => button.classList.toggle("selected", button.dataset.workspace === key));
+  const config={overview:["School overview","A clear picture of what is happening across your school today.","/home"],academics:["Academics","Coordinate classes, subjects, attendance, grades and report cards.","/school/classes"],people:["People & HR","Manage staff records, employee access and people operations.","/school/staff"],finance:["Finance overview","Manage school income, billing, collections and expenditure.","/finance/dashboard"],operations:["School operations","Coordinate school calendar, events, announcements and operational notices.",null],insights:["Insights","Understand attendance, academic outcomes and school-wide performance.","/insights/overview"],administration:["Administration","Configure school identity, branches, roles and operational preferences.","/school/settings"]};
+  if(!config[key])return;currentWorkspace=key;const[title,description,firstPath]=config[key];activePath=firstPath||"";
+  headingTools.hidden=key==="operations";workspaceContent.hidden=true;elements.overviewView.hidden=key!=="overview";elements.financeView.hidden=key!=="finance";elements.previewView.hidden=true;
+  elements.pageTitle.textContent=title;elements.pageEyebrow.textContent="SCHOOL WORKSPACE";elements.pageSubtitle.textContent=description;
+  if(key==="administration")showBranchManagement();
+  else if(key==="operations")showWorkspaceMessage("School calendar & events","A shared school calendar for academic dates, events, holidays and important notices. Calendar and event management remain design placeholders pending frontend route verification.");
+  else if(key==="people")showWorkspaceMessage("People & HR","Staff directory and employee records are represented in the current SchoolOS source. Payroll capabilities exist in the backend inventory; detailed HR and payroll screens remain to be designed and checked against available web routes.");
+  else if(key==="academics")showWorkspaceMessage("Academic workspace","Classes, subjects, attendance, grades and report cards. Choose an available destination from the sidebar.");
+  else if(key==="insights")showWorkspaceMessage("Insights","School-wide attendance and academic performance. Choose an available destination from the sidebar.");
+  else if(key==="finance"){workspaceContent.hidden=true;elements.financeView.hidden=false;}
+  if(firstPath)renderNavigation();else elements.sideNav.innerHTML="";
+  elements.workspaceMenu?.querySelectorAll("[data-workspace]").forEach(button=>{const selected=button.dataset.workspace===key;button.classList.toggle("selected",selected);if(selected)button.setAttribute("aria-current","true");else button.removeAttribute("aria-current");});closeWorkspaceMenu();
 }
 document.querySelectorAll("[data-workspace]").forEach((button) => button.addEventListener("click", () => setWorkspace(button.dataset.workspace)));
+function closeWorkspaceMenu(){if(!elements.workspaceMenu||!elements.workspaceTrigger)return;elements.workspaceMenu.hidden=true;elements.workspaceTrigger.setAttribute("aria-expanded","false");}
+if(elements.workspaceTrigger&&elements.workspaceMenu){elements.workspaceTrigger.addEventListener("click",()=>{const open=elements.workspaceMenu.hidden;elements.workspaceMenu.hidden=!open;elements.workspaceTrigger.setAttribute("aria-expanded",String(open));});document.addEventListener("click",event=>{if(elements.workspaceLauncher&&!elements.workspaceLauncher.contains(event.target))closeWorkspaceMenu();});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeWorkspaceMenu();});}
 /* Theme preference is isolated in its own component module. */
 initThemeToggle(renderIcons);
 
