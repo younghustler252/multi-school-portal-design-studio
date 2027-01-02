@@ -28,3 +28,130 @@
 @media(max-width:760px){.branch-summary-grid{grid-template-columns:1fr 1fr}.branch-management-card{align-items:flex-start;flex-wrap:wrap}.branch-management-card>button{margin-left:54px}.branch-management-bottom{grid-template-columns:1fr}.branch-editor form{grid-template-columns:1fr}}
 @media(max-width:440px){.branch-summary-grid{grid-template-columns:1fr}}
 
+
+
+/* Branch management: consistent heading, status and action controls. */
+.branch-name-row h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+}
+.status-pill.active {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+.branch-edit-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card, #fff);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.branch-edit-button:hover {
+  border-color: #99d8cc;
+  background: #f0faf7;
+  color: #0f766e;
+}
+.branch-button-secondary {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card, #fff);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+}
+.branch-button-secondary:hover {
+  border-color: #a8cfc6;
+  background: #f4faf8;
+  color: #0f766e;
+}
+.branch-button-primary {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 9px;
+  background: #0f766e !important;
+  border-color: #0f766e !important;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.branch-button-primary:hover {
+  background: #115e59 !important;
+  border-color: #115e59 !important;
+}
+.branch-editor-close {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card, #fff);
+  color: var(--muted);
+  cursor: pointer;
+}
+.branch-editor-close:hover {
+  background: #f3f7f5;
+  color: var(--ink);
+}
+.branch-editor-close svg { width: 16px; height: 16px; }
+.branch-editor input:focus-visible,
+.branch-edit-button:focus-visible,
+.branch-button-secondary:focus-visible,
+.branch-button-primary:focus-visible,
+.branch-editor-close:focus-visible {
+  outline: 3px solid #99f6e4;
+  outline-offset: 2px;
+}
+.branch-editor-actions { align-items: center; }
+.theme-dark .status-pill.active {
+  color: #bbf7d0;
+  background: #153b2b;
+  border-color: #24583d;
+}
+.theme-dark .branch-edit-button,
+.theme-dark .branch-button-secondary,
+.theme-dark .branch-editor-close {
+  background: #243149;
+  border-color: #3a4862;
+  color: #e8edf8;
+}
+.theme-dark .branch-edit-button:hover,
+.theme-dark .branch-button-secondary:hover,
+.theme-dark .branch-editor-close:hover {
+  background: #2b3d55;
+  border-color: #4a8d82;
+  color: #d4fff5;
+}
+@media (max-width: 760px) {
+  .branch-management-card > .branch-edit-button { margin-left: 54px; }
+  .branch-editor-actions { flex-wrap: wrap; }
+}
